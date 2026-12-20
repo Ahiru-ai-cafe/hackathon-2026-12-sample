@@ -1,0 +1,24 @@
+# 秘密情報
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 個人情報が入りやすいファイル
+*.csv
+*.xlsx
+*.xls
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 依存とビルド
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
