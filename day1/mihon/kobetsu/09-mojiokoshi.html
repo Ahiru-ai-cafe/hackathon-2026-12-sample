@@ -1,0 +1,459 @@
+<!--
+元になった要望：話した内容を文字にしてメモしたいです
+使っている技術：Web Speech API・Clipboard API・localStorage
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文字起こしメモ｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>文字起こしメモ</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>マイクで話した言葉を、時刻付きのメモにします。確定した文を保存し、コピーやテキストのダウンロードができます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <p class="note">音声はブラウザの会社（ChromeならGoogle）の仕組みで文字にされます。このHTMLからAIのAPIは呼びません。録音ファイルの文字起こしはできません（別のAIが要ります）。</p>
+      <section>
+        <h2>話した言葉を記録します</h2>
+        <p>Chromeなどの対応ブラウザとマイクの許可が必要です。開き方によっては動かないため、HTTPSまたはlocalhostもお試しください。誤って認識されることもありますので、内容をご確認ください。</p>
+        <p id="support">
+        </p>
+        <div class="actions">
+          <button id="start">文字起こしを始めます</button>
+          <button id="stop" class="secondary" disabled>停止します</button>
+        </div>
+        <p id="speechState" role="status">停止しています。</p>
+        <h3>途中の文（保存しません）</h3>
+        <p id="interim" class="note" aria-live="polite">
+        </p>
+        <h3>確定したメモ</h3>
+        <div id="notes">
+        </div>
+      </section>
+      <section>
+        <h2>手入力で追加します</h2>
+        <form id="manualForm">
+          <label>メモ
+<textarea id="manual" maxlength="10000" required></textarea>
+          </label>
+          <button>時刻付きで追加します</button>
+        </form>
+        <div class="actions">
+          <button id="copy">メモをコピーします</button>
+          <button id="txt" class="secondary">TXTを保存します</button>
+          <button id="clear" class="danger">メモをすべて消します</button>
+        </div>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <p>JSONを使うと時刻もそのまま戻せます。録音データは保存しません。</p>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+      <label id="copyBox" hidden>手動コピー用の文章
+<textarea id="copyFallback" readonly aria-label="手動コピー用の文章"></textarea>
+      </label>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+async function copyText(text) {
+  try {
+    if (!navigator.clipboard) throw new Error();
+    await navigator.clipboard.writeText(text);
+    tell('コピーしました。');
+  } catch {
+    $('copyBox').hidden = false;
+    $('copyFallback').value = text;
+    $('copyFallback').focus();
+    $('copyFallback').select();
+    tell('自動コピーが使えません。下の選択された文章を手動でコピーしてください。');
+  }
+}
+const isText = value => typeof value === 'string';
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-09-v1';
+const valid = d => Array.isArray(d) && d.length <= 10000 && d.every(r => r && isText(r.time) && !Number.isNaN(Date.parse(r.time)) && isText(r.text) && r.text.trim());
+let notes = readStore(KEY, [], valid);
+const timeLabel = t => new Date(t).toLocaleString('ja-JP');
+const allText = () => notes.map(n => `[${timeLabel(n.time)}] ${n.text}`).join('\n');
+function render() {
+  $('notes').innerHTML = notes.map(n => `<div class="item"><span class="muted">${esc(timeLabel(n.time))}</span><p>${esc(n.text)}</p></div>`).join('') || '<p>確定したメモはまだありません。</p>';
+}
+function append(text) {
+  if (!text.trim()) return;
+  notes.push({
+    time: new Date().toISOString(),
+    text: text.trim()
+  });
+  saveStore(KEY, notes);
+  render();
+}
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null,
+  running = false;
+function state(active, label) {
+  running = active;
+  $('start').disabled = active || !Recognition;
+  $('stop').disabled = !active;
+  $('speechState').textContent = label;
+}
+if (!Recognition) {
+  $('support').textContent = 'このブラウザは音声認識に対応していません。Firefoxなどでは、Chromeなどの対応ブラウザをお試しください。手入力・保存・読み込みは使えます。';
+  $('start').disabled = true;
+} else {
+  $('support').textContent = '音声認識に対応しています。「始めます」を押して、マイクの利用を許可してください。';
+  recognition = new Recognition();
+  recognition.lang = 'ja-JP';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  // resultIndex以降だけを扱うと、確定した同じ文を重複して追加せずに済みます。
+  recognition.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const result = e.results[i];
+      if (result.isFinal) append(result[0].transcript);else interim += result[0].transcript;
+    }
+    $('interim').textContent = interim;
+  };
+  recognition.onstart = () => state(true, '聞き取っています。終わったら停止してください。');
+  recognition.onend = () => {
+    state(false, '停止しました。続ける場合は、もう一度始めてください。');
+    $('interim').textContent = '';
+  };
+  recognition.onerror = e => {
+    const messages = {
+      'not-allowed': 'マイクの利用が許可されていません。ブラウザの設定をご確認ください。',
+      'audio-capture': 'マイクが見つかりません。接続をご確認ください。',
+      'network': '音声認識の通信ができませんでした。接続をご確認ください。',
+      'no-speech': '声を確認できませんでした。もう一度お試しください。',
+      'aborted': '文字起こしを停止しました。'
+    };
+    tell(messages[e.error] || '音声認識を続けられませんでした。対応ブラウザやマイクの設定をご確認ください。');
+    state(false, '音声認識が止まりました。');
+  };
+}
+$('start').onclick = () => {
+  if (!recognition || running) return;
+  try {
+    state(true, 'マイクを準備しています。');
+    recognition.start();
+  } catch {
+    state(false, '開始できませんでした。少し待ってお試しください。');
+  }
+};
+$('stop').onclick = () => {
+  if (recognition && running) {
+    $('stop').disabled = true;
+    $('speechState').textContent = '停止しています。最後の確定した文を待っています。';
+    recognition.stop();
+  }
+};
+$('manualForm').onsubmit = e => {
+  e.preventDefault();
+  append($('manual').value);
+  $('manual').value = '';
+};
+$('copy').onclick = () => copyText(allText());
+$('txt').onclick = () => download('文字起こしメモ.txt', allText(), 'text/plain;charset=utf-8');
+$('clear').onclick = () => {
+  if (running) {
+    tell('文字起こしを停止してから消してください。');
+    return;
+  }
+  if (confirm('確定したメモをすべて消しますか？')) {
+    notes = [];
+    saveStore(KEY, notes);
+    render();
+  }
+};
+$('export').onclick = () => exportJSON('文字起こしメモ.json', notes);
+$('import').onchange = e => {
+  if (running) {
+    tell('文字起こしを停止してから読み込んでください。');
+    return;
+  }
+  return loadJSON(e.target.files[0], valid, d => {
+    notes = d;
+    saveStore(KEY, notes);
+    render();
+  });
+};
+window.addEventListener('beforeunload', () => {
+  if (recognition && running) recognition.abort();
+});
+render();
+</script>
+  </body>
+</html>

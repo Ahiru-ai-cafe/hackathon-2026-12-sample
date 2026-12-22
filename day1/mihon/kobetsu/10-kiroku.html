@@ -1,0 +1,487 @@
+<!--
+元になった要望：読んだ本や飲んだワインを記録したいです
+使っている技術：localStorage・検索・タグ絞り込み・JSON
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>読書とワインの記録｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>読書とワインの記録</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>本とワインの感想を、評価やタグと一緒に残します。検索や並べ替え、月ごとの数の確認ができます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <section>
+        <h2>記録を追加・編集します</h2>
+        <form id="recordForm">
+          <input id="editId" type="hidden">
+          <label>記録の種類<select id="kind">
+              <option value="book">本</option>
+              <option value="wine">ワイン</option>
+            </select>
+          </label>
+          <label>
+            <span id="titleLabel">題名</span>
+            <input id="title" maxlength="200" required>
+          </label>
+          <label id="authorBox">著者<input id="author" maxlength="100">
+          </label>
+          <div id="wineFields" hidden>
+            <label>産地<input id="region" maxlength="100">
+            </label>
+            <label>品種<input id="grape" maxlength="100">
+            </label>
+          </div>
+          <label>
+            <span id="dateLabel">読んだ日</span>
+            <input id="date" type="date" required>
+          </label>
+          <label>評価<select id="rating">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>
+            <span id="memoLabel">ひとことメモ</span>
+<textarea id="memo" maxlength="3000"></textarea>
+          </label>
+          <label>タグ（カンマまたは「、」で区切ります）<input id="tags" maxlength="300" placeholder="例：休日、また読みたい">
+          </label>
+          <div class="actions">
+            <button>記録を保存します</button>
+            <button type="button" id="reset" class="secondary">入力をリセットします</button>
+          </div>
+        </form>
+      </section>
+      <section>
+        <h2>記録を探します</h2>
+        <div class="grid">
+          <label>種類で絞ります<select id="filterKind">
+              <option value="all">すべて</option>
+              <option value="book">本</option>
+              <option value="wine">ワイン</option>
+            </select>
+          </label>
+          <label>キーワードで検索します<input id="search" type="search" maxlength="200">
+          </label>
+          <label>タグで絞ります<select id="filterTag">
+              <option value="">すべてのタグ</option>
+            </select>
+          </label>
+          <label>並べ方<select id="sort">
+              <option value="date">新しい順</option>
+              <option value="rating">評価が高い順</option>
+            </select>
+          </label>
+        </div>
+        <p id="resultCount">
+        </p>
+        <div id="records">
+        </div>
+      </section>
+      <section>
+        <h2>全体の集計</h2>
+        <p id="totals">
+        </p>
+        <div id="monthly">
+        </div>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+const isText = value => typeof value === 'string';
+const textList = value => Array.isArray(value) && value.length <= 10000 && value.every(isText);
+const validDate = value => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-10-v1';
+const initial = [{
+  id: 'sample-book',
+  kind: 'book',
+  title: '（見本）窓辺の小さな森',
+  author: '（架空）こもれび文庫',
+  region: '',
+  grape: '',
+  date: today(),
+  rating: 4,
+  memo: '静かな時間を楽しめました。',
+  tags: ['休日', '物語']
+}];
+const valid = d => Array.isArray(d) && d.length <= 10000 && d.every(r => r && isText(r.id) && ['book', 'wine'].includes(r.kind) && isText(r.title) && r.title.trim() && ['author', 'region', 'grape', 'memo'].every(k => isText(r[k])) && validDate(r.date) && Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5 && textList(r.tags) && r.tags.every(t => t.trim())) && new Set(d.map(r => r.id)).size === d.length;
+let records = readStore(KEY, initial, valid);
+$('date').value = today();
+function save() {
+  saveStore(KEY, records);
+}
+function switchKind() {
+  const wine = $('kind').value === 'wine';
+  $('wineFields').hidden = !wine;
+  $('authorBox').hidden = wine;
+  $('titleLabel').textContent = wine ? 'ワインの名前' : '題名';
+  $('dateLabel').textContent = wine ? '飲んだ日' : '読んだ日';
+  $('memoLabel').textContent = wine ? '味のメモ' : 'ひとことメモ';
+}
+function reset() {
+  $('recordForm').reset();
+  $('editId').value = '';
+  $('date').value = today();
+  switchKind();
+}
+function render() {
+  const tag = $('filterTag').value,
+    tags = [...new Set(records.flatMap(r => r.tags))].sort();
+  $('filterTag').innerHTML = '<option value="">すべてのタグ</option>' + tags.map(t => `<option>${esc(t)}</option>`).join('');
+  if (tags.includes(tag)) $('filterTag').value = tag;
+  const q = $('search').value.trim().toLocaleLowerCase(),
+    kind = $('filterKind').value;
+  const list = records.filter(r => (kind === 'all' || r.kind === kind) && (!$('filterTag').value || r.tags.includes($('filterTag').value)) && [r.title, r.author, r.region, r.grape, r.memo, ...r.tags].join(' ').toLocaleLowerCase().includes(q));
+  list.sort((a, b) => $('sort').value === 'rating' ? b.rating - a.rating || b.date.localeCompare(a.date) : b.date.localeCompare(a.date));
+  $('resultCount').textContent = `${list.length}件の記録を表示しています。`;
+  $('records').innerHTML = list.map(r => `<div class="item"><h3>${esc(r.title)}</h3><p>${r.kind === 'book' ? '本' : 'ワイン'}・${r.date}・評価 ${r.rating}/5</p><p>${r.kind === 'book' ? '著者：' + esc(r.author) : '産地：' + esc(r.region) + ' ／ 品種：' + esc(r.grape)}</p><p class="output">${esc(r.memo)}</p><p>${r.tags.map(t => `<span class="badge">${esc(t)}</span>`).join('')}</p><div class="actions"><button data-edit="${esc(r.id)}" class="secondary">編集します</button><button data-delete="${esc(r.id)}" class="danger">削除します</button></div></div>`).join('') || '<p>条件に合う記録はありません。</p>';
+  $('totals').textContent = `本は合計${records.filter(r => r.kind === 'book').length}冊、ワインは合計${records.filter(r => r.kind === 'wine').length}本です。`;
+  const months = [...new Set(records.map(r => r.date.slice(0, 7)))].sort().reverse();
+  $('monthly').innerHTML = months.map(m => `<p>${m}：本 ${records.filter(r => r.kind === 'book' && r.date.startsWith(m)).length}冊 ／ ワイン ${records.filter(r => r.kind === 'wine' && r.date.startsWith(m)).length}本です。</p>`).join('') || '<p>記録はまだありません。</p>';
+}
+$('kind').onchange = switchKind;
+$('reset').onclick = reset;
+$('recordForm').onsubmit = e => {
+  e.preventDefault();
+  const r = {
+    id: $('editId').value || uid(),
+    kind: $('kind').value,
+    title: $('title').value.trim(),
+    author: $('author').value.trim(),
+    region: $('region').value.trim(),
+    grape: $('grape').value.trim(),
+    date: $('date').value,
+    rating: Number($('rating').value),
+    memo: $('memo').value.trim(),
+    tags: [...new Set($('tags').value.split(/[,、]/).map(t => t.trim()).filter(Boolean))]
+  };
+  if (!valid([r])) {
+    tell('題名・日付・評価を確認してください。');
+    return;
+  }
+  const i = records.findIndex(x => x.id === r.id);
+  if (i < 0) records.push(r);else records[i] = r;
+  save();
+  reset();
+  render();
+  tell('記録を保存しました。');
+};
+['search', 'filterKind', 'filterTag', 'sort'].forEach(id => $(id).oninput = render);
+$('records').onclick = e => {
+  const id = e.target.dataset.edit,
+    del = e.target.dataset.delete;
+  if (id) {
+    const r = records.find(x => x.id === id);
+    $('editId').value = id;
+    ['kind', 'title', 'author', 'region', 'grape', 'date', 'rating', 'memo'].forEach(k => $(k).value = r[k]);
+    $('tags').value = r.tags.join('、');
+    switchKind();
+    $('title').focus();
+  }
+  if (del && confirm('この記録を削除しますか？')) {
+    records = records.filter(r => r.id !== del);
+    if ($('editId').value === del) reset();
+    save();
+    render();
+  }
+};
+$('export').onclick = () => exportJSON('読書とワインの記録.json', records);
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  records = d;
+  save();
+  reset();
+  render();
+});
+switchKind();
+render();
+</script>
+  </body>
+</html>

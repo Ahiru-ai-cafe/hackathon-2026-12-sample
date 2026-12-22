@@ -1,0 +1,450 @@
+<!--
+元になった要望：現在地から近い観光地を知りたいです
+使っている技術：Geolocation API・ハバーサイン式・localStorage
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>伊豆の観光ガイド｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>伊豆の観光ガイド</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>現在地から近い順に観光スポットを並べます。位置情報が使えないときは三島駅を起点にします。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <p class="note">座標は目安です。距離は直線距離で、移動時間ではありません。現在地は保存しません。「地図で開きます」を押すとGoogle マップへ移動します。</p>
+      <section>
+        <h2>距離の起点</h2>
+        <p id="origin">
+        </p>
+        <div class="actions">
+          <button id="locate">現在地を使います</button>
+          <button id="station" class="secondary">三島駅を使います</button>
+        </div>
+        <div id="spots">
+        </div>
+      </section>
+      <section>
+        <h2 id="editTitle">スポットを追加します</h2>
+        <form id="spotForm">
+          <input id="editId" type="hidden">
+          <label>スポット名<input id="spotName" maxlength="100" required>
+          </label>
+          <div class="grid">
+            <label>緯度（-90〜90）<input id="lat" type="number" step="any" min="-90" max="90" required>
+            </label>
+            <label>経度（-180〜180）<input id="lon" type="number" step="any" min="-180" max="180" required>
+            </label>
+          </div>
+          <div class="actions">
+            <button>保存します</button>
+            <button id="cancelEdit" type="button" class="secondary">入力をリセットします</button>
+          </div>
+        </form>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+const isText = value => typeof value === 'string';
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-03-v1';
+const initial = [['三嶋大社', 35.1222, 138.9186], ['楽寿園', 35.1206, 138.9112], ['柿田川公園', 35.1052, 138.9035], ['修善寺温泉', 34.9709, 138.9286], ['浄蓮の滝', 34.8644, 138.9306], ['大室山', 34.9031, 139.0947], ['城ヶ崎海岸', 34.8930, 139.1370], ['堂ヶ島', 34.7835, 138.7676]].map((s, i) => ({
+  id: 'spot' + i,
+  name: s[0],
+  lat: s[1],
+  lon: s[2]
+}));
+const valid = d => Array.isArray(d) && d.length <= 10000 && d.every(s => s && isText(s.id) && isText(s.name) && s.name.trim() && Number.isFinite(s.lat) && Math.abs(s.lat) <= 90 && Number.isFinite(s.lon) && Math.abs(s.lon) <= 180) && new Set(d.map(s => s.id)).size === d.length;
+let spots = readStore(KEY, initial, valid),
+  origin = {
+    name: '三島駅',
+    lat: 35.1263,
+    lon: 138.9113
+  },
+  requestVersion = 0;
+// 地球を球として、緯度・経度から直線距離を求めます。
+function distance(a, b) {
+  const rad = x => x * Math.PI / 180;
+  const p = rad(b.lat - a.lat),
+    q = rad(b.lon - a.lon);
+  const h = Math.sin(p / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(q / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(Math.min(1, h)), Math.sqrt(Math.max(0, 1 - h)));
+}
+function render() {
+  $('origin').textContent = '起点：' + origin.name;
+  $('spots').innerHTML = spots.length ? [...spots].sort((a, b) => distance(origin, a) - distance(origin, b)).map(s => `<div class="item"><h3>${esc(s.name)} <span class="badge">約${distance(origin, s).toFixed(1)} km</span></h3><p>緯度 ${s.lat}・経度 ${s.lon}</p><div class="actions"><a class="button" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}" target="_blank" rel="noopener noreferrer">地図で開きます</a><button class="secondary" data-edit="${esc(s.id)}">編集します</button><button class="danger" data-delete="${esc(s.id)}">削除します</button></div></div>`).join('') : '<p>スポットを追加してください。</p>';
+}
+function reset() {
+  $('spotForm').reset();
+  $('editId').value = '';
+  $('editTitle').textContent = 'スポットを追加します';
+}
+$('spotForm').onsubmit = e => {
+  e.preventDefault();
+  const s = {
+    id: $('editId').value || uid(),
+    name: $('spotName').value.trim(),
+    lat: Number($('lat').value),
+    lon: Number($('lon').value)
+  };
+  if (!valid([s])) {
+    tell('名前と座標をご確認ください。');
+    return;
+  }
+  const i = spots.findIndex(x => x.id === s.id);
+  if (i < 0) spots.push(s);else spots[i] = s;
+  saveStore(KEY, spots);
+  reset();
+  render();
+  tell('スポットを保存しました。');
+};
+$('cancelEdit').onclick = reset;
+$('spots').onclick = e => {
+  const id = e.target.dataset.edit,
+    del = e.target.dataset.delete;
+  if (id) {
+    const s = spots.find(x => x.id === id);
+    $('editId').value = id;
+    $('spotName').value = s.name;
+    $('lat').value = s.lat;
+    $('lon').value = s.lon;
+    $('editTitle').textContent = 'スポットを編集します';
+    $('spotName').focus();
+  }
+  if (del && confirm('このスポットを削除しますか？')) {
+    spots = spots.filter(s => s.id !== del);
+    saveStore(KEY, spots);
+    if ($('editId').value === del) reset();
+    render();
+  }
+};
+$('station').onclick = () => {
+  requestVersion++;
+  origin = {
+    name: '三島駅',
+    lat: 35.1263,
+    lon: 138.9113
+  };
+  render();
+  tell('三島駅を起点にしました。');
+};
+$('locate').onclick = () => {
+  const version = ++requestVersion;
+  if (!navigator.geolocation) {
+    tell('位置情報が使えないため、三島駅を起点にします。');
+    $('station').click();
+    return;
+  }
+  tell('現在地を確認しています。');
+  navigator.geolocation.getCurrentPosition(p => {
+    if (version !== requestVersion) return;
+    origin = {
+      name: '現在地',
+      lat: p.coords.latitude,
+      lon: p.coords.longitude
+    };
+    render();
+    tell('現在地から近い順に並べました。');
+  }, () => {
+    if (version !== requestVersion) return;
+    origin = {
+      name: '三島駅',
+      lat: 35.1263,
+      lon: 138.9113
+    };
+    render();
+    tell('位置情報を取得できませんでした。三島駅を起点にします。HTTPSやブラウザの許可設定もご確認ください。');
+  }, {
+    timeout: 10000,
+    maximumAge: 60000
+  });
+};
+$('export').onclick = () => exportJSON('観光スポット.json', spots);
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  spots = d;
+  saveStore(KEY, spots);
+  reset();
+  render();
+});
+render();
+</script>
+  </body>
+</html>

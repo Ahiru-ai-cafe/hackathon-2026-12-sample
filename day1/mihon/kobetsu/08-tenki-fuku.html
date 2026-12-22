@@ -1,0 +1,360 @@
+<!--
+元になった要望：天気と行き先に合う服装を知りたいです
+使っている技術：fetch・Open-Meteo・条件分岐
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>天気と服装の提案｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>天気と服装の提案</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>住んでいるところと行き先の、今日・明日の予報を調べます。気温や雨、風、2地点の気温差から服装を提案します。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <p class="note">AIは使いません。選んだ2地点の緯度・経度と予報の取得項目などをOpen-Meteoへ送ります。現在地・お名前・服装などは送りません。</p>
+      <section>
+        <h2>2つの場所を選択します</h2>
+        <form id="weatherForm">
+          <label>住んでいるところ<select id="home"><option selected>三島</option><option>沼津</option><option>熱海</option><option>東京</option></select>
+          </label>
+          <label>行き先<select id="destination"><option>三島</option><option>沼津</option><option>熱海</option><option selected>東京</option></select>
+          </label>
+          <button id="getWeather">今日と明日の予報を調べます</button>
+        </form>
+        <p id="updated">
+        </p>
+        <div id="weather" class="grid">
+        </div>
+        <div id="advice">
+        </div>
+      </section>
+      <section>
+        <h2>提案のルール</h2>
+        <p>最高気温が25℃以上なら薄手の服、20℃以上なら長袖、15℃以上ならカーディガン、10℃以上なら上着、10℃未満ならコートを提案します。最低気温が10℃未満なら朝晩の防寒も添えます。</p>
+        <p>降水確率が50%以上なら傘、風速が8m/s以上なら風を通しにくい上着、2地点の最高または最低気温の差が5℃以上なら羽織るものを提案します。体感に合わせて調整してください。</p>
+        <p><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>（CC BY 4.0）。通信できない場合は予報を表示できません。再度ボタンを押してお試しください。</p>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+function tell(message) {
+  $('status').textContent = message;
+}
+
+// 画面への表示には textContent またはエスケープした文字列を使います。
+
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+// このアプリでの通信は、予報APIだけです。APIキーは使いません。
+async function getJSON(url) {
+  const controller = new AbortController(),
+    timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    });
+    if (!response.ok) throw new Error('通信先から予報を取得できませんでした。');
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function getPlace(name) {
+  const places = {
+    三島: ['35.1187','138.9185'], 沼津: ['35.0956','138.8635'],
+    熱海: ['35.0960','139.0716'], 東京: ['35.6812','139.7671']
+  };
+  const [latitude, longitude] = places[name];
+  const params = new URLSearchParams({
+    latitude, longitude,
+    daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max',
+    timezone: 'Asia/Tokyo',
+    forecast_days: '2',
+    wind_speed_unit: 'ms'
+  });
+  const forecast = await getJSON('https://api.open-meteo.com/v1/forecast?' + params);
+  const d = forecast.daily;
+  if (!d || !Array.isArray(d.time) || d.time.length < 2 || !['temperature_2m_max', 'temperature_2m_min', 'precipitation_probability_max', 'wind_speed_10m_max'].every(k => Array.isArray(d[k]) && d[k].length >= 2)) throw new Error('予報の形式を確認できませんでした。');
+  return {
+    input: name,
+    place: name,
+    daily: d
+  };
+}
+const value = (v, unit) => Number.isFinite(v) ? v + unit : '取得できませんでした';
+function card(result, label) {
+  const d = result.daily;
+  return `<div class="card"><h3>${esc(label)}：${esc(result.input)}</h3><p>取得した地域：${esc(result.place)}</p>${d.time.slice(0, 2).map((date, i) => `<div class="item"><strong>${i === 0 ? '今日' : '明日'}（${esc(date)}）</strong><p>最高 ${value(d.temperature_2m_max[i], '℃')}／最低 ${value(d.temperature_2m_min[i], '℃')}<br>降水確率 ${value(d.precipitation_probability_max[i], '%')}<br>最大風速 ${value(d.wind_speed_10m_max[i], 'm/s')}</p></div>`).join('')}</div>`;
+}
+function advice(home, dest) {
+  return dest.daily.time.slice(0, 2).map((date, i) => {
+    const d = dest.daily,
+      h = home.daily,
+      hi = d.temperature_2m_max[i],
+      lo = d.temperature_2m_min[i],
+      rain = d.precipitation_probability_max[i],
+      wind = d.wind_speed_10m_max[i],
+      tips = [];
+    if (Number.isFinite(hi)) tips.push(hi >= 25 ? '薄手の服で、暑さに合わせて調整してください。' : hi >= 20 ? '長袖のシャツなどがよさそうです。' : hi >= 15 ? 'カーディガンなどを用意してください。' : hi >= 10 ? '上着を用意してください。' : 'コートなどで暖かくしてください。');else tips.push('気温を取得できなかったため、基本の服装は提案できません。');
+    if (Number.isFinite(lo) && lo < 10) tips.push('朝晩は冷えるため、首元なども暖かくしてください。');
+    if (Number.isFinite(rain) && rain >= 50) tips.push('傘を持っていくと安心です。');
+    if (Number.isFinite(wind) && wind >= 8) tips.push('風を通しにくい上着がよさそうです。');
+    const diffs = [];
+    if (Number.isFinite(hi) && Number.isFinite(h.temperature_2m_max[i])) diffs.push(Math.abs(hi - h.temperature_2m_max[i]));
+    if (Number.isFinite(lo) && Number.isFinite(h.temperature_2m_min[i])) diffs.push(Math.abs(lo - h.temperature_2m_min[i]));
+    if (diffs.length && Math.max(...diffs) >= 5) tips.push(`2地点の気温差が最大${Math.max(...diffs).toFixed(1)}℃あるため、脱ぎ着できる羽織るものを持ってください。`);
+    if (!Number.isFinite(rain) || !Number.isFinite(wind)) tips.push('雨または風の情報が足りません。出発前に別の予報でもご確認ください。');
+    return `<section><h3>${i === 0 ? '今日' : '明日'}の行き先での服装</h3>${tips.map(t => `<p>${esc(t)}</p>`).join('')}</section>`;
+  }).join('');
+}
+$('weatherForm').onsubmit = async e => {
+  e.preventDefault();
+  const home = $('home').value.trim(),
+    dest = $('destination').value.trim();
+  if (!home || !dest) {
+    tell('2つの場所を選択してください。');
+    return;
+  }
+  $('getWeather').disabled = true;
+  $('weather').textContent = '';
+  $('advice').textContent = '';
+  $('updated').textContent = '';
+  tell('予報を調べています。');
+  try {
+    const results = await Promise.allSettled([getPlace(home), getPlace(dest)]);
+    const errors = results.filter(r => r.status === 'rejected');
+    $('weather').innerHTML = results.map((r, i) => r.status === 'fulfilled' ? card(r.value, i === 0 ? '住んでいるところ' : '行き先') : `<div class="card"><h3>${i === 0 ? '住んでいるところ' : '行き先'}</h3><p>予報を取得できませんでした。</p></div>`).join('');
+    if (!errors.length) $('advice').innerHTML = advice(results[0].value, results[1].value);else $('advice').textContent = '2地点がそろうと、服装と気温差の提案を表示します。';
+    $('updated').textContent = '取得した時刻：' + new Date().toLocaleString('ja-JP', {
+      timeZone: 'Asia/Tokyo'
+    }) + '（日本時間）';
+    tell(errors.length ? '予報を取得できませんでした。' + errors.map(r => r.reason?.name === 'AbortError' ? '通信が時間切れになりました。' : r.reason?.message || '再度お試しください。').join(' ') : '予報を取得しました。地域名をご確認ください。');
+  } finally {
+    $('getWeather').disabled = false;
+  }
+};
+</script>
+  </body>
+</html>

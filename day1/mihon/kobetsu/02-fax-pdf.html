@@ -1,0 +1,499 @@
+<!--
+元になった要望：届いたPDFをジャンルごとに整理したいです
+使っている技術：File API・Object URL・CSV・localStorage
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDFのジャンル分け｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>PDFのジャンル分け</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>PDFを選び、ファイル名のルールと手動操作でジャンルを付けます。結果のCSVと、名前を付け直したPDFを保存できます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <p class="note">PDFの中身は読みません。中身を読んで自動で分けるにはAIが要ります。この見本はファイル名だけで仮決めします。PDFは外部に送信しません。</p>
+      <section>
+        <h2>PDFを追加します</h2>
+        <div id="drop" class="drop">ここにPDFをドロップできます。<label>またはファイルを選んでください<input id="files" type="file" accept=".pdf,application/pdf" multiple>
+          </label>
+        </div>
+        <p>PDF本体は端末に自動保存しません。再び開いたときは元のPDFを選び直してください。同じファイル名には保存した分類を使います。</p>
+        <div id="fileList">
+        </div>
+      </section>
+      <section>
+        <h2 id="selectedTitle">PDFを選んでください</h2>
+        <div id="genreButtons" class="actions">
+        </div>
+        <p id="previewNote">ブラウザによってはPDFの表示に対応していません。その場合は元のPDFを端末の閲覧アプリで確認してください。</p>
+        <iframe id="preview" title="選んだPDFのプレビュー" hidden>
+        </iframe>
+        <div class="actions">
+          <button id="savePdf" disabled>名前を付けたPDFを保存します</button>
+          <button id="csv" class="secondary">分類結果をCSVで書き出します</button>
+        </div>
+      </section>
+      <section>
+        <h2>ジャンルと仮決めルール</h2>
+        <label>ジャンル一覧（1行に1つ、追加・削除ができます）
+<textarea id="genres"></textarea>
+        </label>
+        <p>名前の変更は下の欄で行います。一覧から削除した分類は「その他」にします。ルールからも削除したジャンルを外してください。</p>
+        <label>名前を変えるジャンル<select id="renameSelect">
+          </select>
+        </label>
+        <label>新しいジャンル名<input id="renameName" maxlength="80">
+        </label>
+        <button id="renameGenre" class="secondary">ジャンル名を変更します</button>
+        <label>ルール表（1行に「キーワード,ジャンル」、上の行を優先します）
+<textarea id="rules" rows="6"></textarea>
+        </label>
+        <button id="saveRules">設定を保存します</button>
+        <button id="applyRules" class="secondary">現在のPDFにルールをもう一度使います</button>
+      </section>
+      <section>
+        <h2>分類と設定の保管</h2>
+        <p>JSONにはPDF本体を含みません。PDFの分類はファイル名をもとに読み込みます。</p>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+const isText = value => typeof value === 'string';
+const textList = value => Array.isArray(value) && value.length <= 10000 && value.every(isText);
+function csvCell(value) {
+  return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+}
+function makeCSV(rows) {
+  return '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+}
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-02-v1';
+const initial = {
+  genres: ['文芸', '実用', '児童', 'コミック', '雑誌', 'その他'],
+  rules: [['小説', '文芸'], ['料理', '実用'], ['絵本', '児童'], ['まんが', 'コミック'], ['月刊', '雑誌']],
+  assigned: {}
+};
+const valid = d => d && textList(d.genres) && d.genres.length > 0 && d.genres.every(g => g.trim() && g.length < 100) && new Set(d.genres).size === d.genres.length && d.genres.includes('その他') && Array.isArray(d.rules) && d.rules.every(r => Array.isArray(r) && r.length === 2 && isText(r[0]) && r[0].trim() && d.genres.includes(r[1])) && d.assigned && typeof d.assigned === 'object' && !Array.isArray(d.assigned) && Object.values(d.assigned).every(g => d.genres.includes(g));
+let settings = readStore(KEY, initial, valid),
+  pdfs = [],
+  selected = -1;
+function guess(name) {
+  const rule = settings.rules.find(r => name.toLowerCase().includes(r[0].toLowerCase()));
+  return rule ? rule[1] : 'その他';
+}
+function persist() {
+  saveStore(KEY, settings);
+}
+function fillSettings() {
+  $('genres').value = settings.genres.join('\n');
+  $('renameSelect').innerHTML = settings.genres.filter(g => g !== 'その他').map(g => `<option>${esc(g)}</option>`).join('');
+  $('rules').value = settings.rules.map(r => r.join(',')).join('\n');
+}
+function render() {
+  $('fileList').innerHTML = pdfs.length ? pdfs.map((p, i) => `<div class="item"><button class="secondary" data-index="${i}" aria-pressed="${selected === i}">${esc(p.file.name)}</button> <span class="badge">${esc(p.genre)}</span></div>`).join('') : '<p>PDFはまだありません。</p>';
+  const p = pdfs[selected];
+  $('savePdf').disabled = !p;
+  $('preview').hidden = !p;
+  $('selectedTitle').textContent = p ? p.file.name : 'PDFを選んでください';
+  $('genreButtons').innerHTML = p ? settings.genres.map((g, i) => `<button data-genre="${i}" class="${g === p.genre ? '' : 'secondary'}" aria-pressed="${g === p.genre}">${esc(g)}にします</button>`).join('') : '';
+  if (p && $('preview').getAttribute('src') !== p.url) $('preview').src = p.url;
+}
+function addFiles(files) {
+  let rejected = 0;
+  for (const file of files) {
+    if (!/\.pdf$/i.test(file.name)) {
+      rejected++;
+      continue;
+    }
+    const existing = pdfs.find(p => p.file.name === file.name);
+    if (existing) {
+      URL.revokeObjectURL(existing.url);
+      existing.file = file;
+      existing.url = URL.createObjectURL(file);
+    } else pdfs.push({
+      file,
+      url: URL.createObjectURL(file),
+      genre: Object.hasOwn(settings.assigned, file.name) ? settings.assigned[file.name] : guess(file.name)
+    });
+  }
+  if (selected < 0 && pdfs.length) selected = 0;
+  pdfs.forEach(p => settings.assigned[p.file.name] = p.genre);
+  persist();
+  render();
+  tell(rejected ? 'PDF以外のファイルは追加しませんでした。' : 'PDFを追加しました。分類をご確認ください。');
+}
+$('files').onchange = e => addFiles(e.target.files);
+$('drop').ondragover = e => {
+  e.preventDefault();
+};
+$('drop').ondrop = e => {
+  e.preventDefault();
+  addFiles(e.dataTransfer.files);
+};
+$('fileList').onclick = e => {
+  if (e.target.dataset.index !== undefined) {
+    selected = Number(e.target.dataset.index);
+    render();
+  }
+};
+$('genreButtons').onclick = e => {
+  const index = e.target.dataset.genre;
+  if (index === undefined) return;
+  const p = pdfs[selected];
+  p.genre = settings.genres[Number(index)];
+  settings.assigned[p.file.name] = p.genre;
+  persist();
+  render();
+};
+$('savePdf').onclick = () => {
+  const p = pdfs[selected];
+  if (p) download((p.genre + '_' + p.file.name).replace(/[\\/:*?"<>|]/g, '_'), p.file, 'application/pdf');
+};
+$('csv').onclick = () => download('PDFの分類.csv', makeCSV([['ファイル名', 'ジャンル'], ...Object.entries(settings.assigned)]), 'text/csv;charset=utf-8');
+$('saveRules').onclick = () => {
+  const genres = $('genres').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!genres.includes('その他')) genres.push('その他');
+  const rules = $('rules').value.split(/\r?\n/).filter(s => s.trim()).map(s => s.split(',').map(t => t.trim()));
+  const assigned = {};
+  for (const [name, g] of Object.entries(settings.assigned)) {
+    assigned[name] = genres.includes(g) ? g : 'その他';
+  }
+  const next = {
+    genres,
+    rules,
+    assigned
+  };
+  if (!valid(next)) {
+    tell('ジャンルは重複させず、ルールは「キーワード,登録したジャンル」の形で入力してください。');
+    return;
+  }
+  settings = next;
+  pdfs.forEach(p => p.genre = settings.assigned[p.file.name] || 'その他');
+  persist();
+  fillSettings();
+  render();
+  tell('設定を保存しました。');
+};
+// 名前を変えると、過去の分類とルールも一緒に変えます。
+$('renameGenre').onclick = () => {
+  const old = $('renameSelect').value,
+    name = $('renameName').value.trim();
+  if (!old || !name || name.length > 80 || settings.genres.includes(name)) {
+    tell('重複しない新しい名前を入力してください。');
+    return;
+  }
+  settings.genres = settings.genres.map(g => g === old ? name : g);
+  settings.rules = settings.rules.map(([keyword, g]) => [keyword, g === old ? name : g]);
+  for (const file of Object.keys(settings.assigned)) {
+    if (settings.assigned[file] === old) settings.assigned[file] = name;
+  }
+  pdfs.forEach(p => {
+    if (p.genre === old) p.genre = name;
+  });
+  $('renameName').value = '';
+  persist();
+  fillSettings();
+  render();
+  tell('ジャンル名を変更しました。');
+};
+$('applyRules').onclick = () => {
+  pdfs.forEach(p => {
+    p.genre = guess(p.file.name);
+    settings.assigned[p.file.name] = p.genre;
+  });
+  persist();
+  render();
+  tell('ファイル名から仮決めしました。');
+};
+$('export').onclick = () => exportJSON('PDF分類の設定.json', settings);
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  settings = d;
+  pdfs.forEach(p => {
+    p.genre = Object.hasOwn(d.assigned, p.file.name) ? d.assigned[p.file.name] : guess(p.file.name);
+    settings.assigned[p.file.name] = p.genre;
+  });
+  persist();
+  fillSettings();
+  render();
+});
+window.addEventListener('beforeunload', () => pdfs.forEach(p => URL.revokeObjectURL(p.url)));
+fillSettings();
+render();
+</script>
+  </body>
+</html>

@@ -1,0 +1,440 @@
+<!--
+元になった要望：noteの記事を書く準備を手伝ってほしいです
+使っている技術：テンプレート・文字数集計・Clipboard API・localStorage
+参加者が作るときの難しさ：梅
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>note記事の下書きの準備｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>note記事の下書きの準備</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>入力した内容から記事の骨組みとChatGPTへのお願い文を作ります。貼り戻した下書きの文字数や文の長さも確認できます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <p class="note">このアプリはAIを呼びません。お願い文は、ご自分でChatGPTに貼って使ってください。</p>
+      <section>
+        <h2>記事の材料を入力します</h2>
+        <form id="materials">
+          <label>テーマ<input id="theme" maxlength="200" required>
+          </label>
+          <label>読んでほしい人<input id="audience" maxlength="200" required>
+          </label>
+          <label>伝えたいこと 1<input id="point1" maxlength="300" required>
+          </label>
+          <label>伝えたいこと 2（任意）<input id="point2" maxlength="300">
+          </label>
+          <label>伝えたいこと 3（任意）<input id="point3" maxlength="300">
+          </label>
+          <label>自分の体験
+<textarea id="experience" maxlength="5000"></textarea>
+          </label>
+          <label>文体<select id="tone">
+              <option>ですます</option>
+              <option>だ・である</option>
+              <option>話し言葉</option>
+            </select>
+          </label>
+          <label>文字数の目安<input id="target" type="number" min="200" max="20000" step="100" value="1200" required>
+          </label>
+          <button>骨組みとお願い文を作ります</button>
+        </form>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>記事の骨組み</h2>
+          <div id="outline" class="output">材料を入れて、上のボタンを押してください。</div>
+        </section>
+        <section>
+          <h2>ChatGPTへのお願い文</h2>
+<pre id="prompt"></pre>
+          <button id="copyPrompt" disabled>お願い文をコピーします</button>
+        </section>
+      </div>
+      <section>
+        <h2>下書きを貼って確認します</h2>
+        <label>下書き（見出しの行は「# 見出し」の形にします）
+<textarea id="draft" rows="12"></textarea>
+        </label>
+        <p id="checks" aria-live="polite">
+        </p>
+        <div id="longSentences">
+        </div>
+        <p class="muted">文字数は空白・改行を除いて数えます。文は「。！？!?」または改行で区切ります。見出し行は文の長さの判定から外します。</p>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+      <label id="copyBox" hidden>手動コピー用の文章
+<textarea id="copyFallback" readonly aria-label="手動コピー用の文章"></textarea>
+      </label>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+async function copyText(text) {
+  try {
+    if (!navigator.clipboard) throw new Error();
+    await navigator.clipboard.writeText(text);
+    tell('コピーしました。');
+  } catch {
+    $('copyBox').hidden = false;
+    $('copyFallback').value = text;
+    $('copyFallback').focus();
+    $('copyFallback').select();
+    tell('自動コピーが使えません。下の選択された文章を手動でコピーしてください。');
+  }
+}
+const isText = value => typeof value === 'string';
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-05-v1',
+  fields = ['theme', 'audience', 'point1', 'point2', 'point3', 'experience', 'tone', 'target', 'draft'];
+const initial = {
+  theme: '休日の小さな楽しみ',
+  audience: '忙しい毎日にひと息つきたい人',
+  point1: '短い時間でも楽しめます',
+  point2: '身近なものから始められます',
+  point3: '',
+  experience: '（見本）休日に、家で育てている草花をスケッチしました。',
+  tone: 'ですます',
+  target: '1200',
+  draft: ''
+};
+const valid = d => d && fields.every(k => isText(d[k])) && ['ですます', 'だ・である', '話し言葉'].includes(d.tone) && Number.isInteger(Number(d.target)) && Number(d.target) >= 200 && Number(d.target) <= 20000;
+let data = readStore(KEY, initial, valid);
+function fill() {
+  fields.forEach(k => $(k).value = data[k]);
+}
+function collect() {
+  fields.forEach(k => data[k] = $(k).value);
+  saveStore(KEY, data);
+}
+function build() {
+  const points = [data.point1, data.point2, data.point3].filter(s => s.trim());
+  if (!data.theme.trim() || !data.audience.trim() || !points.length) {
+    $('outline').textContent = 'テーマ、読んでほしい人、伝えたいことを入力してください。';
+    $('prompt').textContent = '';
+    $('copyPrompt').disabled = true;
+    return;
+  }
+  const blocks = [`# ${data.theme}\n記事全体の題名です。読者が得られることを表します。`, `## はじめに\n${data.audience}の悩みや関心に触れ、記事で伝えることを紹介します。`, ...points.map((p, i) => `## ${i + 1}. ${p}\n主張 → 理由 → 具体例の順で説明します。`), `## 自分の体験から\n${data.experience.trim() || '体験がまだない場合は、この段落を省くか、あとで追記します。'}`, `## おわりに\n要点を短く振り返り、読者が試せる小さな一歩を提案します。`];
+  $('outline').textContent = blocks.join('\n\n');
+  $('prompt').textContent = `noteに載せる記事の下書きを、日本語で作ってください。\nテーマ：${data.theme}\n読んでほしい人：${data.audience}\n伝えたいこと：\n${points.map((p, i) => `${i + 1}. ${p}`).join('\n')}\n自分の体験：${data.experience || '未記入です。体験は創作しないでください。'}\n文体：${data.tone}\n文字数の目安：${data.target}字\n\n次の骨組みを参考に、見出しは「## 」を付けてください。\n${blocks.join('\n\n')}\n\n書かれていない事実や体験は作らず、不明な点は確認事項として示してください。読みやすい長さの文にしてください。`;
+  $('copyPrompt').disabled = false;
+}
+function check() {
+  const text = $('draft').value;
+  const count = [...text.replace(/\s/g, '')].length;
+  const headings = text.split(/\r?\n/).filter(l => /^#{1,6}\s+\S/.test(l)).length;
+  const sentences = text.split(/\r?\n/).filter(l => !/^#{1,6}\s/.test(l)).join('\n').split(/[。！？!?\n]+/).map(s => s.trim()).filter(Boolean);
+  const long = sentences.filter(s => [...s.replace(/\s/g, '')].length > 60);
+  $('checks').textContent = `文字数：${count}字 ／ 目安：${data.target}字 ／ 見出し：${headings}個 ／ 60字を超える文：${long.length}文です。`;
+  $('longSentences').innerHTML = long.map(s => `<p class="note">${esc(s)}</p>`).join('');
+}
+$('materials').onsubmit = e => {
+  e.preventDefault();
+  collect();
+  build();
+  check();
+  tell('骨組みとお願い文を作りました。');
+};
+$('materials').oninput = () => {
+  collect();
+  build();
+  check();
+};
+$('draft').oninput = () => {
+  collect();
+  check();
+};
+$('copyPrompt').onclick = () => copyText($('prompt').textContent);
+$('export').onclick = () => {
+  collect();
+  exportJSON('記事の材料と下書き.json', data);
+};
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  data = d;
+  saveStore(KEY, data);
+  fill();
+  build();
+  check();
+});
+fill();
+build();
+check();
+</script>
+  </body>
+</html>

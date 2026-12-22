@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本 | 引っ越しの買い物リスト</title>
+<style>
+*{box-sizing:border-box}
+body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
+h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
+pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
+a{color:#1f4fd8;display:inline-block;max-width:100%}
+a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
+button,nav a[aria-selected=true]{background:#6b4a32;color:white}
+button{padding-inline:16px}
+span{margin-left:8px}
+
+label,input,textarea,select{display:block;width:100%;min-width:0}
+input[type=checkbox]{display:inline;width:22px;vertical-align:middle}
+#warning,#error{color:#a02315}
+#list{text-align:left;white-space:pre-line}
+</style>
+<body>
+<strong>見本</strong> <a href="../../kobetsu.html">個別のお題に戻る</a>
+<h1>引っ越しの買い物リスト</h1>
+<section><label>予算（円）<input id="budget" inputmode="numeric" value="0"></label>
+<p id="total"></p><strong id="warning" role="status"></strong></section>
+<p id="status" role="status"></p>
+<section><form id="editor">
+<label>買うものの名前<input id="what" required></label>
+<label>置く場所<select id="room"><option>キッチン</option><option>寝室</option><option>お風呂</option><option>その他</option></select></label>
+<label>予定の金額（1つあたりの円）<input id="price" inputmode="numeric" required></label>
+<label>数<input id="count" inputmode="numeric" value="1" required></label>
+<label><input type="checkbox" id="bought"> 買った</label>
+<label>払った金額（その品目の合計、円）<input id="paid" inputmode="numeric" value="0"></label>
+<p id="error" role="alert"></p>
+<button id="submit">追加する</button> <button type="button" id="cancel" hidden>編集をやめる</button>
+</form></section>
+<section><h2>買い物リスト</h2><label><input type="checkbox" id="pending"> まだ買っていないものだけ</label>
+<label>置く場所<select id="filter"><option value="">すべて</option><option>キッチン</option><option>寝室</option><option>お風呂</option><option>その他</option></select></label><div id="list"></div></section>
+<script>
+const $ = id => document.getElementById(id)
+const key = "day1-12-hikkoshi"
+const fields = "what room price count bought paid".split(" ")
+let rows = []
+let editing = null
+
+// 入力欄と記録を同じ名前で結びます。
+function edit(row){
+  editing = row
+  $("editor").reset()
+  $("error").textContent = ""
+  $("submit").textContent = row ? "変更を保存する" : "追加する"
+  $("cancel").hidden = !row
+  if(row){
+    for(const id of fields){
+      if(id === "bought") $(id).checked = row[id]
+      else $(id).value = row[id]
+    }
+    $("editor").scrollIntoView()
+  }
+}
+$("cancel").onclick = () => edit(null)
+$("editor").onsubmit = event => {
+  event.preventDefault()
+  const row = {}
+  for(const id of fields){
+    row[id] = id === "bought" ? $(id).checked : $(id).value.trim()
+  }
+  if(!valid(row)){
+    $("error").textContent = "名前を入れ、金額と数には0以上の整数を入れてください。"
+    return
+  }
+  if(editing) rows[rows.indexOf(editing)] = row
+  else rows.push(row)
+  edit(null)
+
+  save()
+  render()
+}
+
+function showRow(row, text){
+  const card = document.createElement("article")
+  const change = document.createElement("button")
+  const remove = document.createElement("button")
+  card.textContent = text
+  change.textContent = "購入を記録する・直す"
+  change.onclick = () => edit(row)
+  remove.textContent = "削除する"
+  remove.onclick = () => {
+    if(!confirm(row.what + "を削除しますか？")) return
+    if(editing === row) edit(null)
+    rows = rows.filter(item => item !== row)
+    save()
+    render()
+  }
+  card.append(document.createElement("br"), change, " ", remove)
+  $("list").append(card)
+}
+
+// 保存できない場合も、この画面では続けられます。
+function save(){
+  try{
+    localStorage.setItem(key, JSON.stringify({rows, budget}))
+    $("status").textContent = ""
+  }catch{
+    $("status").textContent = "この端末に保存できませんでした。"
+  }
+}
+let budget = "0"
+const integer = s => typeof s === "string" && /^\d+$/.test(s) && Number.isSafeInteger(Number(s))
+function valid(r){
+  return r && typeof r.what === "string" && r.what.trim() &&
+    ["キッチン","寝室","お風呂","その他"].includes(r.room) &&
+    typeof r.bought === "boolean" && [r.price,r.count,r.paid].every(integer) &&
+    Number.isSafeInteger(r.price*r.count)
+}
+$("budget").oninput = () => {
+  const value = $("budget").value
+  if(!integer(value)){
+    $("budget").setCustomValidity("予算には0以上の整数を入れてください。")
+    $("budget").reportValidity()
+    return
+  }
+  $("budget").setCustomValidity("")
+  budget = value
+  save()
+  render()
+}
+$("filter").onchange = $("pending").onchange = render
+function render(){
+  // 合計はしぼり込む前の全品目で計算します。
+  let planned = 0, paid = 0, remaining = Number(budget)
+  $("list").replaceChildren()
+  for(const r of rows){
+    const cost = r.price*r.count
+    planned += cost
+    if(r.bought) paid += Number(r.paid)
+    remaining -= r.bought ? Number(r.paid) : cost
+    if($("pending").checked && r.bought) continue
+    if($("filter").value && $("filter").value !== r.room) continue
+    const state = r.bought ? "買った（"+r.paid+"円）" : "まだ"
+    showRow(r, r.room+"　"+r.what+"　"+state+"\n予定 "+r.price+"円 × "+r.count+" ＝ "+cost+"円")
+  }
+  $("total").textContent = "予定の合計 "+planned+"円　払った合計 "+paid+"円　残り "+remaining+"円"
+  $("warning").textContent = remaining < 0 ? "予算を超えています。" : ""
+}
+try{
+  const saved = JSON.parse(localStorage.getItem(key))
+  if(saved && integer(saved.budget) && Array.isArray(saved.rows) && saved.rows.every(valid)){
+    rows = saved.rows
+    budget = saved.budget
+    $("budget").value = budget
+  }
+}catch{
+  $("status").textContent = "記録を読み込めませんでした。"
+}
+render()
+</script></body></html>

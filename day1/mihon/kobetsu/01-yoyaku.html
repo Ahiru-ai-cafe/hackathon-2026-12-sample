@@ -1,0 +1,416 @@
+<!--
+元になった要望：お店の紹介ページと予約を作りたいです
+使っている技術：HTML・CSS・JavaScript・localStorage
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>お店のページと予約表｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>お店のページと予約表</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>お店の紹介を見て、空いている時間に予約できます。お店側のタブでは予約を取り消せます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <section>
+        <h2>（見本）まちかど喫茶</h2>
+        <p>ゆっくり読書を楽しめる架空の喫茶店です。焼き菓子とお茶をご用意します。</p>
+        <p>営業時間は11:00〜17:00です。1時間ごとに6名様までご予約できます。</p>
+        <p class="note">予約は1台の端末の中だけで動きます。別の人の端末とは共有されません。みんなで使うにはスプレッドシート＋GAS（松）が必要です。</p>
+      </section>
+      <div class="actions" role="tablist" aria-label="画面の切り替え">
+        <button id="guestTab" role="tab" aria-selected="true" aria-controls="guest">予約します</button>
+        <button id="ownerTab" role="tab" aria-selected="false" aria-controls="owner">お店側を開きます</button>
+      </div>
+      <section id="guest" role="tabpanel" aria-labelledby="guestTab">
+        <h2>予約の入力</h2>
+        <form id="booking">
+          <label>日付<input id="date" type="date" required>
+          </label>
+          <label>人数（1〜6名）<input id="people" type="number" min="1" max="6" value="1" required>
+          </label>
+          <label>時間枠<select id="slot" required>
+            </select>
+          </label>
+          <p id="availability">
+          </p>
+          <label>お名前<input id="name" maxlength="80" required autocomplete="name">
+          </label>
+          <label>連絡メモ
+<textarea id="memo" maxlength="1000"></textarea>
+          </label>
+          <button id="reserve">予約します</button>
+        </form>
+      </section>
+      <section id="owner" role="tabpanel" aria-labelledby="ownerTab" hidden>
+        <h2>日ごとの予約一覧</h2>
+        <label>確認する日付<input id="ownerDate" type="date">
+        </label>
+        <div id="bookings">
+        </div>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <p>お名前を含みますので、書き出したファイルは大切に保管してください。</p>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+const isText = value => typeof value === 'string';
+const validDate = value => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+
+const KEY = 'mishima-01-v1',
+  slots = ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
+const valid = data => Array.isArray(data) && data.length <= 10000 && data.every(r => r && isText(r.id) && validDate(r.date) && slots.includes(r.slot) && isText(r.name) && r.name.trim() && isText(r.memo) && Number.isInteger(r.people) && r.people >= 1 && r.people <= 6) && new Set(data.map(r => r.id)).size === data.length && data.every(r => data.filter(x => x.date === r.date && x.slot === r.slot).reduce((sum, x) => sum + x.people, 0) <= 6);
+let records = readStore(KEY, [], valid);
+$('date').value = $('ownerDate').value = today();
+$('date').min = today();
+function remaining(date, slot) {
+  return 6 - records.filter(r => r.date === date && r.slot === slot).reduce((sum, r) => sum + r.people, 0);
+}
+function render() {
+  const old = $('slot').value,
+    n = Number($('people').value);
+  $('slot').innerHTML = slots.map(s => {
+    const left = remaining($('date').value, s);
+    return `<option value="${s}" ${left < n ? 'disabled' : ''}>${s}〜${Number(s.slice(0, 2)) + 1}:00（${left === 0 ? '満席です' : '残り' + left + '席です'}）</option>`;
+  }).join('');
+  if (slots.includes(old) && remaining($('date').value, old) >= n) $('slot').value = old;
+  const available = slots.some(s => remaining($('date').value, s) >= n);
+  $('reserve').disabled = !available;
+  $('availability').textContent = available ? '人数分の空きがある時間を選んでください。' : 'この人数で予約できる枠がありません。日付か人数を変えてください。';
+  const list = records.filter(r => r.date === $('ownerDate').value).sort((a, b) => a.slot.localeCompare(b.slot));
+  $('bookings').innerHTML = list.length ? list.map(r => `<div class="item"><strong>${esc(r.slot)}・${esc(r.name)} 様・${r.people}名</strong><p>${esc(r.memo) || 'メモはありません。'}</p><button class="danger" data-cancel="${esc(r.id)}">この予約を取り消します</button></div>`).join('') : '<p>この日の予約はありません。</p>';
+}
+['date', 'people'].forEach(id => $(id).addEventListener('input', render));
+$('ownerDate').onchange = render;
+$('booking').onsubmit = e => {
+  e.preventDefault();
+  const n = Number($('people').value),
+    date = $('date').value,
+    slot = $('slot').value;
+  if (!validDate(date) || date < today() || !slots.includes(slot) || !Number.isInteger(n) || n < 1 || n > remaining(date, slot) || !$('name').value.trim()) {
+    tell('日付・人数・お名前と空き状況をご確認ください。');
+    return;
+  }
+  records.push({
+    id: uid(),
+    date,
+    slot,
+    people: n,
+    name: $('name').value.trim(),
+    memo: $('memo').value.trim()
+  });
+  saveStore(KEY, records);
+  $('ownerDate').value = date;
+  $('name').value = '';
+  $('memo').value = '';
+  render();
+  tell('予約しました。お店側のタブでも確認できます。');
+};
+$('bookings').onclick = e => {
+  const id = e.target.dataset.cancel;
+  if (!id) return;
+  if (!confirm('この予約を取り消しますか？')) return;
+  records = records.filter(r => r.id !== id);
+  saveStore(KEY, records);
+  render();
+  tell('予約を取り消しました。');
+};
+function tab(owner) {
+  $('guest').hidden = owner;
+  $('owner').hidden = !owner;
+  $('guestTab').setAttribute('aria-selected', String(!owner));
+  $('ownerTab').setAttribute('aria-selected', String(owner));
+}
+$('guestTab').onclick = () => tab(false);
+$('ownerTab').onclick = () => tab(true);
+$('export').onclick = () => exportJSON('予約.json', records);
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  records = d;
+  saveStore(KEY, records);
+  render();
+});
+render();
+</script>
+  </body>
+</html>

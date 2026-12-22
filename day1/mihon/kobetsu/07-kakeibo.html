@@ -1,0 +1,674 @@
+<!--
+元になった要望：家計簿を簡単に付けたいです
+使っている技術：localStorage・CSV読み書き・集計・CSS横棒グラフ
+参加者が作るときの難しさ：竹
+-->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>かんたん家計簿｜三島AIハッカソン見本</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#203632;
+  --main:#246b58;
+  --pale:#edf5ef;
+  --line:#c7d8ce;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f6f5ef;
+  color:var(--ink);
+  font:16px/1.7 system-ui,sans-serif;
+}
+header,main,footer {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+header {
+  padding-bottom:4px;
+}
+h1 {
+  font-size:clamp(1.6rem,5vw,2.2rem);
+  line-height:1.4;
+}
+h2 {
+  font-size:1.25rem;
+}
+h3 {
+  font-size:1.05rem;
+}
+a {
+  color:#145a81;
+  overflow-wrap:anywhere;
+}
+.home {
+  display:inline-block;
+  min-height:44px;
+  padding-top:8px;
+}
+.card,section {
+  padding:20px;
+  margin:16px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+  gap:18px;
+}
+.grid > * {
+  min-width:0;
+}
+label {
+  display:block;
+  margin:12px 0;
+  font-weight:600;
+}
+input,select,textarea,button {
+  font:inherit;
+  max-width:100%;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea {
+  display:block;
+  width:100%;
+  min-height:44px;
+  border:1px solid #879d93;
+  padding:9px 11px;
+  border-radius:7px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+button,.button {
+  min-height:44px;
+  border:1px solid var(--main);
+  border-radius:8px;
+  background:var(--main);
+  color:white;
+  padding:9px 15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+button.secondary,.button.secondary {
+  color:var(--main);
+  background:white;
+}
+button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+button.danger {
+  background:#96443b;
+  border-color:#96443b;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin:14px 0;
+}
+.note {
+  background:var(--pale);
+  padding:12px;
+  border-radius:8px;
+}
+.muted {
+  color:#526b61;
+}
+.status {
+  min-height:1.7em;
+  overflow-wrap:anywhere;
+}
+.status:not(:empty) {
+  background:#fff4cc;
+  padding:10px;
+  border-radius:7px;
+}
+.item {
+  border-top:1px solid var(--line);
+  padding:14px 0;
+  overflow-wrap:anywhere;
+}
+.item:first-child {
+  border-top:0;
+}
+.badge {
+  display:inline-block;
+  background:var(--pale);
+  padding:2px 9px;
+  border-radius:6px;
+  margin:3px;
+}
+pre,.output {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:inherit;
+}
+.bar {
+  height:18px;
+  background:var(--main);
+  border-radius:4px;
+  max-width:100%;
+}
+canvas {
+  width:100%;
+  height:auto;
+  display:block;
+}
+iframe {
+  width:100%;
+  height:600px;
+  border:1px solid var(--line);
+}
+[hidden] {
+  display:none!important;
+}
+:focus-visible {
+  outline:3px solid #e5a526;
+  outline-offset:3px;
+}
+input[type=file] {
+  overflow:hidden;
+}
+.drop {
+  border:2px dashed var(--main);
+  padding:24px;
+  border-radius:10px;
+  text-align:center;
+}
+footer {
+  font-size:.9rem;
+}
+@media(max-width:450px) {
+  header,main,footer {
+    padding:14px;
+  }
+  section,.card {
+    padding:14px;
+  }
+  iframe {
+    height:420px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="../../kobetsu.html">お題を選ぶページへ戻ります</a>
+      <h1>かんたん家計簿</h1>
+      <p>
+        <strong>このアプリでできること</strong>
+        <br>支出を記録して、月ごと・分類ごとの合計を確認します。前月との比較やCSVの書き出し・読み込みもできます。</p>
+    </header>
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite">
+      </p>
+      <p id="storageStatus" class="status" role="status" aria-live="polite">
+      </p>
+      <section>
+        <h2>支出を記録します</h2>
+        <form id="entryForm">
+          <label>日付<input id="date" type="date" required>
+          </label>
+          <label>金額（円、1〜1億円）<input id="amount" type="number" min="1" max="100000000" step="1" required inputmode="numeric">
+          </label>
+          <label>分類<select id="category">
+            </select>
+          </label>
+          <label>メモ<input id="memo" maxlength="300">
+          </label>
+          <button>支出を追加します</button>
+        </form>
+      </section>
+      <section>
+        <h2>月ごとの集計</h2>
+        <label>確認する月<input id="month" type="month">
+        </label>
+        <p id="total">
+        </p>
+        <p id="comparison">
+        </p>
+        <div id="chart">
+        </div>
+        <div id="entries">
+        </div>
+      </section>
+      <section>
+        <h2>分類を編集します</h2>
+        <label>分類一覧（1行に1つ、追加・削除ができます）
+<textarea id="categories"></textarea>
+        </label>
+        <p>名前の変更は下の欄で行います。一覧から削除した分類の記録は「その他」に移します。</p>
+        <button id="saveCategories">分類一覧を保存します</button>
+        <label>名前を変える分類<select id="renameSelect">
+          </select>
+        </label>
+        <label>新しい分類名<input id="renameName" maxlength="80">
+        </label>
+        <button id="renameCategory" class="secondary">分類名を変更します</button>
+      </section>
+      <section>
+        <h2>データの保管</h2>
+        <button id="csvExport" class="secondary">CSVを書き出します</button>
+        <label>CSVを読み込みます（記録を置き換えます。分類は追加します）<input id="csvImport" type="file" accept=".csv,text/csv">
+        </label>
+        <p>列は「日付,金額,分類,メモ」です。設定もまとめて残す場合はJSONを使ってください。</p>
+        <div class="actions">
+          <button id="export" class="secondary">JSONを書き出します</button>
+        </div>
+        <label>バックアップを読み込みます（現在のデータを置き換えます）<input id="import" type="file" accept=".json,application/json">
+        </label>
+      </section>
+      <section id="cards">
+        <h2>カードの明細を読み込みます</h2>
+        <p>架空の明細だけを使います。1行目は列名、2行目から1行に1件です。金額は1〜1億円です。</p>
+        <label>ファイルの文字コード<select id="encoding"><option>UTF-8</option><option>Shift_JIS</option></select></label>
+        <label>明細CSV<input type="file" id="statement" accept=".csv"></label>
+        <label>またはここに貼ります<textarea id="raw" rows="5"></textarea></label>
+        <button id="example">架空の明細を入れる</button>
+        <label>日付<select id="when"></select></label>
+        <label>お店の名前<select id="shop"></select></label>
+        <label>金額<select id="cost"></select></label>
+        <label>言葉,項目（1行に1組）<textarea id="rules" rows="4"></textarea></label>
+        <p>大文字と小文字を区別せず、お店の名前に含まれる言葉を上から探します。</p>
+        <button id="preview">結果を確認する</button>
+        <p id="report" role="status"></p><div id="review"></div>
+        <button id="commit" disabled>取り込む</button>
+      </section>
+    </main>
+    <footer>三島AIハッカソン・学習用の見本です。入力した内容は、この端末で扱います。</footer>
+<script>
+'use strict';
+
+// 共通の小さな道具です。保存できない環境でも、操作は続けられます。
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[c]);
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+function tell(message) {
+  $('status').textContent = message;
+}
+function readStore(key, fallback, validate) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const data = JSON.parse(raw);
+    if (!validate(data)) throw new Error();
+    return data;
+  } catch {
+    $('storageStatus').textContent = '保存したデータを読めませんでした。この画面では操作できます。必要なデータは書き出してください。';
+    return fallback;
+  }
+}
+function saveStore(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    $('storageStatus').textContent = '';
+  } catch {
+    $('storageStatus').textContent = '端末に保存できませんでした。画面の操作は続けられます。書き出して保管してください。';
+  }
+}
+// 画面への表示には textContent またはエスケープした文字列を使います。
+function download(name, text, type = 'application/json') {
+  const blob = text instanceof Blob ? text : new Blob([text], {
+    type
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function exportJSON(name, data) {
+  download(name, JSON.stringify(data, null, 2));
+}
+async function loadJSON(file, validate, apply) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validate(data)) throw new Error();
+    apply(data);
+    tell('データを読み込みました。');
+  } catch {
+    tell('読み込めませんでした。このアプリから書き出した形式のファイルを選んでください。');
+  }
+}
+const isText = value => typeof value === 'string';
+const textList = value => Array.isArray(value) && value.length <= 10000 && value.every(isText);
+const validDate = value => isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+function csvCell(value) {
+  return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+}
+function makeCSV(rows) {
+  return '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+}
+// 引用符の中のカンマ・改行・二重引用符も読み取るCSVの道具です。
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [],
+    cell = '',
+    quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (quoted || cell === '') {
+        quoted = !quoted;
+      } else throw new Error();
+    } else if (c === ',' && !quoted) {
+      row.push(cell);
+      cell = '';
+    } else if ((c === '\n' || c === '\r') && !quoted) {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else cell += c;
+  }
+  if (quoted) throw new Error();
+  if (cell !== '' || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+const KEY = 'mishima-07-v1';
+const initial = {
+  categories: ['食費', '日用品', '交通', '医療', 'こども', 'その他'],
+  entries: []
+};
+const validEntry = r => r && isText(r.id) && validDate(r.date) && Number.isSafeInteger(r.amount) && r.amount > 0 && r.amount <= 100000000 && isText(r.category) && r.category.trim() && isText(r.memo);
+const valid = d => d && textList(d.categories) && d.categories.length > 0 && d.categories.every(c => c.trim()) && new Set(d.categories).size === d.categories.length && d.categories.includes('その他') && Array.isArray(d.entries) && d.entries.length <= 10000 && d.entries.every(r => validEntry(r) && d.categories.includes(r.category)) && new Set(d.entries.map(r => r.id)).size === d.entries.length;
+let data = readStore(KEY, initial, valid);
+$('date').value = today();
+$('month').value = today().slice(0, 7);
+const yen = n => n.toLocaleString('ja-JP') + '円';
+function save() {
+  saveStore(KEY, data);
+}
+function fill() {
+  const old = $('category').value;
+  $('category').innerHTML = data.categories.map(c => `<option>${esc(c)}</option>`).join('');
+  if (data.categories.includes(old)) $('category').value = old;
+  $('categories').value = data.categories.join('\n');
+  $('renameSelect').innerHTML = data.categories.filter(c => c !== 'その他').map(c => `<option>${esc(c)}</option>`).join('');
+}
+function render() {
+  const month = $('month').value;
+  if (!/^\d{4}-\d{2}$/.test(month)) {
+    $('total').textContent = '月を選んでください。';
+    $('comparison').textContent = '';
+    $('chart').textContent = '';
+    $('entries').textContent = '';
+    return;
+  }
+  const [year, m] = month.split('-').map(Number),
+    prev = m === 1 ? `${year - 1}-12` : `${year}-${String(m - 1).padStart(2, '0')}`;
+  const list = data.entries.filter(r => r.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date));
+  const sum = rows => rows.reduce((s, r) => s + r.amount, 0),
+    total = sum(list),
+    previous = sum(data.entries.filter(r => r.date.startsWith(prev)));
+  $('total').textContent = `${month}の支出合計は ${yen(total)} です（${list.length}件）。`;
+  const diff = total - previous;
+  $('comparison').textContent = `前月（${prev}）は${yen(previous)}です。前月より${yen(Math.abs(diff))}${diff > 0 ? '多いです' : diff < 0 ? '少ないです' : 'の差です'}。${previous ? `増減率は${(diff / previous * 100).toFixed(1)}%です。` : '前月が0円のため増減率は計算しません。'}`;
+  $('chart').innerHTML = data.categories.map(c => {
+    const amount = sum(list.filter(r => r.category === c)),
+      percent = total ? amount / total * 100 : 0;
+    return `<div class="item"><p>${esc(c)}：${yen(amount)}（${percent.toFixed(1)}%）</p><div class="bar" style="width:${percent}%" role="img" aria-label="${esc(c)} ${percent.toFixed(1)}パーセント"></div></div>`;
+  }).join('');
+  $('entries').innerHTML = list.map(r => `<div class="item"><strong>${r.date}・${esc(r.category)}・${yen(r.amount)}</strong><p>${esc(r.memo)}</p><button class="danger" data-delete="${esc(r.id)}">この支出を削除します</button></div>`).join('') || '<p>この月の記録はありません。</p>';
+}
+$('entryForm').onsubmit = e => {
+  e.preventDefault();
+  const r = {
+    id: uid(),
+    date: $('date').value,
+    amount: Number($('amount').value),
+    category: $('category').value,
+    memo: $('memo').value.trim()
+  };
+  if (!validEntry(r) || !data.categories.includes(r.category)) {
+    tell('日付・金額・分類をご確認ください。');
+    return;
+  }
+  data.entries.push(r);
+  $('month').value = r.date.slice(0, 7);
+  $('amount').value = '';
+  $('memo').value = '';
+  save();
+  render();
+  tell('支出を追加しました。');
+};
+$('month').oninput = render;
+$('entries').onclick = e => {
+  const id = e.target.dataset.delete;
+  if (id && confirm('この支出を削除しますか？')) {
+    data.entries = data.entries.filter(r => r.id !== id);
+    save();
+    render();
+  }
+};
+$('saveCategories').onclick = () => {
+  const next = $('categories').value.split(/\r?\n/).map(c => c.trim()).filter(Boolean);
+  if (!next.includes('その他')) next.push('その他');
+  if (!next.length || new Set(next).size !== next.length) {
+    tell('分類は重複しないようにしてください。');
+    return;
+  }
+  data.entries.forEach(r => {
+    if (!next.includes(r.category)) r.category = 'その他';
+  });
+  data.categories = next;
+  save();
+  fill();
+  render();
+  tell('分類を保存しました。');
+};
+// 名前の変更では、登録済みの支出の分類も更新します。
+$('renameCategory').onclick = () => {
+  const old = $('renameSelect').value,
+    name = $('renameName').value.trim();
+  if (!old || !name || name.length > 80 || data.categories.includes(name)) {
+    tell('重複しない新しい名前を入力してください。');
+    return;
+  }
+  data.categories = data.categories.map(c => c === old ? name : c);
+  data.entries.forEach(r => {
+    if (r.category === old) r.category = name;
+  });
+  $('renameName').value = '';
+  save();
+  fill();
+  render();
+  tell('分類名を変更しました。');
+};
+$('csvExport').onclick = () => download('家計簿.csv', makeCSV([['日付', '金額', '分類', 'メモ'], ...data.entries.map(r => [r.date, r.amount, r.category, r.memo])]), 'text/csv;charset=utf-8');
+$('csvImport').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const rows = parseCSV(await file.text());
+    if (JSON.stringify(rows.shift()) !== JSON.stringify(['日付', '金額', '分類', 'メモ'])) throw new Error();
+    const entries = rows.map(row => {
+      if (row.length !== 4 || !/^\d+$/.test(row[1])) throw new Error();
+      return {
+        id: uid(),
+        date: row[0],
+        amount: Number(row[1]),
+        category: row[2].trim(),
+        memo: row[3]
+      };
+    });
+    const next = {
+      categories: [...new Set([...data.categories, ...entries.map(r => r.category)])],
+      entries
+    };
+    if (!valid(next)) throw new Error();
+    data = next;
+    save();
+    fill();
+    render();
+    tell('CSVを読み込みました。');
+  } catch {
+    tell('CSVを読み込めませんでした。列名と日付・金額をご確認ください。現在の記録は変更しませんでした。');
+  }
+};
+$('export').onclick = () => exportJSON('家計簿.json', data);
+$('import').onchange = e => loadJSON(e.target.files[0], valid, d => {
+  data = d;
+  save();
+  fill();
+  render();
+});
+fill();
+render();
+// 明細のルールは家計簿のバックアップとは別に保存します。
+const rulesKey = KEY + '-rules';
+$('rules').value = readStore(rulesKey, 'スーパー,食費\n電車,交通', isText);
+let draft = [];
+function clearReview(){
+  draft = [];
+  $('commit').disabled = true;
+  $('review').replaceChildren();
+  $('report').textContent = '';
+}
+const columns = ['when','shop','cost'];
+function lines(){
+  return $('raw').value.trimEnd().split(/\r\n?|\n/);
+}
+function headers(){
+  clearReview();
+  try {
+    const names = parseCSV(lines()[0])[0] || [];
+    columns.forEach((id,i) => {
+      $(id).replaceChildren();
+      names.forEach((name,j) => $(id).add(new Option(name, j)));
+      $(id).selectedIndex = i;
+    });
+  } catch {
+    $('report').textContent = '1行目の列名を確認してください。';
+  }
+}
+$('raw').oninput = headers;
+for(const id of columns) $(id).onchange = clearReview;
+$('rules').oninput = () => {
+  clearReview();
+  saveStore(rulesKey, $('rules').value);
+};
+$('example').onclick = () => {
+  $('raw').value = '日付,お店の名前,金額\n2026/12/01,星スーパー,"¥1,200"\n2026年12月2日,空電車,320円\n2026-12-03,月商店,500';
+  headers();
+};
+async function readStatement(){
+  const file = $('statement').files[0];
+  if(!file) return;
+  $('raw').value = '';
+  headers();
+  try {
+    $('raw').value = new TextDecoder($('encoding').value,{fatal:true}).decode(await file.arrayBuffer());
+    headers();
+  } catch {
+    $('report').textContent = '開けませんでした。文字コードを確認してください。';
+  }
+}
+$('statement').onchange = $('encoding').onchange = readStatement;
+
+function cardEntry(cells, rules){
+  const [dateText,memo,price] = columns.map(id => cells[$(id).selectedIndex].trim());
+  const parts = dateText.match(/^(\d{4})([/-])(\d{1,2})\2(\d{1,2})$/) ||
+    dateText.match(/^(\d{4})(年)(\d{1,2})月(\d{1,2})日$/);
+  if(!parts || !memo || !/^[¥￥\\]?\s*(?:\d+|\d{1,3}(?:,\d{3})+)\s*円?$/.test(price)) throw new Error();
+  const date = parts[1]+'-'+parts[3].padStart(2,'0')+'-'+parts[4].padStart(2,'0');
+  const amount = Number(price.replace(/\D/g,''));
+  const match = rules.find(([word]) => memo.toLowerCase().includes(word.toLowerCase()));
+  const entry = {id:uid(), date, memo, amount, category:match ? match[1] : '未分類'};
+  if(!validEntry(entry)) throw new Error();
+  return entry;
+}
+$('preview').onclick = () => {
+  clearReview();
+  const rules = $('rules').value.split('\n').map(line => line.split(',').map(s => s.trim()))
+    .filter(pair => pair.length === 2 && pair.every(Boolean));
+  const categories = new Set([...data.categories,'未分類',...rules.map(pair => pair[1])]);
+  const skipped = [];
+  const source = lines();
+  let width;
+  try { width = parseCSV(source[0])[0]?.length; }
+  catch { $('report').textContent = '1行目の列名を確認してください。'; return; }
+  if(new Set(columns.map(id => $(id).selectedIndex)).size !== 3 || !width){
+    $('report').textContent = '異なる3列を選んでください。';
+    return;
+  }
+  for(let i=1; i<source.length; i++){
+    try {
+      const cells = parseCSV(source[i])[0];
+      if(cells.length !== width) throw new Error();
+      const entry = cardEntry(cells,rules);
+      const label = document.createElement('label');
+      label.textContent = entry.date+' '+entry.memo+' '+yen(entry.amount);
+      const select = document.createElement('select');
+      for(const name of categories) select.add(new Option(name,name));
+      select.value = entry.category;
+      select.onchange = () => entry.category = select.value;
+      label.append(select);
+      $('review').append(label);
+      draft.push(entry);
+    } catch {
+      skipped.push(i+1);
+    }
+  }
+  $('report').textContent = '取り込み予定 '+draft.length+'件。除外 '+skipped.length+'件'+
+    (skipped.length ? '（'+skipped.join('、')+'行目）' : '')+'。';
+  $('commit').disabled = !draft.length;
+};
+$('commit').onclick = () => {
+  if(!draft.length) return;
+  const next = {
+    categories: [...new Set([...data.categories,...draft.map(r => r.category)])],
+    entries: data.entries.concat(draft)
+  };
+  if(!valid(next)){
+    $('report').textContent = '追加できません。記録は合計1万件までです。';
+    return;
+  }
+  data = next;
+  $('month').value = draft[0].date.slice(0,7);
+  const report = $('report').textContent;
+  clearReview();
+  $('report').textContent = report.replace('取り込み予定','追加しました');
+  save();
+  fill();
+  render();
+};
+</script>
+  </body>
+</html>
