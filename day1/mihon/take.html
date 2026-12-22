@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本 | 集まりの出欠メモ</title>
+<style>
+*{box-sizing:border-box}
+body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
+h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
+pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
+a{color:#1f4fd8;display:inline-block;max-width:100%}
+a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
+button,nav a[aria-selected=true]{background:#6b4a32;color:white}
+button{padding-inline:16px}
+span{margin-left:8px}
+
+label,input,textarea{display:block;width:100%}
+input,textarea{cursor:text}
+input[type=checkbox]{display:inline;width:24px;min-height:24px;vertical-align:middle}
+#total{position:sticky;top:0;background:white;padding:8px;border:1px solid #e7d3bd;border-radius:14px}
+#card{white-space:pre-wrap}
+</style>
+<body>
+<strong>見本</strong>　<a href="../index.html">手順ページへ戻ります</a>
+<h1>集まりの出欠メモ</h1>
+<p id="total" aria-live="polite"></p>
+<div id="warning" role="status"></div>
+<section>
+<label>集まりの名前<input></label>
+<label>日時<input></label>
+<label>場所<input></label>
+<form id="add">
+<label>架空の名前<input id="person" placeholder="参加者A"></label>
+<button>追加する</button>
+</form>
+<div id="people"></div>
+</section>
+<section>
+<h2>集まりのまとめ</h2>
+<textarea aria-label="コピーする文章" id="message" rows="5" readonly></textarea>
+<button id="copy">文章をコピーする</button>
+<span id="notice" aria-live="polite"></span>
+</section>
+<script>
+const get = id => document.getElementById(id)
+const message = get('message')
+
+const key = 'day1-take'
+const states = ['未回答','出席','欠席']
+let people = []
+const fields = [...document.querySelectorAll('section > label input')]
+
+// 保存した内容が読めないときは空の一覧で始めます。
+function restore(){
+  try {
+    const data = JSON.parse(localStorage.getItem(key))
+    if (!data) return
+    if (!Array.isArray(data.people) || !data.people.every(p =>
+      typeof p.name === 'string' && states.includes(p.status))) return
+    if (!Array.isArray(data.info) || !data.info.every(v => typeof v === 'string')) return
+    fields.forEach((field,i) => field.value = data.info[i] || '')
+    people = data.people
+  } catch {
+    get('warning').textContent = '保存した内容を読み込めませんでした。'
+  }
+}
+
+function save(){
+  try {
+    localStorage.setItem(key, JSON.stringify({people, info: fields.map(field => field.value)}))
+  } catch {
+    get('warning').textContent = 'この画面では保存できません。'
+  }
+}
+
+function addPerson(name){
+  name = name.trim()
+  if (!name) return
+  people.push({name, status:'未回答' })
+  render()
+  save()
+}
+
+get('add').onsubmit = event => {
+  event.preventDefault()
+  const input = get('person')
+  addPerson(input.value)
+  input.value = ''
+  input.focus()
+}
+
+function removePerson(index){
+  if (!confirm('この人を削除しますか？')) return
+  people.splice(index,1)
+  render()
+  save()
+}
+
+// まとめには集まりの情報と人数だけを使います。
+function update(){
+  const counts = states.map(s => s + ' ' + people.filter(p => p.status === s).length + '人')
+  get('total').textContent = counts.join('　')
+  const [title,time,place] = fields.map(f => f.value)
+  message.value = [title || '集まりの出欠', '日時：' + time, '場所：' + place, ...counts].join('\n')
+}
+for(const field of fields) field.oninput = () => { update(); save() }
+
+// 名前は文字として表示し、1人ずつ選択欄を作ります。
+function render(){
+  const list = get('people')
+  list.replaceChildren()
+  people.forEach((person,index) => {
+    const row = document.createElement('article')
+    row.textContent = person.name + '　'
+    const select = document.createElement('select')
+    select.setAttribute('aria-label',person.name + 'の出欠')
+    for(const state of states) select.add(new Option(state,state))
+    select.value = person.status
+    select.onchange = () => {
+      person.status = select.value
+      update()
+      save()
+    }
+    row.append(select)
+    const button = document.createElement('button')
+    button.textContent = '削除する'
+    button.onclick = () => removePerson(index)
+    row.append(button)
+    list.append(row)
+  })
+  update()
+}
+restore()
+render()
+
+// 自動コピーが使えないときは文章を選択します。
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(message.value)
+    get('notice').textContent = 'コピーしました'
+  } catch {
+    message.focus()
+    message.select()
+    get('notice').textContent = '選択した文章を手動でコピーしてください。'
+  }
+}
+</script>
+</body></html>

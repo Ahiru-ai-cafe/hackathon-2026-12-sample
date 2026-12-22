@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AIと作ったHTMLを貼って、その場で動かすページです。">
+<link rel="icon" href="/images/cafe-illustration-icon.png">
+<title>貼って動かすページ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;overflow-wrap:anywhere}
+main{max-width:860px;margin:auto;padding:16px}
+h1,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:white;padding:16px;color:inherit;font:inherit}
+textarea{display:block;width:100%;background:#fff4e6;font:16px/1.5 monospace;margin:12px 0;resize:vertical}
+button{cursor:pointer;min-height:44px;padding:7px 12px;margin:4px 0}
+.primary{background:#6b4a32;color:white}
+a{color:#1f4fd8;display:inline-block;min-height:44px;padding:7px 0}
+button:disabled{color:#786b61;cursor:default}
+#player:not([hidden]){display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{padding:0 4px;max-height:50%;overflow:auto}
+nav{display:flex;gap:4px}
+nav button{flex:auto;font:16px/1.25 sans-serif;padding:2px;min-width:0}
+iframe{flex:1;width:100%;min-height:0;border:0;background:white}
+#detail{white-space:pre-wrap;max-height:16vh;overflow:auto}
+</style>
+<body>
+<main id="editor">
+<a href="index.html">手順ページへ戻ります</a>
+<h1>貼って動かすページ</h1>
+<p>AIが出したHTMLを貼って「動かす」を押します。</p>
+<section>
+<strong>自分がAIと作ったコードだけを貼ってください。</strong><br>
+本物の名前や連絡先、パスワードは入れません。
+<p><button id="paste">クリップボードから貼る</button></p>
+<label for="code">コード</label>
+<textarea id="code" rows="9" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<button class="primary" id="run">動かす</button>
+<button id="clear">全部消す</button>
+<button id="undo">1つ前に戻す</button>
+<div role="status" id="notice"></div>
+<p>GitHubに上げるときに使います。</p>
+<button id="save">index.html として保存</button>
+<button id="copy">コードをコピーする</button>
+</section>
+</main>
+<div id="player" hidden>
+<header>
+<nav>
+<button id="back">コードに戻る</button>
+<button id="restart">動かし直す</button>
+<button id="reset">記録を消す</button>
+</nav>
+<div id="errors" role="alert" hidden>
+<strong>うまく動いていないところがあります。</strong>
+<div id="detail"></div>
+<button id="report">AIに渡す文章をコピーする</button>
+<span id="result" role="status"></span>
+</div>
+</header>
+<iframe title="貼ったコードのアプリ" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups" allow="clipboard-write *"></iframe>
+</div>
+<script>
+function extractHtml(text) {
+  const start = /<!doctype\b|<html\b/i
+  const blocks = Array.from(text.matchAll(/```([\s\S]*?)(?:```|$)/g), m => m[1])
+  const source = blocks.reverse().find(block => start.test(block)) ?? text
+  const first = source.search(start)
+  if (first < 0) return ''
+  const end = Array.from(source.matchAll(/<\/html\s*>/gi)).pop()
+  return source.slice(first, end && end.index >= first ? end.index + end[0].length : undefined).trimEnd()
+}
+
+async function copyText(text, direct = true) {
+  if (direct) {
+    try { return await navigator.clipboard.writeText(text) } catch {}
+  }
+  const field = document.createElement('textarea')
+  field.value = text
+  field.style.cssText = 'position:fixed;top:0;opacity:0'
+  document.body.append(field)
+  try {
+    field.focus()
+    field.select()
+    if (!document.execCommand('copy')) throw new Error('コピーできませんでした。')
+  } finally {
+    field.remove()
+  }
+}
+
+function prepare(initial, fallback) {
+  function storage(seed, persist) {
+    const values = Object.assign(Object.create(null), seed)
+    function change() {
+      if (persist) parent.postMessage({type:'data', data:values}, '*')
+    }
+    const methods = {
+      getItem(key) { return values[String(key)] ?? null },
+      setItem(key, value) { values[String(key)] = String(value); change() },
+      removeItem(key) { delete values[String(key)]; change() },
+      clear() { for (const key of Object.keys(values)) delete values[key]; change() },
+      key(index) { return Object.keys(values)[index >>> 0] ?? null },
+      get length() { return Object.keys(values).length }
+    }
+    return new Proxy(values, {
+      get(target, key) {
+        return Object.prototype.hasOwnProperty.call(methods, key) ? methods[key] : target[key]
+      },
+      set(target, key, value) { methods.setItem(key, value); return true },
+      deleteProperty(target, key) { methods.removeItem(key); return true }
+    })
+  }
+  Object.defineProperty(window, 'localStorage', {value:storage(initial, true)})
+  Object.defineProperty(window, 'sessionStorage', {value:storage({}, false)})
+  const report = (message, line) => parent.postMessage({
+    type:'error', message:String(message), line:Number(line) || 0
+  }, '*')
+  window.addEventListener('error', e => report(e.message, e.lineno))
+  window.addEventListener('unhandledrejection', e => report(e.reason?.message ?? e.reason, e.reason?.lineNumber))
+  let clipboard, write
+  try {
+    clipboard = navigator.clipboard
+    write = clipboard?.writeText?.bind(clipboard)
+  } catch {}
+  if (!clipboard) {
+    clipboard = {}
+    Object.defineProperty(navigator, 'clipboard', {value:clipboard})
+  }
+  clipboard.writeText = async text => {
+    if (write) {
+      try { return await write(text) } catch {}
+    }
+    return fallback(text, false)
+  }
+}
+
+function buildDoc(html, data) {
+  const json = JSON.stringify(data).replace(/</g,'\\u003c')
+    .replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
+  const prefix = html.match(/^\s*<!doctype\b[^>]*>/i)?.[0] || ''
+  const script = '<script>(' + prepare.toString() + ')(JSON.parse(' +
+    JSON.stringify(json) + '),' + copyText.toString() + ')<\/script>'
+  return (prefix || '<!doctype html>') + script + html.slice(prefix.length)
+}
+</script>
+<script>
+const $ = id => document.getElementById(id)
+const code = $('code')
+let frame = document.querySelector('iframe')
+function read(key) {
+  try { return localStorage.getItem('ugokasu-' + key) || '' } catch { return '' }
+}
+function store(key, value) {
+  try {
+    if (value === '') localStorage.removeItem('ugokasu-' + key)
+    else localStorage.setItem('ugokasu-' + key, value)
+  } catch {
+    $('notice').textContent = 'この端末に保存できません。大切なコードはコピーしてください。'
+  }
+}
+function valid(data) {
+  if (!data || Object.getPrototypeOf(data) !== Object.prototype) return false
+  let size = 0
+  for (const key of Object.keys(data)) {
+    if (typeof data[key] !== 'string') return false
+    size += key.length + data[key].length
+    if (size > 2000000) return false
+  }
+  return true
+}
+let data = {}
+try {
+  const saved = JSON.parse(read('data'))
+  if (valid(saved)) data = saved
+} catch {}
+code.value = read('code')
+// 「1つ前」は、最後に動かしたコードと、その前に動かしたコードから選びます。
+let ran = read('ran')
+let previous = read('prev')
+const undoTarget = () => ran && ran !== code.value ? ran : previous
+$('undo').disabled = !undoTarget()
+function update(value) {
+  $('notice').textContent = ''
+  if (code.value !== value) code.value = value
+  store('code', value)
+  $('undo').disabled = !undoTarget()
+}
+code.oninput = () => update(code.value)
+$('clear').onclick = () => {
+  if (code.value && confirm('貼ったコードを全部消しますか？')) update('')
+}
+$('undo').onclick = () => update(undoTarget())
+$('paste').onclick = async () => {
+  try {
+    const text = await navigator.clipboard.readText()
+    if (text) return update(text)
+  } catch {}
+  code.focus()
+  $('notice').textContent = 'コードの欄を長押しして「貼り付け」を選んでください。'
+}
+function extract() {
+  const html = extractHtml(code.value)
+  if (!html) $('notice').textContent = 'HTMLが見つかりません。AIが出したコードを最初から貼ってください。'
+  else if (!/<\/html\s*>$/i.test(html)) {
+    $('notice').textContent = '途中で切れているかもしれません。AIに「続きを含めて全文をもう一度」と頼んでください。'
+  } else $('notice').textContent = ''
+  return html
+}
+function copy(text, target) {
+  copyText(text).then(() => target.textContent = 'コピーしました。',
+    () => target.textContent = 'コピーできませんでした。')
+}
+$('copy').onclick = () => {
+  const html = extract()
+  if (html) copy(html, $('notice'))
+}
+$('save').onclick = () => {
+  const html = extract()
+  if (!html) return
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}))
+  a.download = 'index.html'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+}
+let app
+let extraLines = 0
+function replaceFrame(doc) {
+  const next = frame.cloneNode(false)
+  next.removeAttribute('srcdoc')
+  if (doc) next.srcdoc = doc
+  frame.replaceWith(next)
+  frame = next
+}
+function play() {
+  $('errors').hidden = true
+  $('editor').hidden = true
+  $('player').hidden = false
+  const doc = buildDoc(app, data)
+  // 差し込んだ準備の行数を引いて、貼ったコードの行番号に合わせます。
+  extraLines = doc.split('\n').length - app.split('\n').length
+  replaceFrame(doc)
+}
+$('run').onclick = () => {
+  app = extract()
+  if (!app) return
+  if (!/<\/html\s*>$/i.test(app) && !confirm($('notice').textContent + '\nこのまま動かしますか？')) return
+  if (ran !== code.value) {
+    previous = ran
+    ran = code.value
+    store('prev', previous)
+    store('ran', ran)
+  }
+  $('undo').disabled = !undoTarget()
+  play()
+}
+$('back').onclick = () => {
+  replaceFrame()
+  $('player').hidden = true
+  $('editor').hidden = false
+}
+$('restart').onclick = play
+$('reset').onclick = () => {
+  if (!confirm('アプリの記録を消して、最初から動かしますか？')) return
+  data = {}
+  store('data', '')
+  play()
+}
+window.addEventListener('message', event => {
+  if (event.source !== frame.contentWindow || $('player').hidden) return
+  const msg = event.data
+  if (!msg || Object.getPrototypeOf(msg) !== Object.prototype) return
+  const count = Object.keys(msg).length
+  if (msg.type === 'data' && count === 2 && valid(msg.data)) {
+    data = msg.data
+    store('data', JSON.stringify(data))
+  } else if (msg.type === 'error' && count === 3 && typeof msg.message === 'string' &&
+             msg.message.length <= 2000000 && Number.isSafeInteger(msg.line) && msg.line >= 0) {
+    $('errors').hidden = false
+    const line = msg.line - extraLines
+    $('detail').textContent = (line > 0 ? line + '行目　' : '') + msg.message
+    $('result').textContent = ''
+  }
+})
+$('report').onclick = () => copy('次のエラーを直して、HTMLの全文をもう一度出してください。\n' +
+  $('detail').textContent, $('result'))
+</script>
+</body>
+</html>

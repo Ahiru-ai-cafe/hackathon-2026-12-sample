@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見本 | 集まりのお知らせカード</title>
+<style>
+*{box-sizing:border-box}
+body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
+h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
+pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
+a{color:#1f4fd8;display:inline-block;max-width:100%}
+a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
+button,nav a[aria-selected=true]{background:#6b4a32;color:white}
+button{padding-inline:16px}
+span{margin-left:8px}
+
+label,input,textarea{display:block;width:100%}
+input,textarea{cursor:text}
+input[type=checkbox]{display:inline;width:24px;min-height:24px;vertical-align:middle}
+#total{position:sticky;top:0;background:white;padding:8px;border:1px solid #e7d3bd;border-radius:14px}
+#card{white-space:pre-wrap}
+</style>
+<body>
+<strong>見本</strong>　<a href="../index.html">手順ページへ戻ります</a>
+<h1>集まりのお知らせカード</h1>
+<section><label>集まりの名前<input></label>
+<label>日時<input></label>
+<label>場所<input></label>
+<label>ひとこと<input></label></section>
+<article id="card"></article>
+<button data-color="#ffe1e5">さくら色</button>
+<button data-color="#d9efff">空色</button>
+<button data-color="#def4d4">若草色</button>
+<section>
+<h2>LINE用の文章</h2>
+<textarea aria-label="コピーする文章" id="message" rows="5" readonly></textarea>
+<button id="copy">文章をコピーする</button>
+<span id="notice" aria-live="polite"></span>
+</section>
+<script>
+const get = id => document.getElementById(id)
+const message = get('message')
+
+// 入力のたびにカードと送信用の文章を更新します。
+const card = get('card')
+function update(){
+  const [title,time,place,note] = Array.from(document.querySelectorAll('input'), field => field.value)
+  card.textContent = (title || '集まりのお知らせ') + '\n日時：' + time + '\n場所：' + place + '\n' + note
+  message.value = 'こんにちは！\n' + card.textContent
+}
+document.oninput = update
+update()
+const colors = document.querySelectorAll('[data-color]')
+for(const button of colors){
+  button.onclick = () => card.style.backgroundColor = button.dataset.color
+}
+colors[0].click()
+
+// 自動コピーが使えないときは文章を選択します。
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(message.value)
+    get('notice').textContent = 'コピーしました'
+  } catch {
+    message.focus()
+    message.select()
+    get('notice').textContent = '選択した文章を手動でコピーしてください。'
+  }
+}
+</script>
+</body></html>
