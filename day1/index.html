@@ -2,39 +2,204 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>集まりの出欠アプリを作ろう | 三島AIハッカソン Day1</title>
-<meta name="description" content="梅・竹・松から好きな手順を選んで、AIと一緒に集まりのアプリを作ります。">
-<link rel="icon" href="/images/cafe-illustration-icon.png">
+<title>みしまAIがっこう | 三島AIハッカソン Day1</title>
 <style>
 *{box-sizing:border-box}
-body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
-h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
-h1{font-size:clamp(26px,5vw,38px)}
-section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
-pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
-a{color:#1f4fd8;display:inline-block;max-width:100%}
-a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
-button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
-button,nav a[aria-selected=true]{background:#6b4a32;color:white}
-button{padding-inline:16px}
-span{margin-left:8px}
-summary{color:#6b4a32;font-weight:bold}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-nav a{margin:0;text-decoration:none;padding:12px}
-nav b{display:block;font-size:24px}
-@media(max-width:650px){nav{grid-template-columns:auto}nav b{display:inline;margin-right:12px}}
+[hidden]{display:none!important}
+body{margin:auto;background:#fff7e4;color:#3b2618;font:17px/1.65 "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;overflow-wrap:anywhere}
+main,nav,footer{max-width:1100px;margin:auto;text-align:center}
+nav,footer{padding:6px}
+a,button,input,summary{font:inherit;min-height:44px;cursor:pointer;padding:8px;max-width:100%}
+a{display:inline-block;color:#124f70;font-weight:bold;text-underline-offset:4px}
+button,input{border:2px solid #573520;border-radius:10px;background:#fffdf4;color:inherit}
+button{font-weight:bold;box-shadow:0 3px #55321e}
+button:hover,.door:hover .sign{background:#ffedb6;color:#3b2618}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:4px solid #006298;outline-offset:2px}
+svg{stroke:#3b2618;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:#fff9e5}
+.hero{position:relative;overflow:hidden;background:#88d6f5}
+.hero svg{display:block;width:100%;height:auto}
+h1{position:absolute;top:5%;left:7%;width:46%;margin:0;transform:rotate(-6deg)}
+.hero h1 svg{width:100%;margin:0;overflow:visible;font-weight:900;font-size:56px;fill:#271a12;stroke:white;stroke-width:20;paint-order:stroke;filter:drop-shadow(2px 5px 0 #50788666)}
+h2{line-height:1.4;margin:16px auto}
+p{margin:12px auto;text-wrap:balance}
+#school>p,.room>p{padding:0 12px}
+#mine,form{padding:12px;background:#f9e7bc}
+form{max-width:540px;margin:12px auto;border-radius:12px}
+input{width:14em}
+.hall,.door,.alcove{--wood:repeating-linear-gradient(4deg,#fff2 0 1px,transparent 2px 7px,#632e1514 8px 9px,transparent 10px 14px),linear-gradient(95deg,#c57b43,#f3bf7a 45%,#cc834c)}
+.hall{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2%;padding:20px 2% 0;background:var(--wood);border:5px solid #633d26}
+.door{position:relative;display:grid;place-items:center;padding:20px 5px 34px;margin-bottom:40px;text-decoration:none;color:inherit;background:linear-gradient(90deg,transparent 48%,#72422a 48% 52%,transparent 52%),repeating-linear-gradient(90deg,#784530 0 3px,transparent 3px 20%),linear-gradient(#cae3df,#fff8db 68%,#61371e 68% 70%,transparent 70%),var(--wood);border:6px ridge #985428;box-shadow:inset 0 5px 8px #461d1055,0 6px #57321c}
+.door:before{content:"";position:absolute;bottom:6px;right:8px;width:8px;height:20px;border:2px ridge #f3c983;background:#452918;border-radius:8px}
+.door:after{content:"";position:absolute;bottom:-46px;left:-7%;width:114%;height:38px;background:repeating-linear-gradient(110deg,transparent 0 75px,#784327 76px 78px),repeating-linear-gradient(#713a24 0 2px,#edb274 2px,#ce8654 18px);pointer-events:none}
+.door:first-child:after{left:-2%;width:104%}
+.sign{display:grid;justify-items:center;align-content:center;width:92%;height:100%;background:linear-gradient(125deg,#fffef6,#ffeabb);border:2px solid;border-radius:8px;box-shadow:0 4px #62391e66;padding:8px;line-height:1.45;font-size:clamp(16px,1.8vw,21px)}
+.sign svg{width:64px;transform:rotate(-6deg)}
+.sign b,.screen b{background:#98331f;color:white;border-radius:6px;padding:0 10px}
+strong{display:block;color:#8b2b18}
+.door:first-child{grid-column:1/-1}
+.door:first-child .sign{grid-template-columns:auto auto 1fr;width:min(96%,640px);align-items:center;font-size:clamp(18px,2.7vw,30px)}
+.sign strong{font-size:17px}
+.door [data-stamps]{position:absolute;bottom:0}
+i{display:inline-block;border:3px double;border-radius:50%;background:#fff7dd;color:#ae291a;line-height:26px;width:32px;transform:rotate(-12deg);font-style:normal}
+.room,.lesson{padding:10px}
+.alcove{display:flex;align-items:end;justify-content:center;gap:20px;background:linear-gradient(90deg,transparent 18%,#714328 18% 20%,#edc48b 20%,#fff1cb 50%,#edc48b 80%,#714328 80% 82%,transparent 82%),repeating-linear-gradient(#845736 0 3px,transparent 3px 29px),repeating-linear-gradient(90deg,#845736 0 3px,#ffffed 3px 30px);border:7px ridge #975d38;padding-bottom:9px}
+.alcove a{background:#fffde7;border:7px solid #43614c;box-shadow:0 4px #482916;padding:14px 4px}
+.alcove svg{width:clamp(58px,10vw,90px)}
+.screens,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.screens{background:repeating-linear-gradient(90deg,#47361b18 0 1px,transparent 1px 4px),linear-gradient(#c0ac60,#f6e9ae);border:4px solid #4f5432;font-size:16px}
+.screens>div{display:flex;flex-direction:column;align-items:center;padding-bottom:12px}
+.screens strong{color:inherit;margin:8px 0 4px}
+.screen{width:100%;height:clamp(164px,32vw,300px);position:relative;overflow:hidden;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#8a7a3a33 0 1px,transparent 1px 5px) bottom/100% 28% no-repeat,linear-gradient(#fffdf0,#ffe7a0 72%,#6b4a2a 72% 73.5%,#d9cd86 73.5%);margin-bottom:6px}
+.painting{position:absolute;inset:0;background:linear-gradient(145deg,#fffefa,#f5e2bc);border:5px solid #281d18;transition:transform .6s ease-in-out}
+.painting:after{content:"";position:absolute;right:5%;top:52%;width:13px;height:13px;border-radius:50%;background:#24160e;border:3px ridge #cfaa58}
+.painting svg{width:100%;height:100%}
+.screen b{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:22px}
+.screen[aria-expanded=true] .painting{transform:translateX(-89%)}
+.screen[aria-expanded=true]:after{content:"閉じる";position:relative}
+[data-done]{margin-top:auto;font-size:16px;padding:4px}
+[aria-pressed=true],.lesson button,[data-home]{background:#91331d;color:white}
+[aria-pressed=true]:before{content:"済 ";font-weight:bold}
+.lesson{background:#fffefa;margin:20px auto;text-align:left;max-width:860px}
+.steps{grid-template-columns:1fr 1fr;font-size:19px;font-weight:bold;gap:10px}
+.steps a{background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
+.steps.open{display:block}
+.steps div,pre,details{background:#fff0d4;padding:12px;border-radius:10px;margin:12px 0}
+pre{font:inherit;white-space:pre-wrap}
+summary{font-weight:bold}
+ul{text-align:left}
+@media(max-width:700px){
+.hero svg{width:148%;margin-left:-24%}
+h1{left:3%;top:4%;width:58%}
+.hall{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sign{width:100%;padding:4px}
+.door:first-child .sign{grid-template-columns:auto 1fr}
+.door:first-child svg{grid-row:2}
+.door:first-child .sign span{grid-column:2;grid-row:1/3}
+.steps{display:block}
+.steps div{margin:4px}
+.alcove{gap:4px}
+.room{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.painting{transition:none}}
 </style>
 <body>
-<strong>三島AIハッカソン　/　DAY 1</strong>
-<h1>集まりの出欠アプリを作ろう</h1>
-<p>AIにお願いして、お知らせカードや出欠メモを作ります。<br>どれを選んでも、途中で変えても大丈夫です。</p>
-<nav aria-label="作り方">
-<a id="t1" href="#ume"><b>梅</b>見ながら作る<br>初めての方におすすめ</a>
-<a id="t2" href="#take"><b>竹</b>指示書をAIに渡して作る</a>
-<a id="t3" href="#matsu"><b>松</b>指示書を自分で書いて作る</a>
-</nav>
-<a href="#save">保存方法</a> <a href="#help">困ったとき</a> <a href="#samples">完成見本</a> <a href="ugokasu.html">貼って動かすページ</a>
-<section id="ume">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#64c4f5"/><stop offset=".8" stop-color="#fffbe4"/></linearGradient>
+<linearGradient id="leaf" x2=".3" y2="1"><stop stop-color="#b4cc63"/><stop offset="1" stop-color="#30725b"/></linearGradient>
+<pattern id="boards" width="100" height="15" patternUnits="userSpaceOnUse">
+<path fill="#edb372" d="M0 0H100V15H0Z" stroke="none"/><path d="M0 1H100M4 7Q36 4 48 8T95 7M40 11q10 3 25 0" stroke="#a86038" stroke-width="1.4" fill="none"/></pattern>
+<pattern id="tile" width="20" height="13" patternUnits="userSpaceOnUse">
+<path fill="#587383" stroke-width="2" d="M-1 -2H21V9Q10 16 -1 9Z"/><path d="M4 5L16 5" stroke="#92acb7" stroke-width="2"/></pattern>
+<symbol overflow="visible" id="bush"><path fill="url(#leaf)" d="M0 48Q-6 21 16 25Q19 1 39 12Q55 -10 70 14Q92 3 93 28Q114 22 112 48Z"/><path d="M23 34l6 -6m9 -4l6 -4m12 13l7 -6m13 3l4 3" stroke="#dfe48c"/></symbol>
+<symbol overflow="visible" id="window"><path d="M0 0H86V85H0Z" fill="#81462b"/><path fill="url(#sky)" d="M5 6H81V79H5Z"/><path stroke="#fff" d="M12 44l12 -14m33 35l13 -16"/><path d="M43 0V83M0 23H86M24 24V80M62 24V80M0 52H86M-4 86H90"/></symbol>
+<symbol overflow="visible" id="pine"><path fill="#7ca94d" d="M8 60L3 14L14 8L19 61M18 60L16 0L28 -6L29 58M28 62L31 17L42 11L39 59"/><path d="M6 34l10 -2m2 -10l9 -1m4 17l9 2"/><use href="#bush" transform="translate(-6 34) scale(.52)"/><path fill="#e9b857" d="M0 58H46L41 87H5Z"/><path stroke="#bb3723" stroke-width="6" d="M4 68H42"/></symbol>
+<symbol overflow="visible" id="wing"><path fill="url(#boards)" d="M0 0H282V156H0Z"/><use href="#window" x="22" y="36"/><use href="#window" x="136" y="36"/><path fill="url(#tile)" d="M-26 9Q2 -2 41 -48H280V9Z"/><path d="M-24 11H280M0 146H250" stroke-width="7"/></symbol>
+<symbol overflow="visible" id="mochi"><path fill="#b94a28" d="M8 64H92V75H8ZM21 75H79V88H21Z"/><ellipse cx="50" cy="54" rx="37" ry="15"/><ellipse cx="50" cy="36" rx="27" ry="13"/><circle cx="50" cy="15" r="10" fill="#ff9623"/><path fill="#6a9344" d="M52 7Q65 -4 71 7Z"/></symbol>
+<symbol overflow="visible" id="flower"><path fill="#ed7365" d="M-7 -10C-6 -23 12 -21 9 -8C23 -11 24 7 11 6C17 19 1 23 -1 11C-10 23 -23 9 -11 4C-25 -1 -18 -16 -7 -10Z"/><circle r="5" fill="#ffd45e"/></symbol>
+<symbol overflow="visible" id="ume-art"><circle cx="98" cy="87" r="39" fill="#f8ce86" stroke="none"/><path fill="#864530" d="M-8 185L41 110L33 60L50 99L96 69L132 65L95 77L54 116L35 150L99 128L31 162L5 206Z"/><use href="#flower" x="39" y="75"/><use href="#flower" x="85" y="81"/><use href="#flower" x="57" y="113"/><use href="#flower" x="107" y="128"/><use href="#flower" x="26" y="153"/><circle cx="126" cy="61" r="7" fill="#de5349"/></symbol>
+<symbol overflow="visible" id="sprig"><path fill="url(#leaf)" d="M0 0Q33 -36 64 -18Q29 -16 0 0Q46 -15 57 25Q26 3 0 0Q35 17 30 46Q10 32 0 0Z"/></symbol>
+<symbol overflow="visible" id="take-art"><path fill="url(#leaf)" d="M20 208L41 9L56 7L39 208ZM94 210L83 48L96 44L111 210Z"/><path d="M29 117l21 3M35 61l19 2M86 130l21 -2M90 181l21 -2"/><use href="#sprig" x="46" y="61"/><use href="#sprig" transform="translate(96 129) scale(-1 1)"/><use href="#sprig" transform="translate(90 89) rotate(-35)"/></symbol>
+<symbol overflow="visible" id="matsu-art"><circle cx="45" cy="67" r="28" fill="#ec9d63" stroke="none"/><path fill="#996044" d="M33 206Q87 170 75 146L17 126L26 117L82 133L109 102L67 68L76 59L132 99L95 147L136 144L141 154L90 163L64 208Z"/><use href="#bush" transform="translate(2 75) scale(.82)"/><use href="#bush" transform="translate(53 57) scale(.88)"/><use href="#bush" transform="translate(7 32) scale(.8)"/><use href="#bush" transform="translate(77 120) scale(.7)"/></symbol>
+<symbol overflow="visible" id="paper"><rect x="10" y="6" width="44" height="53" rx="5"/><path d="M19 34H43M19 44H36M19 51H45"/></symbol>
+<symbol overflow="visible" id="pic01"><use href="#paper"/><path stroke="#26815a" stroke-width="6" fill="none" d="M20 19l9 8 16 -16"/></symbol>
+<symbol overflow="visible" id="pic02"><path fill="#f4c16a" d="M8 20H56V57H8Z"/><path fill="#f37657" d="M3 26L12 7H52L61 26Q54 36 47 26Q39 36 32 26Q24 36 17 26Q10 36 3 26Z"/><path d="M18 9l-1 17M32 9V26M45 9l2 17M15 57V37H30V57M37 38H50V49H37Z"/></symbol>
+<symbol overflow="visible" id="pic03"><use href="#paper"/><path fill="#edb54c" d="M3 25H25L30 32H61L55 58H7Z"/><text x="13" y="51" stroke="none" fill="#512d18" font-size="18" font-weight="bold">PDF</text></symbol>
+<symbol overflow="visible" id="pic04"><path fill="#94c7b0" d="M3 22L21 16L42 23L61 16V52L42 59L21 52L3 59Z"/><path fill="#ec6549" d="M32 44Q1 5 32 4Q63 5 32 44Z"/><circle cx="32" cy="18" r="6"/></symbol>
+<symbol overflow="visible" id="pic05"><use href="#paper"/><path fill="#ffc34a" d="M22 45L51 9L60 17L31 52L18 56Z"/></symbol>
+<symbol overflow="visible" id="pic06"><rect x="13" y="3" width="38" height="58" rx="6" fill="#9fd6c3"/><path d="M19 14H45V44H19Z"/><circle cx="32" cy="53" r="3"/><path fill="#de6642" d="M22 31L42 20V37Z"/></symbol>
+<symbol overflow="visible" id="pic07"><rect x="5" y="19" width="53" height="37" rx="7" fill="#bc6844"/><circle cx="31" cy="22" r="17" fill="#ffcf4d"/><path d="M24 13l7 9 7 -9M31 22V32M24 23H38M24 27H38M44 35H61V47H44Z"/></symbol>
+<symbol overflow="visible" id="pic08"><circle cx="46" cy="17" r="14" fill="#ffc84b"/><path fill="#97cde2" d="M4 29L21 15Q29 31 37 15L55 29L47 39L41 35V59H17V35L11 39Z"/></symbol>
+<symbol overflow="visible" id="pic09"><rect x="19" y="4" width="26" height="37" rx="13" fill="#73b9b2"/><path fill="none" d="M11 25C11 57 53 57 53 25M32 49V59M20 59H44M20 17H28M20 24H28"/></symbol>
+<symbol overflow="visible" id="pic10"><path fill="#d96d44" d="M2 15H62V56L32 59L2 56Z"/><path d="M6 10Q21 6 32 15Q45 5 58 10V51Q41 48 32 56Q19 49 6 51ZM32 15V55M12 21l12 2M12 31l12 2M40 24l12 -4"/></symbol>
+<symbol overflow="visible" id="pic11"><rect x="5" y="11" width="54" height="46" rx="5"/><path fill="#eb7052" d="M5 11H59V25H5ZM17 5V16M47 5V16"/><path d="M14 35H20M29 35H35M44 35H50M14 46H20M29 46H35"/><circle cx="47" cy="46" r="6" fill="#f29668"/></symbol>
+<symbol overflow="visible" id="pic12"><path fill="#edb778" d="M5 19L32 6L59 19V48L32 60L5 48Z"/><path fill="#ffdf98" d="M5 19L32 31L59 19L32 6ZM32 31V60"/><path d="M18 13L45 25V37L51 34V22L25 10Z"/></symbol>
+</defs></svg>
+<main>
+<div id="school" tabindex="-1">
+<header class="hero">
+<svg viewBox="0 0 1000 390" aria-label="雪をかぶった富士山と未の凧。しめ縄と門松を飾った木造校舎です。" role="img">
+<path fill="url(#sky)" stroke="none" d="M0 0H1000V390H0Z"/>
+<path fill="white" stroke="none" d="M0 90Q42 41 77 91Q112 74 137 112H0ZM796 112Q829 81 862 100Q888 58 922 88Q960 34 1000 72V122Z"/>
+<path fill="#769dc4" stroke="#526591" d="M303 212Q535 130 629 38L649 41L666 35L704 39Q796 132 1000 203V240H303Z"/>
+<path fill="#fffefa" stroke="none" d="M541 108L630 39L650 42L668 36L704 40L792 111L729 85L752 119L694 73L674 108L672 67L615 122L635 80L590 105L608 76Z"/>
+<path fill="#b6d5e8" stroke="none" d="M696 46L857 177L786 145L796 164L726 102L750 116Z"/>
+<path fill="#77a997" stroke="#477567" d="M0 163Q77 103 154 159T315 166L776 220Q899 125 1000 158V369H0Z"/>
+<path fill="#f5d494" d="M0 316H1000V400H0Z"/>
+<path fill="#dfac76" stroke="none" d="M451 334L548 334L634 390H366Z"/>
+<g id="tree"><path fill="#825437" d="M114 329L127 140H145L153 329Z"/><use href="#bush" transform="translate(28 118) scale(1.8 2.2)"/><use href="#bush" transform="translate(64 69) scale(1.2 2)"/></g>
+<use href="#tree" transform="translate(1000 15) scale(-1 1)"/>
+<use href="#wing" x="181" y="177"/><use href="#wing" transform="translate(819 177) scale(-1 1)"/>
+<path fill="url(#boards)" d="M387 339V153L500 92L613 153V339Z"/>
+<path fill="#567184" stroke-width="5" d="M350 170L500 74L650 170L625 177L500 98L375 177Z"/>
+<path d="M370 163L500 81L630 163" stroke="#a4c3cc"/>
+<circle cx="500" cy="136" r="27" stroke-width="5"/><path d="M500 118V136L514 142M479 136h2M500 156v-2M520 136h-2"/>
+<rect x="396" y="170" width="208" height="39" rx="4" fill="#fff0b9"/>
+<text x="500" y="198" text-anchor="middle" stroke="none" fill="#422719" font-weight="bold" font-size="23">みしまAIがっこう</text>
+<path fill="url(#tile)" d="M391 212H609L632 239H368Z"/>
+<path fill="#7e4329" d="M435 240H565V340H435Z"/>
+<path fill="url(#sky)" d="M442 247H558V317H442Z"/>
+<path d="M500 243V339M461 247V317M480 247V317M520 247V317M539 247V317M442 281H558M422 340H578V349H422Z"/>
+<path fill="none" stroke-width="12" d="M440 244Q500 276 560 244"/><path fill="none" stroke="#ffce65" stroke-dasharray="6 3" stroke-width="9" d="M440 244Q500 276 560 244"/>
+<path stroke-width="1.5" d="M465 256l12 3 -5 9 6 2 -12 13 3 -11 -7 -1ZM519 259l13 -2 -2 9 6 1 -8 14 -1 -10 -6 2Z"/>
+<circle cx="500" cy="259" r="9" fill="#ed5627"/>
+<use href="#pine" x="382" y="260"/><use href="#pine" x="572" y="260"/>
+<g id="hedge"><use href="#bush" transform="translate(-8 271) scale(2.1)"/><use href="#bush" transform="translate(196 295) scale(1.48)"/><use href="#bush" transform="translate(63 316) scale(1.7)"/></g>
+<use href="#hedge" transform="translate(1000 0) scale(-1 1)"/>
+<g transform="translate(789 55) rotate(18)"><path fill="none" stroke-width="2" d="M0 32Q52 87 5 165"/><path fill="none" stroke="#bd3420" stroke-width="5" d="M-19 31q32 25 0 60M19 31q38 20 22 48"/><rect x="-30" y="-38" width="60" height="74" fill="#fffbd7"/><path stroke="#d74d30" stroke-width="7" d="M-26 -31H26M-26 29H26"/><text y="14" text-anchor="middle" fill="#482419" stroke-width="1" font-size="40">未</text></g>
+</svg><h1><svg viewBox="0 0 510 76" role="img" aria-label="三島AIハッカソン">
+<text x="255" y="58" text-anchor="middle" textLength="490">三島<tspan fill="#ffcf00">AI</tspan>ハッカソン</text></svg></h1></header>
+<h2>みしまAIがっこう</h2>
+<p>もうすぐお正月。<br>好きなお部屋で、AIとアプリを作りましょう。</p>
+<div hidden id="mine"><a id="favorite"></a><button data-clear>やめる</button></div>
+<div class="hall"><a class="door" href="#heya-01"><span class="sign"><b>01</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic01"/></svg>
+<span><strong>はじめての方はここから</strong>みんなの教室　集まりの出欠</span></span><span data-stamps="01"></span></a><a class="door" href="#heya-02"><span class="sign"><b>02</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic02"/></svg>
+<span>お店のページと予約表</span></span><span data-stamps="02"></span></a><a class="door" href="#heya-03"><span class="sign"><b>03</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic03"/></svg>
+<span>PDFの仕分け</span></span><span data-stamps="03"></span></a><a class="door" href="#heya-04"><span class="sign"><b>04</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic04"/></svg>
+<span>伊豆の観光ガイド</span></span><span data-stamps="04"></span></a><a class="door" href="#heya-05"><span class="sign"><b>05</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic05"/></svg>
+<span>記事の下書きの準備</span></span><span data-stamps="05"></span></a><a class="door" href="#heya-06"><span class="sign"><b>06</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic06"/></svg>
+<span>LINE用のチラシ</span></span><span data-stamps="06"></span></a><a class="door" href="#heya-07"><span class="sign"><b>07</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic07"/></svg>
+<span>家計簿</span></span><span data-stamps="07"></span></a><a class="door" href="#heya-08"><span class="sign"><b>08</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic08"/></svg>
+<span>天気と服装</span></span><span data-stamps="08"></span></a><a class="door" href="#heya-09"><span class="sign"><b>09</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic09"/></svg>
+<span>文字起こしメモ</span></span><span data-stamps="09"></span></a><a class="door" href="#heya-10"><span class="sign"><b>10</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic10"/></svg>
+<span>読書やコレクションの記録</span></span><span data-stamps="10"></span></a><a class="door" href="#heya-11"><span class="sign"><b>11</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic11"/></svg>
+<span>練習カレンダー</span></span><span data-stamps="11"></span></a><a class="door" href="#heya-12"><span class="sign"><b>12</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><use href="#pic12"/></svg>
+<span>引っ越しの買い物リスト</span></span><span data-stamps="12"></span></a><a class="door" href="tejun.html#help"><span class="sign"><b>職員室</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#fff" d="M6 9H58V43H34L22 57V43H6Z"/><path fill="none" stroke="#b5391f" stroke-width="6" d="M25 21Q26 15 32 15T39 21T32 29M32 37v0"/></svg>
+<span>困ったとき</span></span></a></div>
+<h2>絵を使わない一覧で見る</h2>
+<a href="tejun.html">みんなの教室の手順</a><a href="kobetsu.html">個別のお題の一覧</a>
+</div>
+<section hidden class="room" id="heya-01" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>01　みんなの教室　集まりの出欠</h2>
+<div data-stamps="01"></div><div data-plate="01"><span></span></div><button data-home="01">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="tejun.html#samples">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-01-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>お知らせカード
+<button data-done="01-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-01-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>集まりの出欠メモ
+<button data-done="01-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-01-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>お弁当の注文
+<button data-done="01-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-01-ume" aria-label="梅の手順" role="region">
+<div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-ume">貼って動かす</a></div><section id="ume">
 <h2>梅　お知らせカード</h2>
 <h3>① ChatGPTかGeminiを開きます</h3>
 新しい会話を始めます。
@@ -54,7 +219,7 @@ nav b{display:block;font-size:24px}
 </pre><button data-copy="ume-1">コピーする</button><span aria-live="polite"></span>
 <p><strong>できたら確かめること</strong>　HTML（ページを作るためのコード）が返ってきましたか。</p>
 <h3>③ 保存して開きます</h3>
-<a href="#save">保存して開く方法を見ます</a>
+<a href="tejun.html#save">保存して開く方法を見ます</a>
 <p><strong>できたら確かめること</strong>　入力欄が4つありますか。</p>
 <h3>④ 入力して確かめます</h3>
 「星空の会」「土曜の夜」「広場」「晴れるといいね」と入れます。
@@ -84,8 +249,9 @@ nav b{display:block;font-size:24px}
 <p><strong>できたら確かめること</strong>　3色に切り替えられますか。</p>
 <h3>⑦ 完成です</h3>
 <p><strong>できたら確かめること</strong>　色を変えても入力とコピーができますか。</p>
-</section>
-<section id="take">
+</section><a href="mihon/ume.html">完成見本を見る</a><a href="ugokasu.html?heya=01-ume">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-take" aria-label="竹の手順" role="region">
+<div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-take">貼って動かす</a></div><section id="take">
 <h2>竹　集まりの出欠メモ</h2>
 <h3>① 指示書を開いて読みます</h3>
 <a href="https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijisho-take.md" target="_blank" rel="noopener">指示書を別の画面で開きます</a>
@@ -144,7 +310,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 下のボタンで指示書の本文をコピーします。同じ会話に貼って送ります。<br>
 <button data-source="shijisho-take">指示書の本文をコピーする</button><span aria-live="polite"></span>
 <h3>④ 保存して開き、確かめます</h3>
-<a href="#save">保存して開く方法を見ます</a>
+<a href="tejun.html#save">保存して開く方法を見ます</a>
 <p>参加者Aを追加します。未回答から出席に変えて、人数が変わるか確かめます。開き直しても残りますか。</p>
 <h3>⑤ 注文を出して2〜3回変えます</h3>
 毎回、かっこの中を1つの注文に変えます。保存して動きを見ます。
@@ -155,8 +321,9 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 
 いまある機能と、保存した内容は変えないでください。省略せずに、HTMLファイルの全文を出してください。
 </pre><button data-copy="take-chumon">コピーする</button><span aria-live="polite"></span>
-</section>
-<section id="matsu">
+</section><a href="mihon/take.html">完成見本を見る</a><a href="ugokasu.html?heya=01-take">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-matsu" aria-label="松の手順" role="region">
+<div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-matsu">貼って動かす</a></div><section id="matsu">
 <h2>松　自分の指示書</h2>
 <h3>① 困りごとを1行で言います</h3>
 例「幹事がお弁当の数をよく間違えます」
@@ -266,75 +433,1808 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 <h3>⑤ AIに渡して質問に答えます</h3>
 自分の指示書をChatGPTかGeminiに送ります。質問には短く答えます。
 <h3>⑥ 確かめて直します</h3>
-<a href="#save">保存して開く方法を見ます</a>
+<a href="tejun.html#save">保存して開く方法を見ます</a>
 <p>指示書の確かめ方を順に試します。違ったところは1つずつAIに伝えます。</p>
-</section>
-<section id="save"><h2>保存して開く方法</h2>
-<h3>スマホ・タブレット</h3>
-① AIが出したコードをコピーします。<br>
-② <a href="ugokasu.html">貼って動かすページ</a>を開きます。<br>
-③ コードを貼って「動かす」を押します。
-<p>パソコンで保存がうまくいかないときも使えます。</p>
-AIの画面のボタン名は変わることがあります。パソコンではHTMLのコードだけを最初から最後までコピーします。
-<h3>Windows</h3>
-メモ帳に貼り付けて「名前を付けて保存」を選びます。ファイル名は index.html、ファイルの種類は「すべてのファイル」、文字コードは UTF-8 にします。
-<h3>Mac</h3>
-テキストエディットで先に「フォーマット」→「標準テキストにする」を選びます。貼り付けて index.html という名前で保存します。
-<p>どちらも保存したファイルをダブルクリックしてブラウザで開きます。2回目からは、同じ名前で上書き保存して、ブラウザを再読み込みします。</p>
-</section>
-<section id="help"><h2>うまくいかないとき</h2>
-例を自分の状況に書き換えてAIに送ります。
-<pre id="komatta" tabindex="0">うまく動きませんでした。
+</section><a href="mihon/matsu.html">完成見本を見る</a><a href="ugokasu.html?heya=01-matsu">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>tejun.html</code></li><li><code>shijisho-take.md</code></li><li><code>kinyurei-matsu.md</code></li><li><code>prompts/take-chumon.txt</code></li><li><code>prompts/ume-1.txt</code></li><li><code>prompts/ume-2.txt</code></li><li><code>prompts/ume-3.txt</code></li><li><code>mihon/ume.html</code></li><li><code>mihon/take.html</code></li><li><code>mihon/matsu.html</code></li></ul></details></section><section hidden class="room" id="heya-02" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>02　お店のページと予約表</h2>
+<div data-stamps="02"></div><div data-plate="02"><span></span></div><button data-home="02">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/01-yoyaku.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-02-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>お店の紹介ページ
+<button data-done="02-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-02-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>予約表
+<button data-done="02-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-02-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>定休日の設定
+<button data-done="02-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-02-ume" aria-label="梅の手順" role="region">
+<h2>梅　お店の紹介ページ</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
-・やったこと：（例：コピーのボタンを押した）
-・起きたこと：（例：何も表示されなかった）
-・こうなってほしい：（例：「コピーしました」と出てほしい）
+<pre tabindex="0" id="ume-02">お店の紹介ページを作ってください。
 
-原因を、初めての人にも分かる言葉で1つか2つ教えてください。そのあと、直したHTMLファイルの全文を、省略せずに出してください。
-</pre><button data-copy="komatta">コピーする</button><span aria-live="polite"></span></section>
-<section><h2>お約束</h2>
-本物の名前や連絡先は入れません。AIのAPI（アプリからAIを呼び出す仕組み）は使いません。アプリやAIにパスワードを入れません。</section>
-<section id="samples"><h2>完成見本</h2>
-困ったときや、完成の形を知りたいときに開いてください。<br>
-<a href="mihon/ume.html">梅のお知らせ</a>
-<a href="mihon/take.html">竹の出欠</a>
-<a href="mihon/matsu.html">松のお弁当</a></section>
-<section><h2>早く終わったら</h2>次の段や<a href="kobetsu.html">個別のお題</a>に進めます。まわりの人を手伝うのもおすすめです。</section>
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・入力するのは「お店の名前」「ひとこと紹介」「営業時間」「おすすめを3つ」です。
+・入力すると、すぐ下にお店のページが表示されるようにしてください。
+・最初は架空のお店の内容を入れておいてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-02">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=02-ume">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-take" aria-label="竹の手順" role="region">
+<h2>竹　予約表</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-02">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/02-mise-yoyaku.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-02">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの予約」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-02">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-02"># 指示書：お店のページと予約表
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「お店のページと予約表」のアプリ。中心になるのは「予約表」です。
+
+## 使う人と場面
+
+小さなお店の人が、受けた予約を自分のスマホかパソコンで記録します。お客さんが自分で予約する機能は要りません。
+
+## 必要な機能
+
+1. お店の名前、紹介文、営業時間を画面の上に表示する。架空のお店「みほん食堂」を最初から入れておく。
+2. 日付を選ぶと、その日の時間の枠（11時から14時まで、30分ごと）が並ぶ。
+3. 枠を選び、予約の名前と人数を入れて追加できる。
+4. 1つの枠に入れるのは合計6人までにする。超えるときは追加せず、残りの人数を伝える。
+5. 満席の枠は、色だけでなく「満席」の文字でも分かるようにする。
+6. 予約を1件ずつ取り消せる。取り消す前に確認する。
+7. 予約をブラウザの中（localStorage）に保存し、開き直しても残るようにする。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの予約」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=02-take">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-matsu" aria-label="松の手順" role="region">
+<h2>松　定休日は選べないようにする</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>電話を受けながら予約を書いていて、同じ時間に入れすぎてしまう。</li></ul><h4>足す機能の例</h4><ul><li>定休日は選べないようにする。</li><li>席の種類（テーブル、カウンター）ごとに人数を分ける。</li><li>その日の予約を時間順に並べて印刷する。</li></ul><h4>気をつけること</h4><ul><li>本物のお客さんの名前や電話番号は入れません。この端末の中だけの記録なので、ほかの人の画面には出ません。</li></ul>
+<button data-copy="blank-02">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-02" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=02-matsu">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/02.txt</code></li><li><code>kobetsu/take/02-mise-yoyaku.md</code></li><li><code>kobetsu/matsu/02.txt</code></li><li><code>mihon/kobetsu/01-yoyaku.html</code></li></ul></details></section><section hidden class="room" id="heya-03" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>03　PDFの仕分け</h2>
+<div data-stamps="03"></div><div data-plate="03"><span></span></div><button data-home="03">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/02-fax-pdf.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-03-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>ジャンルの一覧表
+<button data-done="03-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-03-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>PDFの仕分け表
+<button data-done="03-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-03-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>自動仕分け
+<button data-done="03-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-03-ume" aria-label="梅の手順" role="region">
+<h2>梅　ジャンルの一覧表</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-03">書類のジャンルの一覧表を作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「書類の名前」と「ジャンル」を入れて、1件ずつ追加できるようにしてください。
+・ジャンルは「文学」「実用」「児童書」「その他」から選べるようにしてください。
+・ジャンルごとの件数を表示してください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-03">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=03-ume">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-take" aria-label="竹の手順" role="region">
+<h2>竹　PDFの仕分け表</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-03">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/03-pdf-shiwake.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-03">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの書類」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-03">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-03"># 指示書：PDFの仕分け
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「PDFの仕分け」のアプリ。中心になるのは「PDFの仕分け表」です。
+
+## 使う人と場面
+
+FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一覧にします。
+
+## 必要な機能
+
+1. ジャンルを追加、削除できる。最初は「文学」「実用」「児童書」「その他」にする。
+2. PDFを何個でもまとめて選べる。PDF以外は加えず、そのことを伝える。
+3. 選んだPDFの名前を一覧にし、1つずつジャンルを選べる。最初は「その他」にする。
+4. ジャンルごとの件数を表示する。
+5. ジャンルを選ぶと、そのジャンルのPDFだけを表示できる。
+6. ファイル名とジャンルの一覧を、CSVで保存できる。表計算ソフトで日本語が読めるように、BOM付きのUTF-8にする。
+7. ファイル名とジャンルをブラウザの中（localStorage）に保存する。PDFそのものは保存しない。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- PDFの中身は読み取らない。ファイル名だけを使う。
+- 選んだPDFを外に送らない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの書類」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=03-take">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-matsu" aria-label="松の手順" role="region">
+<h2>松　「この言葉がファイル名にあれば、このジャンル」というルールを作り、自動で分ける</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>届いたPDFを1つずつ開いて、手でフォルダに分けている。</li></ul><h4>足す機能の例</h4><ul><li>「この言葉がファイル名にあれば、このジャンル」というルールを作り、自動で分ける。</li><li>ジャンルを頭に付けた名前でPDFを保存し直す。</li><li>同じ名前のPDFが来たら知らせる。</li></ul><h4>気をつけること</h4><ul><li>アプリはPDFの中身を読みません。FAXを画像にしたPDFは、文字を取り出すのに別の仕組みが要ります。仕事の本物のPDFではなく、試し用のファイルを使います。</li></ul>
+<button data-copy="blank-03">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-03" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=03-matsu">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/03.txt</code></li><li><code>kobetsu/take/03-pdf-shiwake.md</code></li><li><code>kobetsu/matsu/03.txt</code></li><li><code>mihon/kobetsu/02-fax-pdf.html</code></li></ul></details></section><section hidden class="room" id="heya-04" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>04　伊豆の観光ガイド</h2>
+<div data-stamps="04"></div><div data-plate="04"><span></span></div><button data-home="04">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/03-izu-guide.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-04-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>観光地のカード
+<button data-done="04-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-04-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>しぼり込める観光ガイド
+<button data-done="04-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-04-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>駅から近い順
+<button data-done="04-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-04-ume" aria-label="梅の手順" role="region">
+<h2>梅　観光地のカード</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-04">観光地を紹介するカードのページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「場所の名前」「市や町の名前」「ひとこと紹介」を入れて、1枚ずつ追加できるようにしてください。
+・最初は三嶋大社（三島市）と柿田川公園（清水町）を入れておいてください。
+・カードを1枚ずつ削除できるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-04">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=04-ume">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-take" aria-label="竹の手順" role="region">
+<h2>竹　しぼり込める観光ガイド</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-04">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/04-izu-guide.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-04">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの旅」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-04">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-04"># 指示書：伊豆の観光ガイド
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「伊豆の観光ガイド」のアプリ。中心になるのは「しぼり込める観光ガイド」です。
+
+## 使う人と場面
+
+伊豆や三島に遊びに来た人が、スマホで行き先を選びます。
+
+## 必要な機能
+
+1. 行き先をカードで並べる。カードには名前、市や町の名前、種類、ひとこと紹介を入れる。
+2. 最初は次の4つを入れる。三嶋大社（三島市・歴史）、柿田川公園（清水町・自然）、修善寺温泉（伊豆市・温泉）、城ヶ崎海岸（伊東市・自然）。
+3. 種類を選ぶと、その種類のカードだけを表示する。「すべて」に戻せるようにする。
+4. 「地図で見る」を押すと、Googleマップの検索を別の画面で開く。URLは https://www.google.com/maps/search/?api=1&amp;query= のあとに、名前と市や町の名前をURL用に変換して付ける。
+5. 「行きたい」を付けられ、行きたい場所だけを表示できる。
+6. 行き先を自分で追加、削除できる。
+7. 追加した場所と「行きたい」を、ブラウザの中（localStorage）に保存する。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- Googleマップを開くリンクのほかは、外部のライブラリやサービスを使わない。AIのAPIも使わない。
+- 営業時間と料金は、間違えやすいので書かない。代わりに「お出かけ前に公式の情報を確かめてください」と表示する。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの旅」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=04-take">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-matsu" aria-label="松の手順" role="region">
+<h2>松　場所ごとに緯度と経度を入れ、三島駅から近い順に並べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>友だちが遊びに来たとき、近い順にどこへ案内するか、いつも迷う。</li></ul><h4>足す機能の例</h4><ul><li>場所ごとに緯度と経度を入れ、三島駅から近い順に並べる。</li><li>雨の日でも楽しめる場所に印を付ける。</li><li>行きたい場所を順番に並べて、1日の予定にする。</li></ul><h4>気をつけること</h4><ul><li>AIは営業時間や料金、座標を間違えることがあります。公式サイトや地図で確かめてから入れます。今いる場所を使う機能は「貼って動かすページ」では動かないことがあります。</li></ul>
+<button data-copy="blank-04">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-04" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=04-matsu">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/04.txt</code></li><li><code>kobetsu/take/04-izu-guide.md</code></li><li><code>kobetsu/matsu/04.txt</code></li><li><code>mihon/kobetsu/03-izu-guide.html</code></li></ul></details></section><section hidden class="room" id="heya-05" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>05　記事の下書きの準備</h2>
+<div data-stamps="05"></div><div data-plate="05"><span></span></div><button data-home="05">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/05-note-shitagaki.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-05-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>記事の骨組み
+<button data-done="05-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-05-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>AIへのお願い文づくり
+<button data-done="05-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-05-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>文体の指定
+<button data-done="05-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-05-ume" aria-label="梅の手順" role="region">
+<h2>梅　記事の骨組み</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-05">記事の骨組みを作るページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「テーマ」「読んでほしい人」「伝えたいことを3つ」を入力できるようにしてください。
+・入力から、はじめに、見出し3つ、おわりに、の順に並べた骨組みを表示してください。
+・骨組みをコピーするボタンを付けてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-05">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=05-ume">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-take" aria-label="竹の手順" role="region">
+<h2>竹　AIへのお願い文づくり</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-05">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/05-note-shitagaki.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-05">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの下書き」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-05">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-05"># 指示書：記事の下書きの準備
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「記事の下書きの準備」のアプリ。中心になるのは「AIへのお願い文づくり」です。
+
+## 使う人と場面
+
+記事を書きたい人が、材料を整理して、ChatGPTやGeminiに渡すお願い文を作ります。
+
+## 必要な機能
+
+1. 次の5つを入力できる。「テーマ」「読んでほしい人」「自分が体験したこと」「いちばん伝えたいこと」「文章の感じ」。
+2. 「文章の感じ」は「やさしい」「落ち着いた」「元気な」から選べる。
+3. 見出しの数を3、4、5から選べる。
+4. 入力から、AIに渡すお願い文を自動で作る。お願い文には「書いていない体験や数字を作らない」「分からないことは質問する」を必ず入れる。
+5. お願い文をコピーできる。
+6. AIが書いた下書きを貼る欄を作り、文字数と、60文字より長い文の数を表示する。
+7. 入力した内容をブラウザの中（localStorage）に保存する。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの下書き」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=05-take">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-matsu" aria-label="松の手順" role="region">
+<h2>松　自分が前に書いた文章を貼り、「この書き方に合わせて」とお願い文に入れる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>AIに記事を頼むと、自分らしくない文章が返ってきて、何度もやり直している。</li></ul><h4>足す機能の例</h4><ul><li>自分が前に書いた文章を貼り、「この書き方に合わせて」とお願い文に入れる。</li><li>よく使う言葉と、使いたくない言葉を登録する。</li><li>「体験談」「紹介」「ふりかえり」など、記事の型を選べる。</li></ul><h4>気をつけること</h4><ul><li>このアプリはAIを呼びません。お願い文を自分でAIに貼ります。ほかの人の文章を、書き方の見本として勝手に使いません。</li></ul>
+<button data-copy="blank-05">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-05" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=05-matsu">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/05.txt</code></li><li><code>kobetsu/take/05-note-shitagaki.md</code></li><li><code>kobetsu/matsu/05.txt</code></li><li><code>mihon/kobetsu/05-note-shitagaki.html</code></li></ul></details></section><section hidden class="room" id="heya-06" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>06　LINE用のチラシ</h2>
+<div data-stamps="06"></div><div data-plate="06"><span></span></div><button data-home="06">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/06-line-chirashi.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-06-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>文字だけのチラシ
+<button data-done="06-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-06-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>写真入りのチラシ
+<button data-done="06-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-06-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>用途別の型
+<button data-done="06-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-06-ume" aria-label="梅の手順" role="region">
+<h2>梅　文字だけのチラシ</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-06">イベントのチラシを作るページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・入力するのは「題」「日時」「場所」「ひとこと」です。
+・入力すると、すぐ下に正方形のチラシが表示されるようにしてください。
+・背景の色を3つから選べるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-06">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=06-ume">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-take" aria-label="竹の手順" role="region">
+<h2>竹　写真入りのチラシ</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-06">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/06-line-chirashi.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-06">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまのチラシ」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-06">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-06"># 指示書：LINE用のチラシ
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「LINE用のチラシ」のアプリ。中心になるのは「写真入りのチラシ」です。
+
+## 使う人と場面
+
+お店やイベントの人が、スマホでチラシの画像を作り、LINEで送ります。
+
+## 必要な機能
+
+1. 題、日時、場所、ひとことを入力できる。
+2. 背景の色を4つから選べる。文字が読みやすい組み合わせにする。
+3. 自分の写真を1枚選んで、チラシの上半分に入れられる。写真がなくても作れる。
+4. 縦1080×横1080の正方形の画像として、Canvasに描く。長い文字は折り返し、枠からはみ出さない。
+5. 入力するたびに、できあがりの見た目を画面に表示する。
+6. 「画像を作る」を押すと、PNGの画像を画面に表示する。スマホでは「画像を長押しして保存できます」と案内する。
+7. PNGの画像を保存するボタンも付ける。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 選んだ写真を外に送らない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- うまくいかないときは、理由を画面に表示する。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまのチラシ」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=06-take">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-matsu" aria-label="松の手順" role="region">
+<h2>松　「お知らせ」「募集」「お礼」など、用途ごとの型を選べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>お知らせのたびに、画像を作るアプリで1から並べ直している。</li></ul><h4>足す機能の例</h4><ul><li>「お知らせ」「募集」「お礼」など、用途ごとの型を選べる。</li><li>縦長と正方形のサイズを切り替えられる。</li><li>前に作った内容を呼び出して、日時だけ変えられる。</li></ul><h4>気をつけること</h4><ul><li>写真は自分で撮ったもの、使ってよいものだけにします。人が写っている写真は、本人に聞いてから使います。</li></ul>
+<button data-copy="blank-06">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-06" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=06-matsu">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/06.txt</code></li><li><code>kobetsu/take/06-line-chirashi.md</code></li><li><code>kobetsu/matsu/06.txt</code></li><li><code>mihon/kobetsu/06-line-chirashi.html</code></li></ul></details></section><section hidden class="room" id="heya-07" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>07　家計簿</h2>
+<div data-stamps="07"></div><div data-plate="07"><span></span></div><button data-home="07">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/07-kakeibo.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-07-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>合計が出る家計簿
+<button data-done="07-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-07-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>項目ごとの家計簿
+<button data-done="07-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-07-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>CSVの読み込み
+<button data-done="07-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-07-ume" aria-label="梅の手順" role="region">
+<h2>梅　合計が出る家計簿</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-07">かんたんな家計簿を作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「何に使ったか」と「金額」を入れて、1件ずつ追加できるようにしてください。
+・合計の金額を、いつも上に大きく表示してください。
+・1件ずつ削除できるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-07">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=07-ume">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-take" aria-label="竹の手順" role="region">
+<h2>竹　項目ごとの家計簿</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-07">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/07-kakeibo.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-07">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの家計簿」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-07">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-07"># 指示書：家計簿
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「家計簿」のアプリ。中心になるのは「項目ごとの家計簿」です。
+
+## 使う人と場面
+
+毎日の支出を、自分のスマホかパソコンで記録します。
+
+## 必要な機能
+
+1. 日付、金額、項目、メモを入れて、支出を1件ずつ追加できる。日付の最初は今日にする。
+2. 項目は「食費」「日用品」「交通費」「趣味」「その他」から選べる。
+3. 金額は1円以上の整数だけを受け付ける。
+4. 月を選ぶと、その月の合計と、項目ごとの合計を表示する。
+5. 項目ごとの割合を、横棒と数字で表示する。
+6. 記録を1件ずつ削除できる。削除の前に確認する。
+7. 記録をブラウザの中（localStorage）に保存し、開き直しても残るようにする。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 見本の記録は架空のものにする。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの家計簿」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=07-take">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-matsu" aria-label="松の手順" role="region">
+<h2>松　明細のCSVを選ぶと、日付、お店の名前、金額を読み込む</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>クレジットカードの明細を見ながら、項目ごとに手で足し算している。</li></ul><h4>足す機能の例</h4><ul><li>明細のCSVを選ぶと、日付、お店の名前、金額を読み込む。</li><li>「スーパーは食費」のように、言葉と項目の組を登録して自動で分ける。</li><li>どの言葉にも当てはまらないものを「未分類」に集め、あとから選べる。</li></ul><h4>気をつけること</h4><ul><li>本物の明細は使わず、架空のCSVで試します。カード会社によって列の順番や文字コード（Shift_JISなど）が違うので、列の名前をAIに伝えます。</li></ul>
+<button data-copy="blank-07">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-07" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=07-matsu">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/07.txt</code></li><li><code>kobetsu/take/07-kakeibo.md</code></li><li><code>kobetsu/matsu/07.txt</code></li><li><code>mihon/kobetsu/07-kakeibo.html</code></li></ul></details></section><section hidden class="room" id="heya-08" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>08　天気と服装</h2>
+<div data-stamps="08"></div><div data-plate="08"><span></span></div><button data-home="08">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/08-tenki-fuku.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-08-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>気温から服装を提案
+<button data-done="08-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-08-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>天気から服装をすすめる機能
+<button data-done="08-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-08-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>2か所の気温と服装
+<button data-done="08-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-08-ume" aria-label="梅の手順" role="region">
+<h2>梅　気温から服装を提案</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-08">気温を入れると、服装を提案するページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「最高気温」と「雨が降りそうか」を入力できるようにしてください。
+・25度以上は半そで、20度以上は長そで、15度以上は薄い上着、10度以上は厚い上着、それより低いときは冬のコートをすすめてください。
+・雨が降りそうなときは、傘もすすめてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-08">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=08-ume">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-take" aria-label="竹の手順" role="region">
+<h2>竹　天気から服装をすすめる機能</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-08">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/08-tenki-fuku.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-08">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの天気」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-08">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-08"># 指示書：天気と服装
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「天気と服装」のアプリ。中心になるのは「天気から服装をすすめる機能」です。
+
+## 使う人と場面
+
+朝、出かける前にスマホで開いて、着ていく服の目安を知ります。
+
+## 必要な機能
+
+1. 場所を「三島」「沼津」「熱海」「東京」から選べる。
+2. 場所の緯度と経度は次の値を使う。三島 35.1187, 138.9185。沼津 35.0956, 138.8635。熱海 35.0960, 139.0716。東京 35.6812, 139.7671。
+3. 「今日」と「明日」を選べる。
+4. 天気は、下の「天気の取り方」のとおりに取得する。
+5. 最高気温、最低気温、雨の確率を表示する。
+6. 最高気温から服装を提案する。25度以上は半そで、20度以上は長そで、15度以上は薄い上着、10度以上は厚い上着、10度より低いときは冬のコート。
+7. 雨の確率が50%以上なら傘を、最高と最低の差が10度以上なら脱ぎ着しやすい服をすすめる。
+8. 取得できなかったときは、「天気を取得できませんでした」と、もう一度試すボタンを表示する。作り物の天気は表示しない。
+
+## 天気の取り方
+
+次のURLから、JSONを取得する。登録もキーも要らない。`{緯度}` と `{経度}` は、選んだ場所の値に置き換える。
+
+```
+https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&amp;daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&amp;timezone=Asia%2FTokyo&amp;forecast_days=2
+```
+
+返ってくる `daily` の中に、最高気温 `temperature_2m_max`、最低気温 `temperature_2m_min`、雨の確率 `precipitation_probability_max` が並ぶ。0番目が今日、1番目が明日。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 「天気の取り方」に書いたサービスのほかは、外部のサービスやライブラリを使わない。AIのAPIも使わない。
+- 画面の下に「Weather data by Open-Meteo.com」と書き、https://open-meteo.com/ へのリンクを付ける。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- うまくいかないときは、理由を画面に表示する。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの天気」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=08-take">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-matsu" aria-label="松の手順" role="region">
+<h2>松　住んでいる場所と行き先の2か所を選び、両方に合う服をすすめる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>朝は寒いのに昼は暑くて、着ていく服をよく間違える。</li></ul><h4>足す機能の例</h4><ul><li>住んでいる場所と行き先の2か所を選び、両方に合う服をすすめる。</li><li>暑がり、寒がりを選ぶと、目安を2度ずらす。</li><li>自分が持っている服を登録して、その中からすすめる。</li></ul><h4>気をつけること</h4><ul><li>三島という地名は全国にいくつもあります。地名で検索する機能を作るときは、県の名前も表示して選べるようにします。</li></ul>
+<button data-copy="blank-08">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-08" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=08-matsu">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/08.txt</code></li><li><code>kobetsu/take/08-tenki-fuku.md</code></li><li><code>kobetsu/matsu/08.txt</code></li><li><code>mihon/kobetsu/08-tenki-fuku.html</code></li></ul></details></section><section hidden class="room" id="heya-09" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>09　文字起こしメモ</h2>
+<div data-stamps="09"></div><div data-plate="09"><span></span></div><button data-home="09">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/09-mojiokoshi.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-09-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>時刻つきのメモ
+<button data-done="09-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-09-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>声でも書けるメモ
+<button data-done="09-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-09-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>話者の記録
+<button data-done="09-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-09-ume" aria-label="梅の手順" role="region">
+<h2>梅　時刻つきのメモ</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-09">時刻つきのメモを作るページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・文字を入れて「追加する」を押すと、今の時刻を付けて一覧に加わるようにしてください。
+・1行ずつ削除できるようにしてください。
+・全部をまとめてコピーするボタンを付けてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-09">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=09-ume">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-take" aria-label="竹の手順" role="region">
+<h2>竹　声でも書けるメモ</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-09">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/09-mojiokoshi.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-09">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまのメモ」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-09">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-09"># 指示書：文字起こしメモ
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「文字起こしメモ」のアプリ。中心になるのは「声でも書けるメモ」です。
+
+## 使う人と場面
+
+自分のメモや、相手の了解をもらった打ち合わせの内容を、その場で文字に残します。
+
+## 必要な機能
+
+1. メモの題を入力できる。
+2. 文字を入れて「追加する」を押すと、時刻を付けて一覧に加える。
+3. ブラウザの音声認識（SpeechRecognition または webkitSpeechRecognition、日本語）が使えるときは、「声で入力する」ボタンを表示する。使えないときはボタンを隠し、「キーボードのマイクのボタンで、声を文字にできます」と案内する。
+4. 声の入力中は「聞いています」と表示し、止めるボタンを付ける。
+5. マイクを使えなかったときは、理由を分かる言葉で伝え、手で入力を続けられるようにする。
+6. 1行ずつ直したり、削除したりできる。
+7. 全部をまとめてコピーでき、テキストファイルでも保存できる。
+8. 内容をブラウザの中（localStorage）に保存する。録音した音声は保存しない。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- ブラウザの音声認識のほかは、外部のライブラリやサービスを使わない。AIのAPIも使わない。
+- 「声で入力する」の近くに「音声は、ブラウザの音声認識サービスに送られることがあります」と書く。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまのメモ」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=09-take">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-matsu" aria-label="松の手順" role="region">
+<h2>松　話した人を「Aさん」「Bさん」のボタンで選んで記録する</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>打ち合わせのあと、だれが何を言ったか思い出しながら書いている。</li></ul><h4>足す機能の例</h4><ul><li>話した人を「Aさん」「Bさん」のボタンで選んで記録する。</li><li>メモから、ChatGPTやGeminiに渡す「要約して」のお願い文を作る。</li><li>決まったことと、次にやることに印を付けて、別にまとめる。</li></ul><h4>気をつけること</h4><ul><li>人の話を記録するときは、先に相手の了解をもらいます。声を文字にするとき、音声はブラウザを作っている会社のサービスに送られることがあります。「貼って動かすページ」では、アプリのマイクは動きません。スマホではキーボードのマイクのボタンを使います。</li></ul>
+<button data-copy="blank-09">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-09" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=09-matsu">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/09.txt</code></li><li><code>kobetsu/take/09-mojiokoshi.md</code></li><li><code>kobetsu/matsu/09.txt</code></li><li><code>mihon/kobetsu/09-mojiokoshi.html</code></li></ul></details></section><section hidden class="room" id="heya-10" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>10　読書やコレクションの記録</h2>
+<div data-stamps="10"></div><div data-plate="10"><span></span></div><button data-home="10">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/10-kiroku.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-10-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>1冊ずつのカード
+<button data-done="10-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-10-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>探せる記録帳
+<button data-done="10-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-10-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>種類別の記録
+<button data-done="10-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-10-ume" aria-label="梅の手順" role="region">
+<h2>梅　1冊ずつのカード</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-10">読んだ本を記録するページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「本の題」「評価（星1つから5つ）」「感想」を入れて、1冊ずつ追加できるようにしてください。
+・追加した本を、カードで並べてください。
+・1冊ずつ削除できるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-10">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=10-ume">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-take" aria-label="竹の手順" role="region">
+<h2>竹　探せる記録帳</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-10">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/10-dokusho-kiroku.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-10">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの本棚」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-10">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-10"># 指示書：読書やコレクションの記録
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「読書やコレクションの記録」のアプリ。中心になるのは「探せる記録帳」です。
+
+## 使う人と場面
+
+読んだ本や集めているものを、自分のスマホで記録して見返します。
+
+## 必要な機能
+
+1. 題、書いた人、読み終わった日、評価（星1つから5つ）、感想を入れて追加できる。必ず入れるのは題だけにする。
+2. 記録をカードで並べ、新しい順と評価の高い順を切り替えられる。
+3. 題、書いた人、感想から、言葉で探せる。
+4. 今年読んだ冊数を、画面の上に表示する。
+5. 記録を直したり、削除したりできる。削除の前に確認する。
+6. 記録をブラウザの中（localStorage）に保存し、開き直しても残るようにする。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの本棚」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=10-take">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-matsu" aria-label="松の手順" role="region">
+<h2>松　本のほかに、集めているもの（大人の方ならワインなど）も種類を分けて記録する</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>読んだ本を忘れて、同じ本をまた買ってしまう。</li></ul><h4>足す機能の例</h4><ul><li>本のほかに、集めているもの（大人の方ならワインなど）も種類を分けて記録する。</li><li>月ごとの数を棒グラフにする。</li><li>買う前に題を入れると、もう持っているか教えてくれる。</li></ul><h4>気をつけること</h4><ul><li>表紙の画像を勝手に集めて載せません。記録はこの端末の中だけに残るので、消えて困るものは書き出す機能を足します。</li></ul>
+<button data-copy="blank-10">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-10" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=10-matsu">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/10.txt</code></li><li><code>kobetsu/take/10-dokusho-kiroku.md</code></li><li><code>kobetsu/matsu/10.txt</code></li><li><code>mihon/kobetsu/10-kiroku.html</code></li></ul></details></section><section hidden class="room" id="heya-11" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>11　練習カレンダー</h2>
+<div data-stamps="11"></div><div data-plate="11"><span></span></div><button data-home="11">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/11-renshu.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-11-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>練習日の一覧
+<button data-done="11-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-11-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>月のカレンダー
+<button data-done="11-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-11-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>くり返しの予定
+<button data-done="11-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-11-ume" aria-label="梅の手順" role="region">
+<h2>梅　練習日の一覧</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-11">練習の予定を一覧にするページを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「日付」「時刻」「内容」「場所」を入れて、1件ずつ追加できるようにしてください。
+・日付の早い順に並べてください。
+・1件ずつ削除できるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-11">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=11-ume">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-take" aria-label="竹の手順" role="region">
+<h2>竹　月のカレンダー</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-11">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/11-renshu-calendar.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-11">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの練習」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-11">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-11"># 指示書：練習カレンダー
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「練習カレンダー」のアプリ。中心になるのは「月のカレンダー」です。
+
+## 使う人と場面
+
+お祭りの練習や部活、生徒会の予定を、係の人が自分のスマホで記録し、みんなに文章で知らせます。
+
+## 必要な機能
+
+1. 日付、始まる時刻、終わる時刻、内容、場所、持ち物を入れて、予定を追加できる。必ず入れるのは日付と内容だけにする。
+2. 1か月のカレンダーを表示し、予定のある日に印と件数を付ける。前の月、次の月に動ける。
+3. 日を押すと、その日の予定を時刻の順に表示する。
+4. 今日から先のいちばん近い予定を、画面の上に表示する。
+5. 終わる時刻が始まる時刻より前のときは、追加せずに伝える。
+6. 予定を直したり、削除したりできる。削除の前に確認する。
+7. 選んだ月の予定を、LINEで送れる文章にまとめてコピーできる。
+8. 予定をブラウザの中（localStorage）に保存し、開き直しても残るようにする。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 日付は端末の時刻で計算し、時差で1日ずれないようにする。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの練習」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=11-take">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-matsu" aria-label="松の手順" role="region">
+<h2>松　「毎週土曜日」のように、くり返しの予定をまとめて入れる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>練習の日や持ち物をLINEで流しても、あとから探せなくて何度も聞かれる。</li></ul><h4>足す機能の例</h4><ul><li>「毎週土曜日」のように、くり返しの予定をまとめて入れる。</li><li>イベントごとに、当日の流れと持ち物のチェック表を付ける。</li><li>「練習」「本番」「会議」を色と文字で分け、種類でしぼり込む。</li></ul><h4>気をつけること</h4><ul><li>カレンダーはこの端末の中だけに残ります。みんなには、コピーした文章で知らせます。ほかの人の名前や連絡先、子どもが集まる場所と時刻を、だれでも見られる所に載せません。</li></ul>
+<button data-copy="blank-11">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-11" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=11-matsu">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/11.txt</code></li><li><code>kobetsu/take/11-renshu-calendar.md</code></li><li><code>kobetsu/matsu/11.txt</code></li><li><code>mihon/kobetsu/11-renshu.html</code></li></ul></details></section><section hidden class="room" id="heya-12" tabindex="-1">
+<a href="#school">学校の画面に戻る</a><h2>12　引っ越しの買い物リスト</h2>
+<div data-stamps="12"></div><div data-plate="12"><span></span></div><button data-home="12">ここをわたしの部屋にする</button>
+<p>左からやさしい順です。襖を1枚押してください。</p>
+<div class="alcove"><a href="mihon/kobetsu/12-hikkoshi.html">完成見本</a><svg viewBox="0 0 100 90" aria-hidden="true"><use href="#mochi"/></svg></div>
+<div class="screens"><div><button class="screen" aria-expanded="false" aria-controls="heya-12-ume">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#ume-art"/></svg></span>
+<b>梅</b></button><strong>見ながら作る</strong>買うものと合計
+<button data-done="12-ume" aria-label="梅 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-12-take">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#take-art"/></svg></span>
+<b>竹</b></button><strong>指示書を渡す</strong>予算と比べるリスト
+<button data-done="12-take" aria-label="竹 できた！" aria-pressed="false">できた！</button></div><div><button class="screen" aria-expanded="false" aria-controls="heya-12-matsu">
+<span class="painting"><svg viewBox="0 0 150 200" aria-hidden="true"><use href="#matsu-art"/></svg></span>
+<b>松</b></button><strong>自分で書く</strong>候補の比較
+<button data-done="12-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
+<div class="lesson" hidden tabindex="-1" id="heya-12-ume" aria-label="梅の手順" role="region">
+<h2>梅　買うものと合計</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-ume">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+
+<pre tabindex="0" id="ume-12">引っ越しで買うもののリストを作ってください。
+
+・HTMLファイル1つで動くようにしてください。CSSとJavaScriptも同じファイルに入れてください。
+・外部のライブラリと、AIのAPIは使わないでください。
+・「買うもの」と「金額」を入れて、1つずつ追加できるようにしてください。
+・合計の金額を、いつも上に表示してください。
+・買ったものに印を付けられるようにしてください。
+・スマホでも見やすく、文字は大きめにしてください。
+
+わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+</pre>
+<button data-copy="ume-12">プロンプトをコピーする</button><span aria-live="polite"></span></article>
+<a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=12-ume">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-take" aria-label="竹の手順" role="region">
+<h2>竹　予算と比べるリスト</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-take">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
+<pre tabindex="0" id="url-12">次のURLに、作ってほしいアプリの指示書があります。
+
+https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu/take/12-hikkoshi.md
+
+1. まず指示書を最後まで読んで、「作るもの」と「合言葉」を教えてください。
+2. 読めなかったときは、想像で作らずに「読めませんでした」と教えてください。
+3. 読めたら、指示書のとおりにアプリを作ってください。
+</pre>
+<button data-copy="url-12">URLを渡すプロンプトをコピーする</button><span aria-live="polite"></span>
+<p>AIが合言葉「みしまの引っ越し」を答えたら読めています。読めないときは本文を貼ります。</p>
+<button data-copy="take-12">本文をコピーする</button><span aria-live="polite"></span>
+<details><summary>指示書の全文</summary><pre tabindex="0" id="take-12"># 指示書：引っ越しの買い物リスト
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書のとおりに、Webアプリを1つ作ってください。
+
+## 作るもの
+
+「引っ越しの買い物リスト」のアプリ。中心になるのは「予算と比べるリスト」です。
+
+## 使う人と場面
+
+進学や就職で引っ越す人が、買うものと予算をスマホで管理します。
+
+## 必要な機能
+
+1. 全体の予算を入力できる。
+2. 買うものの名前、置く場所（キッチン、寝室、お風呂、その他）、予定の金額、数を入れて追加できる。
+3. 1つずつ「買った」に印を付け、実際に払った金額を入れられる。
+4. 画面の上に、予定の合計、払った合計、予算の残りを表示する。残りは、買ったものは払った金額、まだのものは予定の金額で計算する。
+5. 予算を超えるときは、色だけでなく文字でも知らせる。
+6. 「まだ買っていないもの」だけを表示できる。置く場所でもしぼり込める。
+7. 買うものを直したり、削除したりできる。削除の前に確認する。
+8. 内容をブラウザの中（localStorage）に保存し、開き直しても残るようにする。
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 見本に入れる買うものは3つまでにし、値段は「例」と分かるようにする。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。ボタンは指で押しやすい大きさにする。
+- 画面の文章は日本語の「です・ます」で書く。
+- 保存できないときも、画面は動くようにする。
+
+## 出してほしいもの
+
+1. 省略していないHTMLファイルの全文。
+2. 動かして確かめることを3つ。
+3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
+
+## 合言葉
+
+この指示書を最後まで読んだしるしに、作り始める前に「みしまの引っ越し」と書いてください。
+</pre></details></article>
+<a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=12-take">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-matsu" aria-label="松の手順" role="region">
+<h2>松　1つの買うものに候補を3つまで登録し、値段、お店、大きさ、よいところを並べて比べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
+<div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-matsu">貼って動かす</a></div>
+<div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>買うものと予算、調べた商品がばらばらのメモにあって、比べられない。</li></ul><h4>足す機能の例</h4><ul><li>1つの買うものに候補を3つまで登録し、値段、お店、大きさ、よいところを並べて比べる。</li><li>候補を1つ選ぶと、その値段が予定の金額に入る。</li><li>「引っ越しの日までに要る」「あとでよい」を分ける。</li></ul><h4>気をつけること</h4><ul><li>AIが答えた商品の値段や大きさは、古いことや間違っていることがあります。お店のページで確かめてから入れます。新しい住所は入れません。</li></ul>
+<button data-copy="blank-12">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-12" tabindex="0"># 指示書：（アプリの名前）
+
+あなたは、プログラミングが初めての人を手伝う開発者です。この指示書を読んで、作り始める前に、分からないことがあれば3つまで質問してください。わたしが答えたら、Webアプリを1つ作ってください。
+
+## 困っていること
+
+（だれが、どんなときに、何に困っているかを1〜2行で）
+
+## 使う人と場面
+
+（だれが、どこで、スマホとパソコンのどちらで使うか）
+
+## 入力・すること・出てくるもの
+
+- 入力するもの：
+- アプリがすること：
+- 画面に出てくるもの：
+
+## 必要な機能
+
+（まずは3つまで。いちばん大事なものを1番に）
+
+1. 
+2. 
+3. 
+
+## 今回は作らないもの
+
+（あとで足したいもの、なくても困らないもの）
+
+## 守ること
+
+- HTMLファイル1つで動くようにする。CSSとJavaScriptも同じファイルに入れる。
+- 外部のライブラリ、外部のサービス、AIのAPIは使わない。
+- 入力された文字は、HTMLとしてではなく、文字として表示する。
+- スマホの幅でも横にはみ出さない。
+- 見本のデータは架空のものにする。
+
+## できあがりの確かめ方
+
+（これができたら完成、と言えることを3つ）
+
+1. 
+2. 
+3. 
+
+## 出してほしいもの
+
+省略していないHTMLファイルの全文と、動かして確かめる手順。
+</pre></details>
+<a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
+<p>見本には、竹より多い機能が入っていることがあります。</p>
+<a href="ugokasu.html?heya=12-matsu">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/12.txt</code></li><li><code>kobetsu/take/12-hikkoshi.md</code></li><li><code>kobetsu/matsu/12.txt</code></li><li><code>mihon/kobetsu/12-hikkoshi.html</code></li></ul></details></section>
+<form hidden><label>表札のニックネーム（任意・12文字まで）<br><input maxlength="12" autocomplete="off"></label>
+<strong>本名は入れないでください。</strong><button>表札を変える</button> <button type="button" data-clear>やめる</button></form>
+<p role="status" id="message"></p>
+</main>
+<nav><a href="tejun.html#save">保存方法</a><a href="tejun.html#help">困ったとき</a><a href="tejun.html#rules">お約束</a></nav>
 <script>
-const nav = document.querySelector('nav')
-const tabs = [...nav.children]
-nav.setAttribute('role','tablist')
-function show(tab){
-  for(const link of tabs){
-    const active = link === tab
-    link.setAttribute('aria-selected',active)
-    link.tabIndex = active ? 0 : -1
-    document.querySelector(link.hash).hidden = !active
+const byId = id => document.getElementById(id)
+const all = selector => document.querySelectorAll(selector)
+const form = document.querySelector('form')
+const nickname = form.querySelector('input')
+const rooms = [...all('.room')]
+const screens = [...all('.screen')]
+const marks = [...all('[data-done]')]
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let state = {}
+try {
+  const saved = JSON.parse(localStorage.getItem('mishima-day1'))
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) state = saved
+} catch {}
+function refresh(){
+  const home = rooms.find(room => room.id === 'heya-' + state.home)
+  const name = typeof state.name === 'string' ? state.name.slice(0,12) : ''
+  byId('mine').hidden = !home
+  form.hidden = !home
+  for(const plate of all('[data-plate]')) plate.hidden = plate.dataset.plate !== state.home
+  if(!home) byId('favorite').textContent = ''
+  for(const button of all('[data-home]')) button.hidden = button.dataset.home === state.home
+  if(home){
+    byId('favorite').href = '#' + home.id
+    byId('favorite').textContent = 'わたしの部屋　' + (name ? name + 'さん　' : '') + home.querySelector('h2').textContent
+    const plate = home.querySelector('[data-plate]')
+    plate.querySelector("span").textContent = name ? name + 'さんの部屋' : 'わたしの部屋'
+    if(form.parentElement !== plate){
+      plate.append(form)
+      nickname.value = name
+    }
+  }
+  refreshMarks()
+}
+function refreshMarks(){
+  for(const badge of all('[data-stamps]')) badge.replaceChildren()
+  for(const button of marks){
+    const key = button.dataset.done
+    button.setAttribute('aria-pressed', !!state[key])
+    if(state[key]){
+      const stamp = document.createElement('i')
+      stamp.textContent = button.parentElement.querySelector('b').textContent
+      for(const target of all('[data-stamps="'+key.slice(0,2)+'"]')){
+        target.append(stamp.cloneNode(true))
+      }
+    }
   }
 }
-for(const [i,link] of tabs.entries()){
-  const panel = document.querySelector(link.hash)
-  link.setAttribute('role','tab')
-  link.setAttribute('aria-controls',panel.id)
-  panel.setAttribute('role','tabpanel')
-  panel.setAttribute('aria-labelledby',link.id)
-  panel.tabIndex = 0
-  link.onclick = e=>{
-    e.preventDefault()
-    show(link)
-    history.replaceState(null,'',link.hash)
-  }
-  link.onkeydown = e=>{
-    const next = {ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,ArrowDown:(i+1)%3,ArrowUp:(i+2)%3,Home:0,End:2,' ':i}[e.key]
-    if(next === undefined) return
-    e.preventDefault()
-    tabs[next].focus()
-    tabs[next].click()
+function save(){
+  refresh()
+  try { localStorage.setItem('mishima-day1',JSON.stringify(state)) }
+  catch { byId('message').textContent = 'この端末では、ページを閉じると記録が消えます。' }
+}
+for(const button of all('[data-home]')) button.onclick = ()=>{
+  state.home = button.dataset.home
+  save()
+  nickname.focus()
+}
+form.onsubmit = event=>{
+  event.preventDefault()
+  state.name = nickname.value.trim().slice(0,12)
+  save()
+}
+for(const button of all('[data-clear]')) button.onclick = ()=>{
+  nickname.value = ''
+  delete state.home
+  delete state.name
+  save()
+}
+for(const button of marks) button.onclick = ()=>{
+  const key = button.dataset.done
+  state[key] = !state[key]
+  save()
+}
+let timer
+function route(){
+  clearTimeout(timer)
+  const id = location.hash.slice(1)
+  const active = screens.find(button => button.getAttribute('aria-controls') === id)
+  const previous = screens.find(button => button.getAttribute('aria-expanded') === 'true')
+  const room = active ? active.closest('.room') : rooms.find(node => node.id === id)
+  byId('school').hidden = !!room
+  for(const node of rooms) node.hidden = node !== room
+  for(const panel of all('.lesson')) panel.hidden = true
+  for(const button of screens) button.setAttribute('aria-expanded', button === active)
+  if(active){
+    timer = setTimeout(()=>{
+      const panel = byId(id)
+      panel.hidden = false
+      panel.focus({preventScroll:true})
+      panel.scrollIntoView({block:'start'})
+    }, motion.matches ? 0 : 600)
+  }else if(room && previous && room.contains(previous)){
+    previous.focus()
+    previous.scrollIntoView({block:'center'})
+  }else if(room){
+    room.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }else{
+    if(previous) byId("school").focus({preventScroll:true})
+    window.scrollTo(0,0)
   }
 }
-function current(){return tabs.find(t=>t.hash===location.hash)}
-show(current() || tabs[0])
-window.onhashchange = ()=>{if(current()) show(current())}
+for(const button of screens) button.onclick = ()=>{
+  location.hash = button.getAttribute('aria-expanded') === 'true'
+    ? button.closest('.room').id : button.getAttribute('aria-controls')
+}
+refresh()
+window.addEventListener('hashchange',route)
+route()
+
 for(const button of document.querySelectorAll('[data-copy],[data-source]')){
   button.onclick = async ()=>{
     const pre = document.getElementById(button.dataset.copy || button.dataset.source)
@@ -354,5 +2254,6 @@ for(const button of document.querySelectorAll('[data-copy],[data-source]')){
     }
   }
 }
+
 </script>
 </body></html>

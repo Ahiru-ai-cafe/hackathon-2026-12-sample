@@ -3,7 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AIと作ったHTMLを貼って、その場で動かすページです。">
-<link rel="icon" href="/images/cafe-illustration-icon.png">
 <title>貼って動かすページ</title>
 <style>
 *{box-sizing:border-box}
@@ -26,7 +25,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:white}
 </style>
 <body>
 <main id="editor">
-<a href="index.html">手順ページへ戻ります</a>
+<a id="return" href="tejun.html">手順ページへ戻ります</a>
 <h1>貼って動かすページ</h1>
 <p>AIが出したHTMLを貼って「動かす」を押します。</p>
 <section>
@@ -43,6 +42,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:white}
 <button id="save">index.html として保存</button>
 <button id="copy">コードをコピーする</button>
 </section>
+<a href="tejun.html#save">保存方法</a>　<a href="tejun.html#help">困ったとき</a>　<a href="tejun.html#rules">お約束</a>
 </main>
 <div id="player" hidden>
 <header>
@@ -147,13 +147,20 @@ function buildDoc(html, data) {
 const $ = id => document.getElementById(id)
 const code = $('code')
 let frame = document.querySelector('iframe')
+const heya = new URLSearchParams(location.search).get('heya')
+const inRoom = /^(0[1-9]|1[0-2])-(ume|take|matsu)$/.test(heya)
+const prefix = inRoom ? 'ugokasu-' + heya + '-' : 'ugokasu-'
+if (inRoom) {
+  $('return').href = 'index.html#heya-' + heya
+  $('return').textContent = 'お部屋に戻る'
+}
 function read(key) {
-  try { return localStorage.getItem('ugokasu-' + key) || '' } catch { return '' }
+  try { return localStorage.getItem(prefix + key) || '' } catch { return '' }
 }
 function store(key, value) {
   try {
-    if (value === '') localStorage.removeItem('ugokasu-' + key)
-    else localStorage.setItem('ugokasu-' + key, value)
+    if (value === '') localStorage.removeItem(prefix + key)
+    else localStorage.setItem(prefix + key, value)
   } catch {
     $('notice').textContent = 'この端末に保存できません。大切なコードはコピーしてください。'
   }
