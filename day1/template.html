@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集まりの出欠アプリを作ろう | 三島AIハッカソン Day1</title>
+<meta name="description" content="梅・竹・松から好きな手順を選んで、AIと一緒に集まりのアプリを作ります。">
+<style>
+*{box-sizing:border-box}
+body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
+h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
+pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
+a{color:#1f4fd8;display:inline-block;max-width:100%}
+a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
+button,nav a[aria-selected=true]{background:#6b4a32;color:white}
+button{padding-inline:16px}
+span{margin-left:8px}
+summary{color:#6b4a32;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav a{margin:0;text-decoration:none;padding:12px}
+nav b{display:block;font-size:24px}
+@media(max-width:650px){nav{grid-template-columns:auto}nav b{display:inline;margin-right:12px}}
+</style>
+<body>
+<a href="index.html">学校の画面に戻る</a> <a href="#rules">お約束</a><br>
+<strong>三島AIハッカソン　/　DAY 1</strong>
+<h1>集まりの出欠アプリを作ろう</h1>
+<p>AIにお願いして、お知らせカードや出欠メモを作ります。<br>どれを選んでも、途中で変えても大丈夫です。</p>
+<nav aria-label="作り方">
+<a id="t1" href="#ume"><b>梅</b>見ながら作る<br>初めての方におすすめ</a>
+<a id="t2" href="#take"><b>竹</b>指示書をAIに渡して作る</a>
+<a id="t3" href="#matsu"><b>松</b>指示書を自分で書いて作る</a>
+</nav>
+<a href="#save">保存方法</a> <a href="#help">困ったとき</a> <a href="#samples">完成見本</a> <a href="ugokasu.html">貼って動かすページ</a>
+<section id="ume">
+<h2>梅　お知らせカード</h2>
+<h3>① ChatGPTかGeminiを開きます</h3>
+新しい会話を始めます。
+<p><strong>できたら確かめること</strong>　文字を入力できますか。</p>
+<h3>② プロンプト1を貼ります</h3>
+プロンプトはAIへのお願い文です。コピーして貼り付け、送ります。
+{{ume-1}}
+<p><strong>できたら確かめること</strong>　HTML（ページを作るためのコード）が返ってきましたか。</p>
+<h3>③ 保存して開きます</h3>
+<a href="#save">保存して開く方法を見ます</a>
+<p><strong>できたら確かめること</strong>　入力欄が4つありますか。</p>
+<h3>④ 入力して確かめます</h3>
+「星空の会」「土曜の夜」「広場」「晴れるといいね」と入れます。
+<p><strong>できたら確かめること</strong>　書き換えるとカードもすぐ変わりますか。</p>
+<h3>⑤ プロンプト2を送ります</h3>
+同じ会話に貼ります。新しいHTMLを保存して開き直します。
+{{ume-2}}
+<p><strong>できたら確かめること</strong>　文章をコピーしてメモに貼れますか。</p>
+<h3>⑥ プロンプト3に好きな色を書きます</h3>
+貼ったら、かっこの中を好きな色に変えて送ります。もう一度保存して開きます。
+{{ume-3}}
+<p><strong>できたら確かめること</strong>　3色に切り替えられますか。</p>
+<h3>⑦ 完成です</h3>
+<p><strong>できたら確かめること</strong>　色を変えても入力とコピーができますか。</p>
+</section>
+<section id="take">
+<h2>竹　集まりの出欠メモ</h2>
+<h3>① 指示書を開いて読みます</h3>
+<a href="{{SHIJISHO_URL}}" target="_blank" rel="noopener">指示書を別の画面で開きます</a>
+<details><summary>ここで全文を読みます・本文をコピーします</summary>{{shijisho-take.md}}</details>
+<h3>② URL（指示書の場所）を渡します</h3>
+ChatGPTかGeminiに送ります。合言葉「みしまの出欠」を答えたら、読めています。
+{{take-url}}
+<h3>③ 読めなかったら本文を貼ります</h3>
+下のボタンで指示書の本文をコピーします。同じ会話に貼って送ります。<br>
+<button data-source="shijisho-take">指示書の本文をコピーする</button><span aria-live="polite"></span>
+<h3>④ 保存して開き、確かめます</h3>
+<a href="#save">保存して開く方法を見ます</a>
+<p>参加者Aを追加します。未回答から出席に変えて、人数が変わるか確かめます。開き直しても残りますか。</p>
+<h3>⑤ 注文を出して2〜3回変えます</h3>
+毎回、かっこの中を1つの注文に変えます。保存して動きを見ます。
+<ul><li>文字を大きくします。</li><li>出席の人数を太字にします。</li><li>場所の欄に入力例を出します。</li><li>コピーのボタンを丸くします。</li></ul>
+{{take-chumon}}
+</section>
+<section id="matsu">
+<h2>松　自分の指示書</h2>
+<h3>① 困りごとを1行で言います</h3>
+例「幹事がお弁当の数をよく間違えます」
+<h3>② 3つに分けます</h3>
+入力は出欠とお弁当の希望です。することは数えることです。出てくるものは注文の文章です。
+<h3>③ ひな形をコピーして埋めます</h3>
+メモに貼って、かっこや空欄を自分の言葉で埋めます。
+{{hinagata-matsu.md}}
+<h3>④ 記入例を見ます</h3>
+<details><summary>練習会の例を開きます</summary>{{kinyurei-matsu.md}}</details>
+<h3>⑤ AIに渡して質問に答えます</h3>
+自分の指示書をChatGPTかGeminiに送ります。質問には短く答えます。
+<h3>⑥ 確かめて直します</h3>
+<a href="#save">保存して開く方法を見ます</a>
+<p>指示書の確かめ方を順に試します。違ったところは1つずつAIに伝えます。</p>
+</section>
+<section id="save"><h2>保存して開く方法</h2>
+<h3>スマホ・タブレット</h3>
+① AIが出したコードをコピーします。<br>
+② <a href="ugokasu.html">貼って動かすページ</a>を開きます。<br>
+③ コードを貼って「動かす」を押します。
+<p>パソコンで保存がうまくいかないときも使えます。</p>
+AIの画面のボタン名は変わることがあります。パソコンではHTMLのコードだけを最初から最後までコピーします。
+<h3>Windows</h3>
+メモ帳に貼り付けて「名前を付けて保存」を選びます。ファイル名は index.html、ファイルの種類は「すべてのファイル」、文字コードは UTF-8 にします。
+<h3>Mac</h3>
+テキストエディットで先に「フォーマット」→「標準テキストにする」を選びます。貼り付けて index.html という名前で保存します。
+<p>どちらも保存したファイルをダブルクリックしてブラウザで開きます。2回目からは、同じ名前で上書き保存して、ブラウザを再読み込みします。</p>
+</section>
+<section id="help"><h2>うまくいかないとき</h2>
+例を自分の状況に書き換えてAIに送ります。
+{{komatta}}</section>
+<section id="rules"><h2>お約束</h2>
+本物の名前や連絡先は入れません。AIのAPI（アプリからAIを呼び出す仕組み）は使いません。アプリやAIにパスワードを入れません。</section>
+<section id="samples"><h2>完成見本</h2>
+困ったときや、完成の形を知りたいときに開いてください。<br>
+<a href="mihon/ume.html">梅のお知らせ</a>
+<a href="mihon/take.html">竹の出欠</a>
+<a href="mihon/matsu.html">松のお弁当</a></section>
+<section><h2>早く終わったら</h2>次の段や<a href="kobetsu.html">個別のお題</a>に進めます。まわりの人を手伝うのもおすすめです。</section>
+<script>
+const nav = document.querySelector('nav')
+const tabs = [...nav.children]
+nav.setAttribute('role','tablist')
+function show(tab){
+  for(const link of tabs){
+    const active = link === tab
+    link.setAttribute('aria-selected',active)
+    link.tabIndex = active ? 0 : -1
+    document.querySelector(link.hash).hidden = !active
+  }
+}
+for(const [i,link] of tabs.entries()){
+  const panel = document.querySelector(link.hash)
+  link.setAttribute('role','tab')
+  link.setAttribute('aria-controls',panel.id)
+  panel.setAttribute('role','tabpanel')
+  panel.setAttribute('aria-labelledby',link.id)
+  panel.tabIndex = 0
+  link.onclick = e=>{
+    e.preventDefault()
+    show(link)
+    history.replaceState(null,'',link.hash)
+  }
+  link.onkeydown = e=>{
+    const next = {ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,ArrowDown:(i+1)%3,ArrowUp:(i+2)%3,Home:0,End:2,' ':i}[e.key]
+    if(next === undefined) return
+    e.preventDefault()
+    tabs[next].focus()
+    tabs[next].click()
+  }
+}
+function current(){return tabs.find(t=>t.hash===location.hash)}
+show(current() || tabs[0])
+window.onhashchange = ()=>{if(current()) show(current())}
+/* copy-start */
+for(const button of document.querySelectorAll('[data-copy],[data-source]')){
+  button.onclick = async ()=>{
+    const pre = document.getElementById(button.dataset.copy || button.dataset.source)
+    const result = button.nextElementSibling
+    try{
+      await navigator.clipboard.writeText(pre.textContent)
+      result.textContent = 'コピーしました。'
+    }catch{
+      const details = pre.closest("details")
+      if(details) details.open = true
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      result.textContent = '選択した文章を長押し、または右クリックしてコピーしてください。'
+    }
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個別のお題を選ぼう | 三島AIハッカソン Day1</title>
+<meta name="description" content="家計簿や練習カレンダーなど、11個のお題から選んで、AIと一緒にアプリを作ります。">
+<style>
+*{box-sizing:border-box}
+body{background:#fff4e6;color:#3a2a1e;font:17px/1.75 sans-serif;margin:auto;padding:16px;max-width:860px;overflow-wrap:anywhere}
+h1,h2,h3,strong{color:#6b4a32;line-height:1.45}
+h1{font-size:clamp(26px,5vw,38px)}
+section,article,pre,nav a,input,select,textarea,button{border:1px solid #e7d3bd;border-radius:14px;background:#fff;padding:16px;margin:12px 0}
+pre,textarea{white-space:pre-wrap;font:inherit;background:#fff4e6}
+a{color:#1f4fd8;display:inline-block;max-width:100%}
+a,summary,button,input,select,label{min-height:44px;padding:7px;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;margin:4px 0}
+button,nav a[aria-selected=true]{background:#6b4a32;color:white}
+button{padding-inline:16px}
+span{margin-left:8px}
+summary{color:#6b4a32;font-weight:bold}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav a{margin:0;text-decoration:none;padding:12px}
+nav b{display:block;font-size:24px}
+@media(max-width:650px){nav{grid-template-columns:auto}nav b{display:inline;margin-right:12px}}
+nav b,nav a b{display:block;font-size:21px;margin:0}
+nav a[aria-current=true]{background:#6b4a32;color:white}
+</style>
+<body>
+<a href="index.html">学校の画面に戻る</a> <a href="tejun.html#help">困ったとき</a> <a href="tejun.html#rules">お約束</a><br>
+<strong>三島AIハッカソン　/　DAY 1</strong>
+<h1>個別のお題を選ぼう</h1>
+<p>「集まりの出欠」が終わったら、どれを選んでも大丈夫です。<br>梅から始めて、途中で竹や松に変えてもかまいません。</p>
+<a href="tejun.html">手順ページ</a> <a href="ugokasu.html">貼って動かすページ</a> <a href="tejun.html#save">保存方法</a>
+<p>お約束　本物の個人情報・パスワードは入れません。AIのAPIは使いません。</p>
+<nav id="list" aria-label="お題の一覧">{{LIST}}</nav>
+{{CHAPTERS}}
+<details><summary>松のひな形を読む</summary>{{hinagata-matsu.md}}</details>
+<details><summary>困ったときのプロンプト</summary>{{komatta}}</details>
+<script>
+function choose(){
+  const current = document.getElementById(location.hash.slice(1))
+  for(const link of document.querySelectorAll('nav a')){
+    const chapter = document.querySelector(link.hash)
+    link.setAttribute('aria-current', String(current === chapter))
+    chapter.hidden = current !== chapter
+  }
+  if(current) current.scrollIntoView()
+}
+window.onhashchange = choose
+choose()
+for(const button of document.querySelectorAll('[data-copy],[data-source]')){
+  button.onclick = async ()=>{
+    const pre = document.getElementById(button.dataset.copy || button.dataset.source)
+    const result = button.nextElementSibling
+    try{
+      await navigator.clipboard.writeText(pre.textContent)
+      result.textContent = 'コピーしました。'
+    }catch{
+      const details = pre.closest("details")
+      if(details) details.open = true
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      result.textContent = '選択した文章を長押し、または右クリックしてコピーしてください。'
+    }
+  }
+}
+</script>
+</body></html>

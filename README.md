@@ -19,3 +19,30 @@
 ## 見本のアプリを動かすには
 
 `apps/mihon/index.html` を開くと、GitHub の画面にはアプリの中身（コード）が表示されます。アプリとして動かすには、緑色の **Code** ボタンから **Download ZIP** でダウンロードし、`index.html` をブラウザで開いてください。
+
+## Day1の教材を試すには
+
+https://ahiru-ai-cafe.github.io/hackathon/day1/ を開きます。スマホでもパソコンでも使えます。
+
+1. 01「みんなの教室」に入り、「梅」の襖を開けて最後まで進めます。AIが書いたコードを「貼って動かすページ」に貼り、動くか確かめます。
+2. 「竹」の襖を開け、指示書のURLをAIに渡します。AIが合言葉を答えれば、指示書を最後まで読めています。読めないときは「本文をコピーする」を使います。
+3. 02〜12のお部屋から好きなお題を選びます。余裕があれば「松」にも進めます。
+
+本物の名前、連絡先、パスワードは入力しないでください。
+
+## Day1の教材を直すには
+
+| 場所 | 中身 |
+|---|---|
+| `day1/template-gakkou.html` | 学校の画面（`index.html`）のもと |
+| `day1/template.html` | 固定のお題の手順ページ（`tejun.html`）のもと |
+| `day1/template-kobetsu.html` | 個別のお題を選ぶページ（`kobetsu.html`）のもと |
+| `day1/prompts/`、`day1/kobetsu/` | AIに貼る文章、指示書、松の手がかり |
+| `day1/tests/` | 自動テスト |
+
+`index.html`、`tejun.html`、`kobetsu.html` は直接直さず、もとのファイルを直してから、`day1` フォルダで次を実行します。
+
+```bash
+python3 build.py
+python3 -m unittest discover -s tests
+```

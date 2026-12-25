@@ -1,0 +1,112 @@
+[
+  {
+    "no": "02",
+    "slug": "mise-yoyaku",
+    "title": "お店のページと予約表",
+    "ume": "お店の紹介ページ",
+    "take": "予約表",
+    "matsu": "定休日は選べないようにする",
+    "word": "みしまの予約",
+    "sample": "01-yoyaku.html"
+  },
+  {
+    "no": "03",
+    "slug": "pdf-shiwake",
+    "title": "PDFの仕分け",
+    "ume": "ジャンルの一覧表",
+    "take": "PDFの仕分け表",
+    "matsu": "「この言葉がファイル名にあれば、このジャンル」というルールを作り、自動で分ける",
+    "word": "みしまの書類",
+    "sample": "02-fax-pdf.html"
+  },
+  {
+    "no": "04",
+    "slug": "izu-guide",
+    "title": "伊豆の観光ガイド",
+    "ume": "観光地のカード",
+    "take": "しぼり込める観光ガイド",
+    "matsu": "場所ごとに緯度と経度を入れ、三島駅から近い順に並べる",
+    "word": "みしまの旅",
+    "sample": "03-izu-guide.html"
+  },
+  {
+    "no": "05",
+    "slug": "note-shitagaki",
+    "title": "記事の下書きの準備",
+    "ume": "記事の骨組み",
+    "take": "AIへのお願い文づくり",
+    "matsu": "自分が前に書いた文章を貼り、「この書き方に合わせて」とお願い文に入れる",
+    "word": "みしまの下書き",
+    "sample": "05-note-shitagaki.html"
+  },
+  {
+    "no": "06",
+    "slug": "line-chirashi",
+    "title": "LINE用のチラシ",
+    "ume": "文字だけのチラシ",
+    "take": "写真入りのチラシ",
+    "matsu": "「お知らせ」「募集」「お礼」など、用途ごとの型を選べる",
+    "word": "みしまのチラシ",
+    "sample": "06-line-chirashi.html"
+  },
+  {
+    "no": "07",
+    "slug": "kakeibo",
+    "title": "家計簿",
+    "ume": "合計が出る家計簿",
+    "take": "項目ごとの家計簿",
+    "matsu": "明細のCSVを選ぶと、日付、お店の名前、金額を読み込む",
+    "word": "みしまの家計簿",
+    "sample": "07-kakeibo.html"
+  },
+  {
+    "no": "08",
+    "slug": "tenki-fuku",
+    "title": "天気と服装",
+    "ume": "気温から服装を提案",
+    "take": "天気から服装をすすめる機能",
+    "matsu": "住んでいる場所と行き先の2か所を選び、両方に合う服をすすめる",
+    "word": "みしまの天気",
+    "sample": "08-tenki-fuku.html"
+  },
+  {
+    "no": "09",
+    "slug": "mojiokoshi",
+    "title": "文字起こしメモ",
+    "ume": "時刻つきのメモ",
+    "take": "声でも書けるメモ",
+    "matsu": "話した人を「Aさん」「Bさん」のボタンで選んで記録する",
+    "word": "みしまのメモ",
+    "sample": "09-mojiokoshi.html"
+  },
+  {
+    "no": "10",
+    "slug": "dokusho-kiroku",
+    "title": "読書やコレクションの記録",
+    "ume": "1冊ずつのカード",
+    "take": "探せる記録帳",
+    "matsu": "本のほかに、集めているもの（大人の方ならワインなど）も種類を分けて記録する",
+    "word": "みしまの本棚",
+    "sample": "10-kiroku.html"
+  },
+  {
+    "no": "11",
+    "slug": "renshu-calendar",
+    "title": "練習カレンダー",
+    "ume": "練習日の一覧",
+    "take": "月のカレンダー",
+    "matsu": "「毎週土曜日」のように、くり返しの予定をまとめて入れる",
+    "word": "みしまの練習",
+    "sample": "11-renshu.html"
+  },
+  {
+    "no": "12",
+    "slug": "hikkoshi",
+    "title": "引っ越しの買い物リスト",
+    "ume": "買うものと合計",
+    "take": "予算と比べるリスト",
+    "matsu": "1つの買うものに候補を3つまで登録し、値段、お店、大きさ、よいところを並べて比べる",
+    "word": "みしまの引っ越し",
+    "sample": "12-hikkoshi.html"
+  }
+]

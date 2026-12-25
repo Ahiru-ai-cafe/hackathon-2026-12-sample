@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みしまAIがっこう | 三島AIハッカソン Day1</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;background:#fff7e4;color:#3b2618;font:17px/1.65 "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;overflow-wrap:anywhere}
+main,nav,footer{max-width:1100px;margin:auto;text-align:center}
+nav,footer{padding:6px}
+a,button,input,summary{font:inherit;min-height:44px;cursor:pointer;padding:8px;max-width:100%}
+a{display:inline-block;color:#124f70;font-weight:bold;text-underline-offset:4px}
+button,input{border:2px solid #573520;border-radius:10px;background:#fffdf4;color:inherit}
+button{font-weight:bold;box-shadow:0 3px #55321e}
+button:hover,.door:hover .sign{background:#ffedb6;color:#3b2618}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:4px solid #006298;outline-offset:2px}
+svg{stroke:#3b2618;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:#fff9e5}
+.hero{position:relative;overflow:hidden;background:#88d6f5}
+.hero svg{display:block;width:100%;height:auto}
+h1{position:absolute;top:5%;left:7%;width:46%;margin:0;transform:rotate(-6deg)}
+.hero h1 svg{width:100%;margin:0;overflow:visible;font-weight:900;font-size:56px;fill:#271a12;stroke:white;stroke-width:20;paint-order:stroke;filter:drop-shadow(2px 5px 0 #50788666)}
+h2{line-height:1.4;margin:16px auto}
+p{margin:12px auto;text-wrap:balance}
+#school>p,.room>p{padding:0 12px}
+#mine,form{padding:12px;background:#f9e7bc}
+form{max-width:540px;margin:12px auto;border-radius:12px}
+input{width:14em}
+.hall,.door,.alcove{--wood:repeating-linear-gradient(4deg,#fff2 0 1px,transparent 2px 7px,#632e1514 8px 9px,transparent 10px 14px),linear-gradient(95deg,#c57b43,#f3bf7a 45%,#cc834c)}
+.hall{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2%;padding:20px 2% 0;background:var(--wood);border:5px solid #633d26}
+.door{position:relative;display:grid;place-items:center;padding:20px 5px 34px;margin-bottom:40px;text-decoration:none;color:inherit;background:linear-gradient(90deg,transparent 48%,#72422a 48% 52%,transparent 52%),repeating-linear-gradient(90deg,#784530 0 3px,transparent 3px 20%),linear-gradient(#cae3df,#fff8db 68%,#61371e 68% 70%,transparent 70%),var(--wood);border:6px ridge #985428;box-shadow:inset 0 5px 8px #461d1055,0 6px #57321c}
+.door:before{content:"";position:absolute;bottom:6px;right:8px;width:8px;height:20px;border:2px ridge #f3c983;background:#452918;border-radius:8px}
+.door:after{content:"";position:absolute;bottom:-46px;left:-7%;width:114%;height:38px;background:repeating-linear-gradient(110deg,transparent 0 75px,#784327 76px 78px),repeating-linear-gradient(#713a24 0 2px,#edb274 2px,#ce8654 18px);pointer-events:none}
+.door:first-child:after{left:-2%;width:104%}
+.sign{display:grid;justify-items:center;align-content:center;width:92%;height:100%;background:linear-gradient(125deg,#fffef6,#ffeabb);border:2px solid;border-radius:8px;box-shadow:0 4px #62391e66;padding:8px;line-height:1.45;font-size:clamp(16px,1.8vw,21px)}
+.sign svg{width:64px;transform:rotate(-6deg)}
+.sign b,.screen b{background:#98331f;color:white;border-radius:6px;padding:0 10px}
+strong{display:block;color:#8b2b18}
+.door:first-child{grid-column:1/-1}
+.door:first-child .sign{grid-template-columns:auto auto 1fr;width:min(96%,640px);align-items:center;font-size:clamp(18px,2.7vw,30px)}
+.sign strong{font-size:17px}
+.door [data-stamps]{position:absolute;bottom:0}
+i{display:inline-block;border:3px double;border-radius:50%;background:#fff7dd;color:#ae291a;line-height:26px;width:32px;transform:rotate(-12deg);font-style:normal}
+.room,.lesson{padding:10px}
+.alcove{display:flex;align-items:end;justify-content:center;gap:20px;background:linear-gradient(90deg,transparent 18%,#714328 18% 20%,#edc48b 20%,#fff1cb 50%,#edc48b 80%,#714328 80% 82%,transparent 82%),repeating-linear-gradient(#845736 0 3px,transparent 3px 29px),repeating-linear-gradient(90deg,#845736 0 3px,#ffffed 3px 30px);border:7px ridge #975d38;padding-bottom:9px}
+.alcove a{background:#fffde7;border:7px solid #43614c;box-shadow:0 4px #482916;padding:14px 4px}
+.alcove svg{width:clamp(58px,10vw,90px)}
+.screens,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.screens{background:repeating-linear-gradient(90deg,#47361b18 0 1px,transparent 1px 4px),linear-gradient(#c0ac60,#f6e9ae);border:4px solid #4f5432;font-size:16px}
+.screens>div{display:flex;flex-direction:column;align-items:center;padding-bottom:12px}
+.screens strong{color:inherit;margin:8px 0 4px}
+.screen{width:100%;height:clamp(164px,32vw,300px);position:relative;overflow:hidden;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#8a7a3a33 0 1px,transparent 1px 5px) bottom/100% 28% no-repeat,linear-gradient(#fffdf0,#ffe7a0 72%,#6b4a2a 72% 73.5%,#d9cd86 73.5%);margin-bottom:6px}
+.painting{position:absolute;inset:0;background:linear-gradient(145deg,#fffefa,#f5e2bc);border:5px solid #281d18;transition:transform .6s ease-in-out}
+.painting:after{content:"";position:absolute;right:5%;top:52%;width:13px;height:13px;border-radius:50%;background:#24160e;border:3px ridge #cfaa58}
+.painting svg{width:100%;height:100%}
+.screen b{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:22px}
+.screen[aria-expanded=true] .painting{transform:translateX(-89%)}
+.screen[aria-expanded=true]:after{content:"閉じる";position:relative}
+[data-done]{margin-top:auto;font-size:16px;padding:4px}
+[aria-pressed=true],.lesson button,[data-home]{background:#91331d;color:white}
+[aria-pressed=true]:before{content:"済 ";font-weight:bold}
+.lesson{background:#fffefa;margin:20px auto;text-align:left;max-width:860px}
+.steps{grid-template-columns:1fr 1fr;font-size:19px;font-weight:bold;gap:10px}
+.steps a{background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
+.steps.open{display:block}
+.steps div,pre,details{background:#fff0d4;padding:12px;border-radius:10px;margin:12px 0}
+pre{font:inherit;white-space:pre-wrap}
+summary{font-weight:bold}
+ul{text-align:left}
+@media(max-width:700px){
+.hero svg{width:148%;margin-left:-24%}
+h1{left:3%;top:4%;width:58%}
+.hall{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sign{width:100%;padding:4px}
+.door:first-child .sign{grid-template-columns:auto 1fr}
+.door:first-child svg{grid-row:2}
+.door:first-child .sign span{grid-column:2;grid-row:1/3}
+.steps{display:block}
+.steps div{margin:4px}
+.alcove{gap:4px}
+.room{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.painting{transition:none}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#64c4f5"/><stop offset=".8" stop-color="#fffbe4"/></linearGradient>
+<linearGradient id="leaf" x2=".3" y2="1"><stop stop-color="#b4cc63"/><stop offset="1" stop-color="#30725b"/></linearGradient>
+<pattern id="boards" width="100" height="15" patternUnits="userSpaceOnUse">
+<path fill="#edb372" d="M0 0H100V15H0Z" stroke="none"/><path d="M0 1H100M4 7Q36 4 48 8T95 7M40 11q10 3 25 0" stroke="#a86038" stroke-width="1.4" fill="none"/></pattern>
+<pattern id="tile" width="20" height="13" patternUnits="userSpaceOnUse">
+<path fill="#587383" stroke-width="2" d="M-1 -2H21V9Q10 16 -1 9Z"/><path d="M4 5L16 5" stroke="#92acb7" stroke-width="2"/></pattern>
+<symbol overflow="visible" id="bush"><path fill="url(#leaf)" d="M0 48Q-6 21 16 25Q19 1 39 12Q55 -10 70 14Q92 3 93 28Q114 22 112 48Z"/><path d="M23 34l6 -6m9 -4l6 -4m12 13l7 -6m13 3l4 3" stroke="#dfe48c"/></symbol>
+<symbol overflow="visible" id="window"><path d="M0 0H86V85H0Z" fill="#81462b"/><path fill="url(#sky)" d="M5 6H81V79H5Z"/><path stroke="#fff" d="M12 44l12 -14m33 35l13 -16"/><path d="M43 0V83M0 23H86M24 24V80M62 24V80M0 52H86M-4 86H90"/></symbol>
+<symbol overflow="visible" id="pine"><path fill="#7ca94d" d="M8 60L3 14L14 8L19 61M18 60L16 0L28 -6L29 58M28 62L31 17L42 11L39 59"/><path d="M6 34l10 -2m2 -10l9 -1m4 17l9 2"/><use href="#bush" transform="translate(-6 34) scale(.52)"/><path fill="#e9b857" d="M0 58H46L41 87H5Z"/><path stroke="#bb3723" stroke-width="6" d="M4 68H42"/></symbol>
+<symbol overflow="visible" id="wing"><path fill="url(#boards)" d="M0 0H282V156H0Z"/><use href="#window" x="22" y="36"/><use href="#window" x="136" y="36"/><path fill="url(#tile)" d="M-26 9Q2 -2 41 -48H280V9Z"/><path d="M-24 11H280M0 146H250" stroke-width="7"/></symbol>
+<symbol overflow="visible" id="mochi"><path fill="#b94a28" d="M8 64H92V75H8ZM21 75H79V88H21Z"/><ellipse cx="50" cy="54" rx="37" ry="15"/><ellipse cx="50" cy="36" rx="27" ry="13"/><circle cx="50" cy="15" r="10" fill="#ff9623"/><path fill="#6a9344" d="M52 7Q65 -4 71 7Z"/></symbol>
+<symbol overflow="visible" id="flower"><path fill="#ed7365" d="M-7 -10C-6 -23 12 -21 9 -8C23 -11 24 7 11 6C17 19 1 23 -1 11C-10 23 -23 9 -11 4C-25 -1 -18 -16 -7 -10Z"/><circle r="5" fill="#ffd45e"/></symbol>
+<symbol overflow="visible" id="ume-art"><circle cx="98" cy="87" r="39" fill="#f8ce86" stroke="none"/><path fill="#864530" d="M-8 185L41 110L33 60L50 99L96 69L132 65L95 77L54 116L35 150L99 128L31 162L5 206Z"/><use href="#flower" x="39" y="75"/><use href="#flower" x="85" y="81"/><use href="#flower" x="57" y="113"/><use href="#flower" x="107" y="128"/><use href="#flower" x="26" y="153"/><circle cx="126" cy="61" r="7" fill="#de5349"/></symbol>
+<symbol overflow="visible" id="sprig"><path fill="url(#leaf)" d="M0 0Q33 -36 64 -18Q29 -16 0 0Q46 -15 57 25Q26 3 0 0Q35 17 30 46Q10 32 0 0Z"/></symbol>
+<symbol overflow="visible" id="take-art"><path fill="url(#leaf)" d="M20 208L41 9L56 7L39 208ZM94 210L83 48L96 44L111 210Z"/><path d="M29 117l21 3M35 61l19 2M86 130l21 -2M90 181l21 -2"/><use href="#sprig" x="46" y="61"/><use href="#sprig" transform="translate(96 129) scale(-1 1)"/><use href="#sprig" transform="translate(90 89) rotate(-35)"/></symbol>
+<symbol overflow="visible" id="matsu-art"><circle cx="45" cy="67" r="28" fill="#ec9d63" stroke="none"/><path fill="#996044" d="M33 206Q87 170 75 146L17 126L26 117L82 133L109 102L67 68L76 59L132 99L95 147L136 144L141 154L90 163L64 208Z"/><use href="#bush" transform="translate(2 75) scale(.82)"/><use href="#bush" transform="translate(53 57) scale(.88)"/><use href="#bush" transform="translate(7 32) scale(.8)"/><use href="#bush" transform="translate(77 120) scale(.7)"/></symbol>
+<symbol overflow="visible" id="paper"><rect x="10" y="6" width="44" height="53" rx="5"/><path d="M19 34H43M19 44H36M19 51H45"/></symbol>
+<symbol overflow="visible" id="pic01"><use href="#paper"/><path stroke="#26815a" stroke-width="6" fill="none" d="M20 19l9 8 16 -16"/></symbol>
+<symbol overflow="visible" id="pic02"><path fill="#f4c16a" d="M8 20H56V57H8Z"/><path fill="#f37657" d="M3 26L12 7H52L61 26Q54 36 47 26Q39 36 32 26Q24 36 17 26Q10 36 3 26Z"/><path d="M18 9l-1 17M32 9V26M45 9l2 17M15 57V37H30V57M37 38H50V49H37Z"/></symbol>
+<symbol overflow="visible" id="pic03"><use href="#paper"/><path fill="#edb54c" d="M3 25H25L30 32H61L55 58H7Z"/><text x="13" y="51" stroke="none" fill="#512d18" font-size="18" font-weight="bold">PDF</text></symbol>
+<symbol overflow="visible" id="pic04"><path fill="#94c7b0" d="M3 22L21 16L42 23L61 16V52L42 59L21 52L3 59Z"/><path fill="#ec6549" d="M32 44Q1 5 32 4Q63 5 32 44Z"/><circle cx="32" cy="18" r="6"/></symbol>
+<symbol overflow="visible" id="pic05"><use href="#paper"/><path fill="#ffc34a" d="M22 45L51 9L60 17L31 52L18 56Z"/></symbol>
+<symbol overflow="visible" id="pic06"><rect x="13" y="3" width="38" height="58" rx="6" fill="#9fd6c3"/><path d="M19 14H45V44H19Z"/><circle cx="32" cy="53" r="3"/><path fill="#de6642" d="M22 31L42 20V37Z"/></symbol>
+<symbol overflow="visible" id="pic07"><rect x="5" y="19" width="53" height="37" rx="7" fill="#bc6844"/><circle cx="31" cy="22" r="17" fill="#ffcf4d"/><path d="M24 13l7 9 7 -9M31 22V32M24 23H38M24 27H38M44 35H61V47H44Z"/></symbol>
+<symbol overflow="visible" id="pic08"><circle cx="46" cy="17" r="14" fill="#ffc84b"/><path fill="#97cde2" d="M4 29L21 15Q29 31 37 15L55 29L47 39L41 35V59H17V35L11 39Z"/></symbol>
+<symbol overflow="visible" id="pic09"><rect x="19" y="4" width="26" height="37" rx="13" fill="#73b9b2"/><path fill="none" d="M11 25C11 57 53 57 53 25M32 49V59M20 59H44M20 17H28M20 24H28"/></symbol>
+<symbol overflow="visible" id="pic10"><path fill="#d96d44" d="M2 15H62V56L32 59L2 56Z"/><path d="M6 10Q21 6 32 15Q45 5 58 10V51Q41 48 32 56Q19 49 6 51ZM32 15V55M12 21l12 2M12 31l12 2M40 24l12 -4"/></symbol>
+<symbol overflow="visible" id="pic11"><rect x="5" y="11" width="54" height="46" rx="5"/><path fill="#eb7052" d="M5 11H59V25H5ZM17 5V16M47 5V16"/><path d="M14 35H20M29 35H35M44 35H50M14 46H20M29 46H35"/><circle cx="47" cy="46" r="6" fill="#f29668"/></symbol>
+<symbol overflow="visible" id="pic12"><path fill="#edb778" d="M5 19L32 6L59 19V48L32 60L5 48Z"/><path fill="#ffdf98" d="M5 19L32 31L59 19L32 6ZM32 31V60"/><path d="M18 13L45 25V37L51 34V22L25 10Z"/></symbol>
+</defs></svg>
+<main>
+<div id="school" tabindex="-1">
+<header class="hero">
+<svg viewBox="0 0 1000 390" aria-label="雪をかぶった富士山と未の凧。しめ縄と門松を飾った木造校舎です。" role="img">
+<path fill="url(#sky)" stroke="none" d="M0 0H1000V390H0Z"/>
+<path fill="white" stroke="none" d="M0 90Q42 41 77 91Q112 74 137 112H0ZM796 112Q829 81 862 100Q888 58 922 88Q960 34 1000 72V122Z"/>
+<path fill="#769dc4" stroke="#526591" d="M303 212Q535 130 629 38L649 41L666 35L704 39Q796 132 1000 203V240H303Z"/>
+<path fill="#fffefa" stroke="none" d="M541 108L630 39L650 42L668 36L704 40L792 111L729 85L752 119L694 73L674 108L672 67L615 122L635 80L590 105L608 76Z"/>
+<path fill="#b6d5e8" stroke="none" d="M696 46L857 177L786 145L796 164L726 102L750 116Z"/>
+<path fill="#77a997" stroke="#477567" d="M0 163Q77 103 154 159T315 166L776 220Q899 125 1000 158V369H0Z"/>
+<path fill="#f5d494" d="M0 316H1000V400H0Z"/>
+<path fill="#dfac76" stroke="none" d="M451 334L548 334L634 390H366Z"/>
+<g id="tree"><path fill="#825437" d="M114 329L127 140H145L153 329Z"/><use href="#bush" transform="translate(28 118) scale(1.8 2.2)"/><use href="#bush" transform="translate(64 69) scale(1.2 2)"/></g>
+<use href="#tree" transform="translate(1000 15) scale(-1 1)"/>
+<use href="#wing" x="181" y="177"/><use href="#wing" transform="translate(819 177) scale(-1 1)"/>
+<path fill="url(#boards)" d="M387 339V153L500 92L613 153V339Z"/>
+<path fill="#567184" stroke-width="5" d="M350 170L500 74L650 170L625 177L500 98L375 177Z"/>
+<path d="M370 163L500 81L630 163" stroke="#a4c3cc"/>
+<circle cx="500" cy="136" r="27" stroke-width="5"/><path d="M500 118V136L514 142M479 136h2M500 156v-2M520 136h-2"/>
+<rect x="396" y="170" width="208" height="39" rx="4" fill="#fff0b9"/>
+<text x="500" y="198" text-anchor="middle" stroke="none" fill="#422719" font-weight="bold" font-size="23">みしまAIがっこう</text>
+<path fill="url(#tile)" d="M391 212H609L632 239H368Z"/>
+<path fill="#7e4329" d="M435 240H565V340H435Z"/>
+<path fill="url(#sky)" d="M442 247H558V317H442Z"/>
+<path d="M500 243V339M461 247V317M480 247V317M520 247V317M539 247V317M442 281H558M422 340H578V349H422Z"/>
+<path fill="none" stroke-width="12" d="M440 244Q500 276 560 244"/><path fill="none" stroke="#ffce65" stroke-dasharray="6 3" stroke-width="9" d="M440 244Q500 276 560 244"/>
+<path stroke-width="1.5" d="M465 256l12 3 -5 9 6 2 -12 13 3 -11 -7 -1ZM519 259l13 -2 -2 9 6 1 -8 14 -1 -10 -6 2Z"/>
+<circle cx="500" cy="259" r="9" fill="#ed5627"/>
+<use href="#pine" x="382" y="260"/><use href="#pine" x="572" y="260"/>
+<g id="hedge"><use href="#bush" transform="translate(-8 271) scale(2.1)"/><use href="#bush" transform="translate(196 295) scale(1.48)"/><use href="#bush" transform="translate(63 316) scale(1.7)"/></g>
+<use href="#hedge" transform="translate(1000 0) scale(-1 1)"/>
+<g transform="translate(789 55) rotate(18)"><path fill="none" stroke-width="2" d="M0 32Q52 87 5 165"/><path fill="none" stroke="#bd3420" stroke-width="5" d="M-19 31q32 25 0 60M19 31q38 20 22 48"/><rect x="-30" y="-38" width="60" height="74" fill="#fffbd7"/><path stroke="#d74d30" stroke-width="7" d="M-26 -31H26M-26 29H26"/><text y="14" text-anchor="middle" fill="#482419" stroke-width="1" font-size="40">未</text></g>
+</svg><h1><svg viewBox="0 0 510 76" role="img" aria-label="三島AIハッカソン">
+<text x="255" y="58" text-anchor="middle" textLength="490">三島<tspan fill="#ffcf00">AI</tspan>ハッカソン</text></svg></h1></header>
+<h2>みしまAIがっこう</h2>
+<p>もうすぐお正月。<br>好きなお部屋で、AIとアプリを作りましょう。</p>
+<div hidden id="mine"><a id="favorite"></a><button data-clear>やめる</button></div>
+<div class="hall">{{DOORS}}<a class="door" href="tejun.html#help"><span class="sign"><b>職員室</b>
+<svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#fff" d="M6 9H58V43H34L22 57V43H6Z"/><path fill="none" stroke="#b5391f" stroke-width="6" d="M25 21Q26 15 32 15T39 21T32 29M32 37v0"/></svg>
+<span>困ったとき</span></span></a></div>
+<h2>絵を使わない一覧で見る</h2>
+<a href="tejun.html">みんなの教室の手順</a><a href="kobetsu.html">個別のお題の一覧</a>
+</div>
+{{ROOMS}}
+<form hidden><label>表札のニックネーム（任意・12文字まで）<br><input maxlength="12" autocomplete="off"></label>
+<strong>本名は入れないでください。</strong><button>表札を変える</button> <button type="button" data-clear>やめる</button></form>
+<p role="status" id="message"></p>
+</main>
+<nav><a href="tejun.html#save">保存方法</a><a href="tejun.html#help">困ったとき</a><a href="tejun.html#rules">お約束</a></nav>
+<script>
+const byId = id => document.getElementById(id)
+const all = selector => document.querySelectorAll(selector)
+const form = document.querySelector('form')
+const nickname = form.querySelector('input')
+const rooms = [...all('.room')]
+const screens = [...all('.screen')]
+const marks = [...all('[data-done]')]
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let state = {}
+try {
+  const saved = JSON.parse(localStorage.getItem('mishima-day1'))
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) state = saved
+} catch {}
+function refresh(){
+  const home = rooms.find(room => room.id === 'heya-' + state.home)
+  const name = typeof state.name === 'string' ? state.name.slice(0,12) : ''
+  byId('mine').hidden = !home
+  form.hidden = !home
+  for(const plate of all('[data-plate]')) plate.hidden = plate.dataset.plate !== state.home
+  if(!home) byId('favorite').textContent = ''
+  for(const button of all('[data-home]')) button.hidden = button.dataset.home === state.home
+  if(home){
+    byId('favorite').href = '#' + home.id
+    byId('favorite').textContent = 'わたしの部屋　' + (name ? name + 'さん　' : '') + home.querySelector('h2').textContent
+    const plate = home.querySelector('[data-plate]')
+    plate.querySelector("span").textContent = name ? name + 'さんの部屋' : 'わたしの部屋'
+    if(form.parentElement !== plate){
+      plate.append(form)
+      nickname.value = name
+    }
+  }
+  refreshMarks()
+}
+function refreshMarks(){
+  for(const badge of all('[data-stamps]')) badge.replaceChildren()
+  for(const button of marks){
+    const key = button.dataset.done
+    button.setAttribute('aria-pressed', !!state[key])
+    if(state[key]){
+      const stamp = document.createElement('i')
+      stamp.textContent = button.parentElement.querySelector('b').textContent
+      for(const target of all('[data-stamps="'+key.slice(0,2)+'"]')){
+        target.append(stamp.cloneNode(true))
+      }
+    }
+  }
+}
+function save(){
+  refresh()
+  try { localStorage.setItem('mishima-day1',JSON.stringify(state)) }
+  catch { byId('message').textContent = 'この端末では、ページを閉じると記録が消えます。' }
+}
+for(const button of all('[data-home]')) button.onclick = ()=>{
+  state.home = button.dataset.home
+  save()
+  nickname.focus()
+}
+form.onsubmit = event=>{
+  event.preventDefault()
+  state.name = nickname.value.trim().slice(0,12)
+  save()
+}
+for(const button of all('[data-clear]')) button.onclick = ()=>{
+  nickname.value = ''
+  delete state.home
+  delete state.name
+  save()
+}
+for(const button of marks) button.onclick = ()=>{
+  const key = button.dataset.done
+  state[key] = !state[key]
+  save()
+}
+let timer
+function route(){
+  clearTimeout(timer)
+  const id = location.hash.slice(1)
+  const active = screens.find(button => button.getAttribute('aria-controls') === id)
+  const previous = screens.find(button => button.getAttribute('aria-expanded') === 'true')
+  const room = active ? active.closest('.room') : rooms.find(node => node.id === id)
+  byId('school').hidden = !!room
+  for(const node of rooms) node.hidden = node !== room
+  for(const panel of all('.lesson')) panel.hidden = true
+  for(const button of screens) button.setAttribute('aria-expanded', button === active)
+  if(active){
+    timer = setTimeout(()=>{
+      const panel = byId(id)
+      panel.hidden = false
+      panel.focus({preventScroll:true})
+      panel.scrollIntoView({block:'start'})
+    }, motion.matches ? 0 : 600)
+  }else if(room && previous && room.contains(previous)){
+    previous.focus()
+    previous.scrollIntoView({block:'center'})
+  }else if(room){
+    room.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }else{
+    if(previous) byId("school").focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+}
+for(const button of screens) button.onclick = ()=>{
+  location.hash = button.getAttribute('aria-expanded') === 'true'
+    ? button.closest('.room').id : button.getAttribute('aria-controls')
+}
+refresh()
+window.addEventListener('hashchange',route)
+route()
+{{COPY}}
+</script>
+</body></html>
