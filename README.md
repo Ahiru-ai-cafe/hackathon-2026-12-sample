@@ -6,6 +6,7 @@
 
 - 案内ページ：https://ahiru-ai-cafe.github.io/hackathon/github/
 - 募集ページ：https://ahiru-ai-cafe.github.io/hackathon/
+- Day1の教材：https://ahiru-ai-cafe.github.io/hackathon/day1/
 
 ## フォルダ
 
@@ -13,7 +14,7 @@
 |---|---|
 | `apps/mihon/` | 見本のアプリ。本番では `apps/自分のニックネーム/` に作ります |
 | `docs/presentation.md` | 発表メモの記入例 |
-| `day1/` | Day1 の固定お題「集まりの出欠」の教材（手順ページ、指示書、完成見本、貼って動かすページ） |
+| `day1/` | Day1 の教材。学校の画面（`index.html`）、お題01〜12の指示書と完成見本、貼って動かすページ |
 
 ## 見本のアプリを動かすには
 
