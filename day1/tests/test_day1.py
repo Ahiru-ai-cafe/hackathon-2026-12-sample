@@ -48,6 +48,11 @@ class Day1(unittest.TestCase):
             '{{SHIJISHO_URL}}', URL) for p in files})
         self.assertCountEqual(page.blocks, [a['data-copy'] for _, a in page.tags if 'data-copy' in a])
 
+    def test_prompt_wording(self):
+        for pattern in ('prompts/**/*.txt', 'kobetsu/**/*.txt', '**/*.md'):
+            for path in ROOT.glob(pattern):
+                self.assertNotIn('HTMLファイルの全文', path.read_text(), path)
+
     def test_pages(self):
         for path in [INDEX, *(ROOT/'mihon'/f'{k}.html' for k in ('ume','take','matsu'))]:
             source = path.read_text(encoding='utf8')

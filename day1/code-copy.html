@@ -1,0 +1,19 @@
+<div id="code-copy">
+<h3>コードをコピーする方法</h3>
+<img src="images/chatgpt-copy.png" width="900" height="284" style="max-width:100%;height:auto" alt="ChatGPTのコードの枠。右上に、コピー、コードを表示、動きを見る、の3つのボタンが並んでいます。">
+<ol>
+<li>コピー：四角が2つ重なったボタンです。押すとコードを全部コピーできます。</li>
+<li>コードを表示：コードの画面に戻ります。</li>
+<li>動きを見る：ChatGPTの中でアプリをためせます。入れた記録は残らないことがあります。</li>
+</ol>
+<p>1を押したら、「貼って動かす」を開いて貼ります。</p>
+<p>iPhoneのChatGPTの画面です。Geminiやパソコンでは、ボタンの形や場所が違うことがあります。</p>
+<h4>コードが出てこないとき</h4>
+<p>ファイルを渡されたときや、文章だけのときは、これをAIに送ります。</p>
+<button data-copy="code-denai">出してもらう文章をコピーする</button><span aria-live="polite"></span>
+<details><summary>文章を読む</summary><pre id="code-denai" tabindex="0">{{code-denai}}</pre></details>
+<h4>コードが途中で切れたとき</h4>
+<p>最後が &lt;/html&gt; で終わっていないときに送ります。</p>
+<button data-copy="code-tochu">もう一度出してもらう文章をコピーする</button><span aria-live="polite"></span>
+<details><summary>文章を読む</summary><pre id="code-tochu" tabindex="0">{{code-tochu}}</pre></details>
+</div>

@@ -62,10 +62,11 @@ i{display:inline-block;border:3px double;border-radius:50%;background:#fff7dd;co
 [aria-pressed=true]:before{content:"済 ";font-weight:bold}
 .lesson{background:#fffefa;margin:20px auto;text-align:left;max-width:860px}
 .steps{grid-template-columns:1fr 1fr;font-size:19px;font-weight:bold;gap:10px}
-.steps a{background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
+.steps a,.steps [data-guide]{border:0;box-shadow:none;background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
 .steps.open{display:block}
 .steps div,pre,details{background:#fff0d4;padding:12px;border-radius:10px;margin:12px 0}
 pre{font:inherit;white-space:pre-wrap}
+#code-copy p{text-wrap:wrap}
 summary{font-weight:bold}
 ul{text-align:left}
 @media(max-width:700px){
@@ -199,7 +200,7 @@ h1{left:3%;top:4%;width:58%}
 <button data-done="01-matsu" aria-label="松 できた！" aria-pressed="false">できた！</button></div></div>
 <div class="lesson" hidden tabindex="-1" id="heya-01-ume" aria-label="梅の手順" role="region">
 <div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-ume">貼って動かす</a></div><section id="ume">
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=01-ume">貼って動かす</a></div><section id="ume">
 <h2>梅　お知らせカード</h2>
 <h3>① ChatGPTかGeminiを開きます</h3>
 新しい会話を始めます。
@@ -215,7 +216,7 @@ h1{left:3%;top:4%;width:58%}
 ・スマホでも見やすく、文字は大きめにしてください。
 ・画面の文章は日本語にしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre><button data-copy="ume-1">コピーする</button><span aria-live="polite"></span>
 <p><strong>できたら確かめること</strong>　HTML（ページを作るためのコード）が返ってきましたか。</p>
 <h3>③ 保存して開きます</h3>
@@ -233,7 +234,7 @@ h1{left:3%;top:4%;width:58%}
 ・「文章をコピーする」ボタンを付けて、押したら「コピーしました」と表示してください。
 ・コピーできなかったときは、自分で選んでコピーできるようにしてください。
 
-いまある機能は変えないでください。省略せずに、HTMLファイルの全文を出してください。
+いまある機能は変えないでください。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre><button data-copy="ume-2">コピーする</button><span aria-live="polite"></span>
 <p><strong>できたら確かめること</strong>　文章をコピーしてメモに貼れますか。</p>
 <h3>⑥ プロンプト3に好きな色を書きます</h3>
@@ -244,14 +245,14 @@ h1{left:3%;top:4%;width:58%}
 ・色は「（ここに好きな色）」「（ここに好きな色）」「（ここに好きな色）」にしてください。
 ・文字が読みにくくならない組み合わせにしてください。
 
-いまある機能は変えないでください。省略せずに、HTMLファイルの全文を出してください。
+いまある機能は変えないでください。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre><button data-copy="ume-3">コピーする</button><span aria-live="polite"></span>
 <p><strong>できたら確かめること</strong>　3色に切り替えられますか。</p>
 <h3>⑦ 完成です</h3>
 <p><strong>できたら確かめること</strong>　色を変えても入力とコピーができますか。</p>
-</section><a href="mihon/ume.html">完成見本を見る</a><a href="ugokasu.html?heya=01-ume">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-take" aria-label="竹の手順" role="region">
+</section><a href="mihon/ume.html">完成見本を見る</a><div data-slot></div><a href="ugokasu.html?heya=01-ume">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-take" aria-label="竹の手順" role="region">
 <div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-take">貼って動かす</a></div><section id="take">
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=01-take">貼って動かす</a></div><section id="take">
 <h2>竹　集まりの出欠メモ</h2>
 <h3>① 指示書を開いて読みます</h3>
 <a href="https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijisho-take.md" target="_blank" rel="noopener">指示書を別の画面で開きます</a>
@@ -288,7 +289,7 @@ h1{left:3%;top:4%;width:58%}
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -319,11 +320,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 
 ・（ここに変えたいことを1つ書く）
 
-いまある機能と、保存した内容は変えないでください。省略せずに、HTMLファイルの全文を出してください。
+いまある機能と、保存した内容は変えないでください。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre><button data-copy="take-chumon">コピーする</button><span aria-live="polite"></span>
-</section><a href="mihon/take.html">完成見本を見る</a><a href="ugokasu.html?heya=01-take">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-matsu" aria-label="松の手順" role="region">
+</section><a href="mihon/take.html">完成見本を見る</a><div data-slot></div><a href="ugokasu.html?heya=01-take">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-01-matsu" aria-label="松の手順" role="region">
 <div class="steps open"><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <a href="ugokasu.html?heya=01-matsu">貼って動かす</a></div><section id="matsu">
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a> <button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=01-matsu">貼って動かす</a></div><section id="matsu">
 <h2>松　自分の指示書</h2>
 <h3>① 困りごとを1行で言います</h3>
 例「幹事がお弁当の数をよく間違えます」
@@ -379,7 +380,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre><button data-copy="hinagata-matsu">コピーする</button><span aria-live="polite"></span>
 <h3>④ 記入例を見ます</h3>
 <details><summary>練習会の例を開きます</summary><pre id="kinyurei-matsu" tabindex="0"># 指示書：練習会の出欠とお弁当
@@ -428,14 +429,14 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre><button data-copy="kinyurei-matsu">コピーする</button><span aria-live="polite"></span></details>
 <h3>⑤ AIに渡して質問に答えます</h3>
 自分の指示書をChatGPTかGeminiに送ります。質問には短く答えます。
 <h3>⑥ 確かめて直します</h3>
 <a href="tejun.html#save">保存して開く方法を見ます</a>
 <p>指示書の確かめ方を順に試します。違ったところは1つずつAIに伝えます。</p>
-</section><a href="mihon/matsu.html">完成見本を見る</a><a href="ugokasu.html?heya=01-matsu">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>tejun.html</code></li><li><code>shijisho-take.md</code></li><li><code>kinyurei-matsu.md</code></li><li><code>prompts/take-chumon.txt</code></li><li><code>prompts/ume-1.txt</code></li><li><code>prompts/ume-2.txt</code></li><li><code>prompts/ume-3.txt</code></li><li><code>mihon/ume.html</code></li><li><code>mihon/take.html</code></li><li><code>mihon/matsu.html</code></li></ul></details></section><section hidden class="room" id="heya-02" tabindex="-1">
+</section><a href="mihon/matsu.html">完成見本を見る</a><div data-slot></div><a href="ugokasu.html?heya=01-matsu">貼って動かす</a> <a href="#heya-01">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>tejun.html</code></li><li><code>shijisho-take.md</code></li><li><code>kinyurei-matsu.md</code></li><li><code>prompts/take-chumon.txt</code></li><li><code>prompts/ume-1.txt</code></li><li><code>prompts/ume-2.txt</code></li><li><code>prompts/ume-3.txt</code></li><li><code>mihon/ume.html</code></li><li><code>mihon/take.html</code></li><li><code>mihon/matsu.html</code></li></ul></details></section><section hidden class="room" id="heya-02" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>02　お店のページと予約表</h2>
 <div data-stamps="02"></div><div data-plate="02"><span></span></div><button data-home="02">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -453,7 +454,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 <div class="lesson" hidden tabindex="-1" id="heya-02-ume" aria-label="梅の手順" role="region">
 <h2>梅　お店の紹介ページ</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=02-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-02">お店の紹介ページを作ってください。
@@ -465,15 +466,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/shijish
 ・最初は架空のお店の内容を入れておいてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-02">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=02-ume">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=02-ume">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-take" aria-label="竹の手順" role="region">
 <h2>竹　予約表</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=02-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-02">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -519,7 +520,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -529,10 +530,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=02-take">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=02-take">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-02-matsu" aria-label="松の手順" role="region">
 <h2>松　定休日は選べないようにする</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=02-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=02-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>電話を受けながら予約を書いていて、同じ時間に入れすぎてしまう。</li></ul><h4>足す機能の例</h4><ul><li>定休日は選べないようにする。</li><li>席の種類（テーブル、カウンター）ごとに人数を分ける。</li><li>その日の予約を時間順に並べて印刷する。</li></ul><h4>気をつけること</h4><ul><li>本物のお客さんの名前や電話番号は入れません。この端末の中だけの記録なので、ほかの人の画面には出ません。</li></ul>
 <button data-copy="blank-02">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-02" tabindex="0"># 指示書：（アプリの名前）
 
@@ -582,11 +583,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/01-yoyaku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=02-matsu">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/02.txt</code></li><li><code>kobetsu/take/02-mise-yoyaku.md</code></li><li><code>kobetsu/matsu/02.txt</code></li><li><code>mihon/kobetsu/01-yoyaku.html</code></li></ul></details></section><section hidden class="room" id="heya-03" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=02-matsu">貼って動かす</a> <a href="#heya-02">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/02.txt</code></li><li><code>kobetsu/take/02-mise-yoyaku.md</code></li><li><code>kobetsu/matsu/02.txt</code></li><li><code>mihon/kobetsu/01-yoyaku.html</code></li></ul></details></section><section hidden class="room" id="heya-03" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>03　PDFの仕分け</h2>
 <div data-stamps="03"></div><div data-plate="03"><span></span></div><button data-home="03">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -604,7 +605,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-03-ume" aria-label="梅の手順" role="region">
 <h2>梅　ジャンルの一覧表</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=03-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-03">書類のジャンルの一覧表を作ってください。
@@ -616,15 +617,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・ジャンルごとの件数を表示してください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-03">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=03-ume">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=03-ume">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-take" aria-label="竹の手順" role="region">
 <h2>竹　PDFの仕分け表</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=03-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-03">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -672,7 +673,7 @@ FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一�
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -682,10 +683,10 @@ FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一�
 </pre></details></article>
 <a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=03-take">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=03-take">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-03-matsu" aria-label="松の手順" role="region">
 <h2>松　「この言葉がファイル名にあれば、このジャンル」というルールを作り、自動で分ける</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=03-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=03-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>届いたPDFを1つずつ開いて、手でフォルダに分けている。</li></ul><h4>足す機能の例</h4><ul><li>「この言葉がファイル名にあれば、このジャンル」というルールを作り、自動で分ける。</li><li>ジャンルを頭に付けた名前でPDFを保存し直す。</li><li>同じ名前のPDFが来たら知らせる。</li></ul><h4>気をつけること</h4><ul><li>アプリはPDFの中身を読みません。FAXを画像にしたPDFは、文字を取り出すのに別の仕組みが要ります。仕事の本物のPDFではなく、試し用のファイルを使います。</li></ul>
 <button data-copy="blank-03">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-03" tabindex="0"># 指示書：（アプリの名前）
 
@@ -735,11 +736,11 @@ FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一�
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/02-fax-pdf.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=03-matsu">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/03.txt</code></li><li><code>kobetsu/take/03-pdf-shiwake.md</code></li><li><code>kobetsu/matsu/03.txt</code></li><li><code>mihon/kobetsu/02-fax-pdf.html</code></li></ul></details></section><section hidden class="room" id="heya-04" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=03-matsu">貼って動かす</a> <a href="#heya-03">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/03.txt</code></li><li><code>kobetsu/take/03-pdf-shiwake.md</code></li><li><code>kobetsu/matsu/03.txt</code></li><li><code>mihon/kobetsu/02-fax-pdf.html</code></li></ul></details></section><section hidden class="room" id="heya-04" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>04　伊豆の観光ガイド</h2>
 <div data-stamps="04"></div><div data-plate="04"><span></span></div><button data-home="04">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -757,7 +758,7 @@ FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一�
 <div class="lesson" hidden tabindex="-1" id="heya-04-ume" aria-label="梅の手順" role="region">
 <h2>梅　観光地のカード</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=04-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-04">観光地を紹介するカードのページを作ってください。
@@ -769,15 +770,15 @@ FAXなどで届いたPDFを、パソコンでジャンルごとに分けて一�
 ・カードを1枚ずつ削除できるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-04">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=04-ume">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=04-ume">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-take" aria-label="竹の手順" role="region">
 <h2>竹　しぼり込める観光ガイド</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=04-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-04">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -824,7 +825,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -834,10 +835,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=04-take">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=04-take">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-04-matsu" aria-label="松の手順" role="region">
 <h2>松　場所ごとに緯度と経度を入れ、三島駅から近い順に並べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=04-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=04-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>友だちが遊びに来たとき、近い順にどこへ案内するか、いつも迷う。</li></ul><h4>足す機能の例</h4><ul><li>場所ごとに緯度と経度を入れ、三島駅から近い順に並べる。</li><li>雨の日でも楽しめる場所に印を付ける。</li><li>行きたい場所を順番に並べて、1日の予定にする。</li></ul><h4>気をつけること</h4><ul><li>AIは営業時間や料金、座標を間違えることがあります。公式サイトや地図で確かめてから入れます。今いる場所を使う機能は「貼って動かすページ」では動かないことがあります。</li></ul>
 <button data-copy="blank-04">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-04" tabindex="0"># 指示書：（アプリの名前）
 
@@ -887,11 +888,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/03-izu-guide.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=04-matsu">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/04.txt</code></li><li><code>kobetsu/take/04-izu-guide.md</code></li><li><code>kobetsu/matsu/04.txt</code></li><li><code>mihon/kobetsu/03-izu-guide.html</code></li></ul></details></section><section hidden class="room" id="heya-05" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=04-matsu">貼って動かす</a> <a href="#heya-04">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/04.txt</code></li><li><code>kobetsu/take/04-izu-guide.md</code></li><li><code>kobetsu/matsu/04.txt</code></li><li><code>mihon/kobetsu/03-izu-guide.html</code></li></ul></details></section><section hidden class="room" id="heya-05" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>05　記事の下書きの準備</h2>
 <div data-stamps="05"></div><div data-plate="05"><span></span></div><button data-home="05">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -909,7 +910,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-05-ume" aria-label="梅の手順" role="region">
 <h2>梅　記事の骨組み</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=05-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-05">記事の骨組みを作るページを作ってください。
@@ -921,15 +922,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・骨組みをコピーするボタンを付けてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-05">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=05-ume">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=05-ume">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-take" aria-label="竹の手順" role="region">
 <h2>竹　AIへのお願い文づくり</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=05-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-05">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -975,7 +976,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -985,10 +986,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=05-take">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=05-take">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-05-matsu" aria-label="松の手順" role="region">
 <h2>松　自分が前に書いた文章を貼り、「この書き方に合わせて」とお願い文に入れる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=05-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=05-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>AIに記事を頼むと、自分らしくない文章が返ってきて、何度もやり直している。</li></ul><h4>足す機能の例</h4><ul><li>自分が前に書いた文章を貼り、「この書き方に合わせて」とお願い文に入れる。</li><li>よく使う言葉と、使いたくない言葉を登録する。</li><li>「体験談」「紹介」「ふりかえり」など、記事の型を選べる。</li></ul><h4>気をつけること</h4><ul><li>このアプリはAIを呼びません。お願い文を自分でAIに貼ります。ほかの人の文章を、書き方の見本として勝手に使いません。</li></ul>
 <button data-copy="blank-05">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-05" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1038,11 +1039,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/05-note-shitagaki.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=05-matsu">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/05.txt</code></li><li><code>kobetsu/take/05-note-shitagaki.md</code></li><li><code>kobetsu/matsu/05.txt</code></li><li><code>mihon/kobetsu/05-note-shitagaki.html</code></li></ul></details></section><section hidden class="room" id="heya-06" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=05-matsu">貼って動かす</a> <a href="#heya-05">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/05.txt</code></li><li><code>kobetsu/take/05-note-shitagaki.md</code></li><li><code>kobetsu/matsu/05.txt</code></li><li><code>mihon/kobetsu/05-note-shitagaki.html</code></li></ul></details></section><section hidden class="room" id="heya-06" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>06　LINE用のチラシ</h2>
 <div data-stamps="06"></div><div data-plate="06"><span></span></div><button data-home="06">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1060,7 +1061,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-06-ume" aria-label="梅の手順" role="region">
 <h2>梅　文字だけのチラシ</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=06-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-06">イベントのチラシを作るページを作ってください。
@@ -1072,15 +1073,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・背景の色を3つから選べるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-06">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=06-ume">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=06-ume">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-take" aria-label="竹の手順" role="region">
 <h2>竹　写真入りのチラシ</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=06-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-06">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1127,7 +1128,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1137,10 +1138,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=06-take">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=06-take">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-06-matsu" aria-label="松の手順" role="region">
 <h2>松　「お知らせ」「募集」「お礼」など、用途ごとの型を選べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=06-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=06-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>お知らせのたびに、画像を作るアプリで1から並べ直している。</li></ul><h4>足す機能の例</h4><ul><li>「お知らせ」「募集」「お礼」など、用途ごとの型を選べる。</li><li>縦長と正方形のサイズを切り替えられる。</li><li>前に作った内容を呼び出して、日時だけ変えられる。</li></ul><h4>気をつけること</h4><ul><li>写真は自分で撮ったもの、使ってよいものだけにします。人が写っている写真は、本人に聞いてから使います。</li></ul>
 <button data-copy="blank-06">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-06" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1190,11 +1191,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/06-line-chirashi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=06-matsu">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/06.txt</code></li><li><code>kobetsu/take/06-line-chirashi.md</code></li><li><code>kobetsu/matsu/06.txt</code></li><li><code>mihon/kobetsu/06-line-chirashi.html</code></li></ul></details></section><section hidden class="room" id="heya-07" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=06-matsu">貼って動かす</a> <a href="#heya-06">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/06.txt</code></li><li><code>kobetsu/take/06-line-chirashi.md</code></li><li><code>kobetsu/matsu/06.txt</code></li><li><code>mihon/kobetsu/06-line-chirashi.html</code></li></ul></details></section><section hidden class="room" id="heya-07" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>07　家計簿</h2>
 <div data-stamps="07"></div><div data-plate="07"><span></span></div><button data-home="07">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1212,7 +1213,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-07-ume" aria-label="梅の手順" role="region">
 <h2>梅　合計が出る家計簿</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=07-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-07">かんたんな家計簿を作ってください。
@@ -1224,15 +1225,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・1件ずつ削除できるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-07">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=07-ume">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=07-ume">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-take" aria-label="竹の手順" role="region">
 <h2>竹　項目ごとの家計簿</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=07-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-07">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1279,7 +1280,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1289,10 +1290,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=07-take">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=07-take">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-07-matsu" aria-label="松の手順" role="region">
 <h2>松　明細のCSVを選ぶと、日付、お店の名前、金額を読み込む</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=07-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=07-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>クレジットカードの明細を見ながら、項目ごとに手で足し算している。</li></ul><h4>足す機能の例</h4><ul><li>明細のCSVを選ぶと、日付、お店の名前、金額を読み込む。</li><li>「スーパーは食費」のように、言葉と項目の組を登録して自動で分ける。</li><li>どの言葉にも当てはまらないものを「未分類」に集め、あとから選べる。</li></ul><h4>気をつけること</h4><ul><li>本物の明細は使わず、架空のCSVで試します。カード会社によって列の順番や文字コード（Shift_JISなど）が違うので、列の名前をAIに伝えます。</li></ul>
 <button data-copy="blank-07">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-07" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1342,11 +1343,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/07-kakeibo.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=07-matsu">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/07.txt</code></li><li><code>kobetsu/take/07-kakeibo.md</code></li><li><code>kobetsu/matsu/07.txt</code></li><li><code>mihon/kobetsu/07-kakeibo.html</code></li></ul></details></section><section hidden class="room" id="heya-08" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=07-matsu">貼って動かす</a> <a href="#heya-07">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/07.txt</code></li><li><code>kobetsu/take/07-kakeibo.md</code></li><li><code>kobetsu/matsu/07.txt</code></li><li><code>mihon/kobetsu/07-kakeibo.html</code></li></ul></details></section><section hidden class="room" id="heya-08" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>08　天気と服装</h2>
 <div data-stamps="08"></div><div data-plate="08"><span></span></div><button data-home="08">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1364,7 +1365,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-08-ume" aria-label="梅の手順" role="region">
 <h2>梅　気温から服装を提案</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=08-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-08">気温を入れると、服装を提案するページを作ってください。
@@ -1376,15 +1377,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・雨が降りそうなときは、傘もすすめてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-08">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=08-ume">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=08-ume">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-take" aria-label="竹の手順" role="region">
 <h2>竹　天気から服装をすすめる機能</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=08-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-08">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1442,7 +1443,7 @@ https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1452,10 +1453,10 @@ https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&
 </pre></details></article>
 <a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=08-take">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=08-take">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-08-matsu" aria-label="松の手順" role="region">
 <h2>松　住んでいる場所と行き先の2か所を選び、両方に合う服をすすめる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=08-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=08-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>朝は寒いのに昼は暑くて、着ていく服をよく間違える。</li></ul><h4>足す機能の例</h4><ul><li>住んでいる場所と行き先の2か所を選び、両方に合う服をすすめる。</li><li>暑がり、寒がりを選ぶと、目安を2度ずらす。</li><li>自分が持っている服を登録して、その中からすすめる。</li></ul><h4>気をつけること</h4><ul><li>三島という地名は全国にいくつもあります。地名で検索する機能を作るときは、県の名前も表示して選べるようにします。</li></ul>
 <button data-copy="blank-08">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-08" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1505,11 +1506,11 @@ https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/08-tenki-fuku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=08-matsu">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/08.txt</code></li><li><code>kobetsu/take/08-tenki-fuku.md</code></li><li><code>kobetsu/matsu/08.txt</code></li><li><code>mihon/kobetsu/08-tenki-fuku.html</code></li></ul></details></section><section hidden class="room" id="heya-09" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=08-matsu">貼って動かす</a> <a href="#heya-08">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/08.txt</code></li><li><code>kobetsu/take/08-tenki-fuku.md</code></li><li><code>kobetsu/matsu/08.txt</code></li><li><code>mihon/kobetsu/08-tenki-fuku.html</code></li></ul></details></section><section hidden class="room" id="heya-09" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>09　文字起こしメモ</h2>
 <div data-stamps="09"></div><div data-plate="09"><span></span></div><button data-home="09">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1527,7 +1528,7 @@ https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&
 <div class="lesson" hidden tabindex="-1" id="heya-09-ume" aria-label="梅の手順" role="region">
 <h2>梅　時刻つきのメモ</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=09-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-09">時刻つきのメモを作るページを作ってください。
@@ -1539,15 +1540,15 @@ https://api.open-meteo.com/v1/forecast?latitude={緯度}&amp;longitude={経度}&
 ・全部をまとめてコピーするボタンを付けてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-09">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=09-ume">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=09-ume">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-take" aria-label="竹の手順" role="region">
 <h2>竹　声でも書けるメモ</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=09-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-09">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1595,7 +1596,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1605,10 +1606,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=09-take">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=09-take">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-09-matsu" aria-label="松の手順" role="region">
 <h2>松　話した人を「Aさん」「Bさん」のボタンで選んで記録する</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=09-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=09-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>打ち合わせのあと、だれが何を言ったか思い出しながら書いている。</li></ul><h4>足す機能の例</h4><ul><li>話した人を「Aさん」「Bさん」のボタンで選んで記録する。</li><li>メモから、ChatGPTやGeminiに渡す「要約して」のお願い文を作る。</li><li>決まったことと、次にやることに印を付けて、別にまとめる。</li></ul><h4>気をつけること</h4><ul><li>人の話を記録するときは、先に相手の了解をもらいます。声を文字にするとき、音声はブラウザを作っている会社のサービスに送られることがあります。「貼って動かすページ」では、アプリのマイクは動きません。スマホではキーボードのマイクのボタンを使います。</li></ul>
 <button data-copy="blank-09">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-09" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1658,11 +1659,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/09-mojiokoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=09-matsu">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/09.txt</code></li><li><code>kobetsu/take/09-mojiokoshi.md</code></li><li><code>kobetsu/matsu/09.txt</code></li><li><code>mihon/kobetsu/09-mojiokoshi.html</code></li></ul></details></section><section hidden class="room" id="heya-10" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=09-matsu">貼って動かす</a> <a href="#heya-09">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/09.txt</code></li><li><code>kobetsu/take/09-mojiokoshi.md</code></li><li><code>kobetsu/matsu/09.txt</code></li><li><code>mihon/kobetsu/09-mojiokoshi.html</code></li></ul></details></section><section hidden class="room" id="heya-10" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>10　読書やコレクションの記録</h2>
 <div data-stamps="10"></div><div data-plate="10"><span></span></div><button data-home="10">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1680,7 +1681,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-10-ume" aria-label="梅の手順" role="region">
 <h2>梅　1冊ずつのカード</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=10-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-10">読んだ本を記録するページを作ってください。
@@ -1692,15 +1693,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・1冊ずつ削除できるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-10">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=10-ume">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=10-ume">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-take" aria-label="竹の手順" role="region">
 <h2>竹　探せる記録帳</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=10-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-10">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1745,7 +1746,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1755,10 +1756,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=10-take">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=10-take">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-10-matsu" aria-label="松の手順" role="region">
 <h2>松　本のほかに、集めているもの（大人の方ならワインなど）も種類を分けて記録する</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=10-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=10-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>読んだ本を忘れて、同じ本をまた買ってしまう。</li></ul><h4>足す機能の例</h4><ul><li>本のほかに、集めているもの（大人の方ならワインなど）も種類を分けて記録する。</li><li>月ごとの数を棒グラフにする。</li><li>買う前に題を入れると、もう持っているか教えてくれる。</li></ul><h4>気をつけること</h4><ul><li>表紙の画像を勝手に集めて載せません。記録はこの端末の中だけに残るので、消えて困るものは書き出す機能を足します。</li></ul>
 <button data-copy="blank-10">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-10" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1808,11 +1809,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/10-kiroku.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=10-matsu">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/10.txt</code></li><li><code>kobetsu/take/10-dokusho-kiroku.md</code></li><li><code>kobetsu/matsu/10.txt</code></li><li><code>mihon/kobetsu/10-kiroku.html</code></li></ul></details></section><section hidden class="room" id="heya-11" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=10-matsu">貼って動かす</a> <a href="#heya-10">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/10.txt</code></li><li><code>kobetsu/take/10-dokusho-kiroku.md</code></li><li><code>kobetsu/matsu/10.txt</code></li><li><code>mihon/kobetsu/10-kiroku.html</code></li></ul></details></section><section hidden class="room" id="heya-11" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>11　練習カレンダー</h2>
 <div data-stamps="11"></div><div data-plate="11"><span></span></div><button data-home="11">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1830,7 +1831,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-11-ume" aria-label="梅の手順" role="region">
 <h2>梅　練習日の一覧</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=11-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-11">練習の予定を一覧にするページを作ってください。
@@ -1842,15 +1843,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・1件ずつ削除できるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-11">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=11-ume">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=11-ume">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-take" aria-label="竹の手順" role="region">
 <h2>竹　月のカレンダー</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=11-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-11">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -1898,7 +1899,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -1908,10 +1909,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=11-take">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=11-take">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-11-matsu" aria-label="松の手順" role="region">
 <h2>松　「毎週土曜日」のように、くり返しの予定をまとめて入れる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=11-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=11-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>練習の日や持ち物をLINEで流しても、あとから探せなくて何度も聞かれる。</li></ul><h4>足す機能の例</h4><ul><li>「毎週土曜日」のように、くり返しの予定をまとめて入れる。</li><li>イベントごとに、当日の流れと持ち物のチェック表を付ける。</li><li>「練習」「本番」「会議」を色と文字で分け、種類でしぼり込む。</li></ul><h4>気をつけること</h4><ul><li>カレンダーはこの端末の中だけに残ります。みんなには、コピーした文章で知らせます。ほかの人の名前や連絡先、子どもが集まる場所と時刻を、だれでも見られる所に載せません。</li></ul>
 <button data-copy="blank-11">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-11" tabindex="0"># 指示書：（アプリの名前）
 
@@ -1961,11 +1962,11 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/11-renshu.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=11-matsu">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/11.txt</code></li><li><code>kobetsu/take/11-renshu-calendar.md</code></li><li><code>kobetsu/matsu/11.txt</code></li><li><code>mihon/kobetsu/11-renshu.html</code></li></ul></details></section><section hidden class="room" id="heya-12" tabindex="-1">
+<div data-slot></div><a href="ugokasu.html?heya=11-matsu">貼って動かす</a> <a href="#heya-11">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/11.txt</code></li><li><code>kobetsu/take/11-renshu-calendar.md</code></li><li><code>kobetsu/matsu/11.txt</code></li><li><code>mihon/kobetsu/11-renshu.html</code></li></ul></details></section><section hidden class="room" id="heya-12" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>12　引っ越しの買い物リスト</h2>
 <div data-stamps="12"></div><div data-plate="12"><span></span></div><button data-home="12">ここをわたしの部屋にする</button>
 <p>左からやさしい順です。襖を1枚押してください。</p>
@@ -1983,7 +1984,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 <div class="lesson" hidden tabindex="-1" id="heya-12-ume" aria-label="梅の手順" role="region">
 <h2>梅　買うものと合計</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-ume">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=12-ume">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 
 <pre tabindex="0" id="ume-12">引っ越しで買うもののリストを作ってください。
@@ -1995,15 +1996,15 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 ・買ったものに印を付けられるようにしてください。
 ・スマホでも見やすく、文字は大きめにしてください。
 
-わたしはプログラミングが初めてです。省略せずに、HTMLファイルの全文を出してください。
+わたしはプログラミングが初めてです。省略せずに、HTMLの全文を出してください。ファイルは作らず、チャットの中に1つのコードとして表示してください。
 </pre>
 <button data-copy="ume-12">プロンプトをコピーする</button><span aria-live="polite"></span></article>
 <a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=12-ume">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-take" aria-label="竹の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=12-ume">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-take" aria-label="竹の手順" role="region">
 <h2>竹　予算と比べるリスト</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-take">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=12-take">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article>
 <pre tabindex="0" id="url-12">次のURLに、作ってほしいアプリの指示書があります。
 
@@ -2051,7 +2052,7 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-1. 省略していないHTMLファイルの全文。
+1. 省略していないHTMLの全文。ファイルは作らず、チャットの中に1つのコードとして表示する。
 2. 動かして確かめることを3つ。
 3. 次に足すとよい機能の案を3つ。まだ作らず、案だけにする。
 
@@ -2061,10 +2062,10 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 </pre></details></article>
 <a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=12-take">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-matsu" aria-label="松の手順" role="region">
+<div data-slot></div><a href="ugokasu.html?heya=12-take">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><div class="lesson" hidden tabindex="-1" id="heya-12-matsu" aria-label="松の手順" role="region">
 <h2>松　1つの買うものに候補を3つまで登録し、値段、お店、大きさ、よいところを並べて比べる</h2><div class="steps"><div>① 下の文章をコピーします</div>
 <div>② AIに貼ります<br><a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><a href="ugokasu.html?heya=12-matsu">貼って動かす</a></div>
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a></div><div>③ できたコードを<br><button type="button" data-guide>コピーする方法を見る</button> <a href="ugokasu.html?heya=12-matsu">貼って動かす</a></div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div><article><h4>困りごとの例</h4><ul><li>買うものと予算、調べた商品がばらばらのメモにあって、比べられない。</li></ul><h4>足す機能の例</h4><ul><li>1つの買うものに候補を3つまで登録し、値段、お店、大きさ、よいところを並べて比べる。</li><li>候補を1つ選ぶと、その値段が予定の金額に入る。</li><li>「引っ越しの日までに要る」「あとでよい」を分ける。</li></ul><h4>気をつけること</h4><ul><li>AIが答えた商品の値段や大きさは、古いことや間違っていることがあります。お店のページで確かめてから入れます。新しい住所は入れません。</li></ul>
 <button data-copy="blank-12">ひな形をコピーする</button><span aria-live="polite"></span></article><details><summary>ひな形を読む</summary><pre id="blank-12" tabindex="0"># 指示書：（アプリの名前）
 
@@ -2114,11 +2115,37 @@ https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/blob/main/day1/kobetsu
 
 ## 出してほしいもの
 
-省略していないHTMLファイルの全文と、動かして確かめる手順。
+省略していないHTMLの全文と、動かして確かめる手順。HTMLはファイルを作らず、チャットの中に1つのコードとして表示する。
 </pre></details>
 <a href="mihon/kobetsu/12-hikkoshi.html">完成見本を見る</a>
 <p>見本には、竹より多い機能が入っていることがあります。</p>
-<a href="ugokasu.html?heya=12-matsu">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/12.txt</code></li><li><code>kobetsu/take/12-hikkoshi.md</code></li><li><code>kobetsu/matsu/12.txt</code></li><li><code>mihon/kobetsu/12-hikkoshi.html</code></li></ul></details></section>
+<div data-slot></div><a href="ugokasu.html?heya=12-matsu">貼って動かす</a> <a href="#heya-12">襖に戻ります</a></div><details><summary>このお部屋のファイル</summary><ul><li><code>ugokasu.html</code></li><li><code>hinagata-matsu.md</code></li><li><code>prompts/take-url.txt</code></li><li><code>prompts/komatta.txt</code></li><li><code>prompts/code-denai.txt</code></li><li><code>prompts/code-tochu.txt</code></li><li><code>kobetsu.html</code></li><li><code>kobetsu/odai.json</code></li><li><code>kobetsu/ume/12.txt</code></li><li><code>kobetsu/take/12-hikkoshi.md</code></li><li><code>kobetsu/matsu/12.txt</code></li><li><code>mihon/kobetsu/12-hikkoshi.html</code></li></ul></details></section>
+<div hidden><div id="code-copy">
+<h3>コードをコピーする方法</h3>
+<img src="images/chatgpt-copy.png" width="900" height="284" style="max-width:100%;height:auto" alt="ChatGPTのコードの枠。右上に、コピー、コードを表示、動きを見る、の3つのボタンが並んでいます。">
+<ol>
+<li>コピー：四角が2つ重なったボタンです。押すとコードを全部コピーできます。</li>
+<li>コードを表示：コードの画面に戻ります。</li>
+<li>動きを見る：ChatGPTの中でアプリをためせます。入れた記録は残らないことがあります。</li>
+</ol>
+<p>1を押したら、「貼って動かす」を開いて貼ります。</p>
+<p>iPhoneのChatGPTの画面です。Geminiやパソコンでは、ボタンの形や場所が違うことがあります。</p>
+<h4>コードが出てこないとき</h4>
+<p>ファイルを渡されたときや、文章だけのときは、これをAIに送ります。</p>
+<button data-copy="code-denai">出してもらう文章をコピーする</button><span aria-live="polite"></span>
+<details><summary>文章を読む</summary><pre id="code-denai" tabindex="0">コードが見つかりません。
+
+ファイルやリンクではなく、HTMLの全文を、このチャットの中に1つのコードとして表示してください。コピーのボタンで、最初から最後までコピーできるようにしてください。省略はしないでください。
+</pre></details>
+<h4>コードが途中で切れたとき</h4>
+<p>最後が &lt;/html&gt; で終わっていないときに送ります。</p>
+<button data-copy="code-tochu">もう一度出してもらう文章をコピーする</button><span aria-live="polite"></span>
+<details><summary>文章を読む</summary><pre id="code-tochu" tabindex="0">コードが途中で切れています。
+
+最初の &lt;!DOCTYPE html&gt; から最後の &lt;/html&gt; まで、省略せずに、もう一度1つのコードとして表示してください。長くて1回で出せないときは、機能は変えずに、コードを短く書き直してください。
+</pre></details>
+</div>
+</div>
 <form hidden><label>表札のニックネーム（任意・12文字まで）<br><input maxlength="12" autocomplete="off"></label>
 <strong>本名は入れないでください。</strong><button>表札を変える</button> <button type="button" data-clear>やめる</button></form>
 <p role="status" id="message"></p>
@@ -2199,6 +2226,8 @@ for(const button of marks) button.onclick = ()=>{
   save()
 }
 let timer
+const guide = byId('code-copy')
+for(const button of all('[data-guide]')) button.onclick = ()=>guide.scrollIntoView()
 function route(){
   clearTimeout(timer)
   const id = location.hash.slice(1)
@@ -2212,6 +2241,7 @@ function route(){
   if(active){
     timer = setTimeout(()=>{
       const panel = byId(id)
+      panel.querySelector('[data-slot]').append(guide)
       panel.hidden = false
       panel.focus({preventScroll:true})
       panel.scrollIntoView({block:'start'})

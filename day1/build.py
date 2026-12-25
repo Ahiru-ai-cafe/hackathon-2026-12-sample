@@ -25,6 +25,11 @@ def copy_button(key, label):
     return f'<button data-copy="{key}">{label}</button><span aria-live="polite"></span>'
 
 
+def code_copy():
+    return re.sub(r'{{(code-denai|code-tochu)}}',
+                  lambda m: escape(read(f'prompts/{m[1]}.txt')), read('code-copy.html'))
+
+
 def individual():
     import json
     links, chapters = [], []
@@ -72,7 +77,8 @@ SHORT = ['定休日の設定', '自動仕分け', '駅から近い順', '文体�
 
 def files(item):
     n = item['no']
-    paths = ['ugokasu.html', 'hinagata-matsu.md', 'prompts/take-url.txt', 'prompts/komatta.txt']
+    paths = ['ugokasu.html', 'hinagata-matsu.md', 'prompts/take-url.txt', 'prompts/komatta.txt',
+             'prompts/code-denai.txt', 'prompts/code-tochu.txt']
     if n == '01':
         paths += ['tejun.html', 'shijisho-take.md', 'kinyurei-matsu.md', 'prompts/take-chumon.txt']
         paths += [f'prompts/ume-{i}.txt' for i in range(1, 4)]
@@ -128,12 +134,13 @@ def school(tejun, kobetsu):
             links = """<a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
 <a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a>"""
             go = f'<a href="{run}">貼って動かす</a>'
-            steps = (f'<div class="steps open">{links} {go}</div>' if first else
+            guide = '<button type="button" data-guide>コピーする方法を見る</button>'
+            steps = (f'<div class="steps open">{links} {guide} {go}</div>' if first else
                      f"""<h2>{label}　{escape(item[key])}</h2><div class="steps"><div>① 下の文章をコピーします</div>
-<div>② AIに貼ります<br>{links}</div><div>③ できたコードを<br>{go}</div>
+<div>② AIに貼ります<br>{links}</div><div>③ できたコードを<br>{guide} {go}</div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div>""")
             panels.append(f"""<div class="lesson" hidden tabindex="-1" id="heya-{uid}" aria-label="{label}の手順" role="region">
-{steps}{body}{go} <a href="#heya-{n}">襖に戻ります</a></div>""")
+{steps}{body}<div data-slot></div>{go} <a href="#heya-{n}">襖に戻ります</a></div>""")
         rooms.append(f"""<section hidden class="room" id="heya-{n}" tabindex="-1">
 <a href="#school">学校の画面に戻る</a><h2>{n}　{title}</h2>
 <div data-stamps="{n}"></div><div data-plate="{n}"><span></span></div><button data-home="{n}">ここをわたしの部屋にする</button>
@@ -142,12 +149,13 @@ def school(tejun, kobetsu):
 <div class="screens">{''.join(screens)}</div>
 {''.join(panels)}<details><summary>このお部屋のファイル</summary><ul>{files(item)}</ul></details></section>""")
     copy = tejun.split('/* copy-start */')[1].split('</script>')[0]
-    return (read('template-gakkou.html').replace('{{DOORS}}', ''.join(doors))
+    return (read('template-gakkou.html').replace('{{CODE_COPY}}', code_copy())
+            .replace('{{DOORS}}', ''.join(doors))
             .replace('{{ROOMS}}', ''.join(rooms)).replace('{{COPY}}', copy))
 
 
 if __name__ == '__main__':
-    tejun = re.sub(r'{{([\w.-]+)}}', embed, read('template.html'))
+    tejun = re.sub(r'{{([\w.-]+)}}', embed, read('template.html').replace('{{CODE_COPY}}', code_copy()))
     kobetsu = individual()
     (ROOT / 'tejun.html').write_text(tejun, encoding='utf-8')
     (ROOT / 'kobetsu.html').write_text(kobetsu, encoding='utf-8')

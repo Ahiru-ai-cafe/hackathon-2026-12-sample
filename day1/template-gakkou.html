@@ -62,10 +62,11 @@ i{display:inline-block;border:3px double;border-radius:50%;background:#fff7dd;co
 [aria-pressed=true]:before{content:"済 ";font-weight:bold}
 .lesson{background:#fffefa;margin:20px auto;text-align:left;max-width:860px}
 .steps{grid-template-columns:1fr 1fr;font-size:19px;font-weight:bold;gap:10px}
-.steps a{background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
+.steps a,.steps [data-guide]{border:0;box-shadow:none;background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
 .steps.open{display:block}
 .steps div,pre,details{background:#fff0d4;padding:12px;border-radius:10px;margin:12px 0}
 pre{font:inherit;white-space:pre-wrap}
+#code-copy p{text-wrap:wrap}
 summary{font-weight:bold}
 ul{text-align:left}
 @media(max-width:700px){
@@ -159,6 +160,7 @@ h1{left:3%;top:4%;width:58%}
 <a href="tejun.html">みんなの教室の手順</a><a href="kobetsu.html">個別のお題の一覧</a>
 </div>
 {{ROOMS}}
+<div hidden>{{CODE_COPY}}</div>
 <form hidden><label>表札のニックネーム（任意・12文字まで）<br><input maxlength="12" autocomplete="off"></label>
 <strong>本名は入れないでください。</strong><button>表札を変える</button> <button type="button" data-clear>やめる</button></form>
 <p role="status" id="message"></p>
@@ -239,6 +241,8 @@ for(const button of marks) button.onclick = ()=>{
   save()
 }
 let timer
+const guide = byId('code-copy')
+for(const button of all('[data-guide]')) button.onclick = ()=>guide.scrollIntoView()
 function route(){
   clearTimeout(timer)
   const id = location.hash.slice(1)
@@ -252,6 +256,7 @@ function route(){
   if(active){
     timer = setTimeout(()=>{
       const panel = byId(id)
+      panel.querySelector('[data-slot]').append(guide)
       panel.hidden = false
       panel.focus({preventScroll:true})
       panel.scrollIntoView({block:'start'})

@@ -27,6 +27,14 @@ class School(unittest.TestCase):
         subprocess.run(['node','--check'], input=self.source.split('<script>')[1].split('</script>')[0],
                        text=True, check=True)
 
+    def test_copy_guide(self):
+        self.assertEqual(sum(a.get('id') == 'code-copy' for _, a in self.page.tags), 1)
+        lessons = self.source.split('<div class="lesson"')[1:]
+        self.assertEqual(len(lessons), 36)
+        for lesson in lessons:
+            self.assertEqual(lesson.count('<div data-slot></div>'), 1)
+            self.assertEqual(lesson.count('<button type="button" data-guide>'), 1)
+
     def test_text(self):
         # Both existing pages are checked against their sources in test_day1 and test_kobetsu.
         expected = Page(ROOT/'tejun.html').blocks
@@ -51,6 +59,8 @@ class School(unittest.TestCase):
         for group in groups:
             paths = re.findall('<code>(.*?)</code>', group)
             self.assertIn('ugokasu.html', paths)
+            self.assertIn('prompts/code-denai.txt', paths)
+            self.assertIn('prompts/code-tochu.txt', paths)
             for path in paths:
                 self.assertTrue((ROOT/path).is_file(), path)
 
@@ -67,7 +77,9 @@ class School(unittest.TestCase):
         for path,page in pages.items():
             for tag,a in page.tags:
                 if path.parent == ROOT:
-                    self.assertNotIn('src',a)
+                    if 'src' in a:
+                        self.assertEqual((tag, a['src']), ('img', 'images/chatgpt-copy.png'))
+                        self.assertTrue((ROOT/a['src']).is_file())
                     self.assertNotEqual(tag,'link')
                 if 'href' not in a:
                     continue
