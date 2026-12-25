@@ -64,9 +64,11 @@ i{display:inline-block;border:3px double;border-radius:50%;background:#fff7dd;co
 .steps{grid-template-columns:1fr 1fr;font-size:19px;font-weight:bold;gap:10px}
 .steps a,.steps [data-guide]{border:0;box-shadow:none;background:#91331d;color:white;border-radius:10px;padding:8px 14px;margin:6px 4px 0 0;text-decoration:none}
 .steps.open{display:block}
+.steps small{display:block;font-weight:normal;margin:6px 0}
 .steps div,pre,details{background:#fff0d4;padding:12px;border-radius:10px;margin:12px 0}
 pre{font:inherit;white-space:pre-wrap}
-#code-copy p{text-wrap:wrap}
+#code-copy p,.app-note{text-wrap:wrap}
+.app-note{max-width:860px;margin:12px auto;padding:12px;background:#fff0d4;border-radius:10px;text-align:left}
 summary{font-weight:bold}
 ul{text-align:left}
 @media(max-width:700px){
@@ -152,6 +154,7 @@ h1{left:3%;top:4%;width:58%}
 <text x="255" y="58" text-anchor="middle" textLength="490">三島<tspan fill="#ffcf00">AI</tspan>ハッカソン</text></svg></h1></header>
 <h2>みしまAIがっこう</h2>
 <p>もうすぐお正月。<br>好きなお部屋で、AIとアプリを作りましょう。</p>
+{{APP_NOTE}}
 <div hidden id="mine"><a id="favorite"></a><button data-clear>やめる</button></div>
 <div class="hall">{{DOORS}}<a class="door" href="tejun.html#help"><span class="sign"><b>職員室</b>
 <svg aria-hidden="true" viewBox="0 0 64 64"><path fill="#fff" d="M6 9H58V43H34L22 57V43H6Z"/><path fill="none" stroke="#b5391f" stroke-width="6" d="M25 21Q26 15 32 15T39 21T32 29M32 37v0"/></svg>
@@ -165,7 +168,7 @@ h1{left:3%;top:4%;width:58%}
 <strong>本名は入れないでください。</strong><button>表札を変える</button> <button type="button" data-clear>やめる</button></form>
 <p role="status" id="message"></p>
 </main>
-<nav><a href="tejun.html#save">保存方法</a><a href="tejun.html#help">困ったとき</a><a href="tejun.html#rules">お約束</a></nav>
+<nav><a href="tejun.html#save">保存方法</a><a href="tejun.html#help">困ったとき</a><a href="tejun.html#github">GitHubに入れる方法</a><a href="tejun.html#rules">お約束</a></nav>
 <script>
 const byId = id => document.getElementById(id)
 const all = selector => document.querySelectorAll(selector)

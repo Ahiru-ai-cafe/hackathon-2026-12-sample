@@ -38,6 +38,7 @@ https://ahiru-ai-cafe.github.io/hackathon/day1/ を開きます。スマホで�
 | `day1/template.html` | 固定のお題の手順ページ（`tejun.html`）のもと |
 | `day1/template-kobetsu.html` | 個別のお題を選ぶページ（`kobetsu.html`）のもと |
 | `day1/prompts/`、`day1/kobetsu/` | AIに貼る文章、指示書、松の手がかり |
+| `day1/app-note.html`、`day1/code-copy.html` | アプリをすすめる文章、コードをコピーする方法 |
 | `day1/tests/` | 自動テスト |
 
 `index.html`、`tejun.html`、`kobetsu.html` は直接直さず、もとのファイルを直してから、`day1` フォルダで次を実行します。

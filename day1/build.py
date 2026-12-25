@@ -50,7 +50,7 @@ def individual():
 <section id="odai-{n}">
 <h2>{title}</h2><a href="#list">お題の一覧に戻る</a>
 <article><h3>梅（見ながら作る）</h3>
-<ol><li>下の文章をAIに貼ります。</li><li>できたHTMLを<a href="ugokasu.html">貼って動かします</a>。</li><li>気になるところを1つずつ直してもらいます。</li></ol>
+<ol><li>下の文章をAIのアプリに貼ります。</li><li>できたHTMLを<a href="ugokasu.html">貼って動かします</a>。</li><li>気になるところを1つずつ直してもらいます。</li></ol>
 <pre tabindex="0" id="ume-{n}">{escape(read(f'kobetsu/ume/{n}.txt'))}</pre>
 {copy_button('ume-'+n, 'プロンプトをコピーする')}</article>
 <article><h3>竹（指示書を渡す）</h3>
@@ -65,7 +65,7 @@ def individual():
 <p>見本には、竹より多い機能が入っていることがあります。</p>
 <a href="#list">お題の一覧に戻る</a></section>""")
     template = re.sub(r'{{(hinagata-matsu.md|komatta)}}', embed, read('template-kobetsu.html'))
-    return template.replace('{{LIST}}', '\n'.join(links)).replace('{{CHAPTERS}}', ''.join(chapters))
+    return template.replace('{{APP_NOTE}}', read('app-note.html')).replace('{{LIST}}', '\n'.join(links)).replace('{{CHAPTERS}}', ''.join(chapters))
 
 
 LEVELS = [('ume', '梅', '見ながら作る'), ('take', '竹', '指示書を渡す'), ('matsu', '松', '自分で書く')]
@@ -132,12 +132,13 @@ def school(tejun, kobetsu):
             else:
                 body += f'<a href="mihon/{key}.html">完成見本を見る</a>'
             links = """<a target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPTを開く</a>
-<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a>"""
+<a target="_blank" rel="noopener" href="https://gemini.google.com/">Geminiを開く</a>
+<small>アプリが開かないときは、ホーム画面のアプリから開いてください。</small>"""
             go = f'<a href="{run}">貼って動かす</a>'
             guide = '<button type="button" data-guide>コピーする方法を見る</button>'
             steps = (f'<div class="steps open">{links} {guide} {go}</div>' if first else
                      f"""<h2>{label}　{escape(item[key])}</h2><div class="steps"><div>① 下の文章をコピーします</div>
-<div>② AIに貼ります<br>{links}</div><div>③ できたコードを<br>{guide} {go}</div>
+<div>② AIのアプリに貼ります<br>{links}</div><div>③ できたコードを<br>{guide} {go}</div>
 <div>④ 気になるところを、1つずつAIに直してもらいます</div></div>""")
             panels.append(f"""<div class="lesson" hidden tabindex="-1" id="heya-{uid}" aria-label="{label}の手順" role="region">
 {steps}{body}<div data-slot></div>{go} <a href="#heya-{n}">襖に戻ります</a></div>""")
@@ -150,12 +151,13 @@ def school(tejun, kobetsu):
 {''.join(panels)}<details><summary>このお部屋のファイル</summary><ul>{files(item)}</ul></details></section>""")
     copy = tejun.split('/* copy-start */')[1].split('</script>')[0]
     return (read('template-gakkou.html').replace('{{CODE_COPY}}', code_copy())
-            .replace('{{DOORS}}', ''.join(doors))
+            .replace('{{APP_NOTE}}', read('app-note.html')).replace('{{DOORS}}', ''.join(doors))
             .replace('{{ROOMS}}', ''.join(rooms)).replace('{{COPY}}', copy))
 
 
 if __name__ == '__main__':
-    tejun = re.sub(r'{{([\w.-]+)}}', embed, read('template.html').replace('{{CODE_COPY}}', code_copy()))
+    tejun = re.sub(r'{{([\w.-]+)}}', embed, read('template.html').replace('{{CODE_COPY}}', code_copy())
+                   .replace('{{APP_NOTE}}', read('app-note.html')))
     kobetsu = individual()
     (ROOT / 'tejun.html').write_text(tejun, encoding='utf-8')
     (ROOT / 'kobetsu.html').write_text(kobetsu, encoding='utf-8')

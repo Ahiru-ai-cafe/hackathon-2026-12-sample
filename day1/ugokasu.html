@@ -38,7 +38,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:white}
 <button id="clear">全部消す</button>
 <button id="undo">1つ前に戻す</button>
 <div role="status" id="notice"></div>
-<p>GitHubに上げるときに使います。</p>
+<p>GitHubに入れるときに使います。<a href="tejun.html#github">入れる方法を見ます</a></p>
 <button id="save">index.html として保存</button>
 <button id="copy">コードをコピーする</button>
 </section>
@@ -64,7 +64,9 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:white}
 function extractHtml(text) {
   const start = /<!doctype\b|<html\b/i
   const blocks = Array.from(text.matchAll(/```([\s\S]*?)(?:```|$)/g), m => m[1])
-  const source = blocks.reverse().find(block => start.test(block)) ?? text
+  const found = blocks.reverse().find(block => start.test(block)) ?? text
+  // 前のコードに続けて貼られたときは、最後のコードだけを使います。
+  const source = found.replace(/(<\/html\s*>)\s*(?=<!doctype\b|<html\b)/gi, '$1\0').split('\0').filter(part => start.test(part)).pop() ?? found
   const first = source.search(start)
   if (first < 0) return ''
   const end = Array.from(source.matchAll(/<\/html\s*>/gi)).pop()
@@ -203,7 +205,8 @@ $('paste').onclick = async () => {
     if (text) return update(text)
   } catch {}
   code.focus()
-  $('notice').textContent = 'コードの欄を長押しして「貼り付け」を選んでください。'
+  code.select()
+  $('notice').textContent = 'コードの欄を長押しして「ペースト」か「貼り付け」を選んでください。前のコードが残っていたら、先に「全部消す」を押します。'
 }
 function extract() {
   const html = extractHtml(code.value)

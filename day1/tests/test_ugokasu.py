@@ -21,6 +21,8 @@ assert.equal(extractHtml(fence(doc)), doc)
 assert.equal(extractHtml('こちらです。' + doc + '終わり'), doc)
 assert.equal(extractHtml([fence('<html>old</html>'),fence(doc),fence('abc')].join('\n')), doc)
 assert.equal(extractHtml(fence('<html>途中')), '<html>途中')
+assert.equal(extractHtml('<html>old</html>\n\n' + doc), doc)
+assert.equal(extractHtml('<html>old</html>' + doc + '\n終わり'), doc)
 assert.equal(extractHtml('こんにちは'), '')
 assert.equal(extractHtml('説明<html>OK</html>以上'), '<html>OK</html>')
 """)
@@ -75,7 +77,7 @@ ctx.navigator.clipboard.writeText('hello').then(() => assert.ok(copied))
     def test_page(self):
         self.assertNotIn('allow-same-origin', PAGE.lower())
         self.assertIn('sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"', PAGE)
-        self.assertEqual((ROOT/'tejun.html').read_text().count('href="ugokasu.html"'), 2)
+        self.assertEqual((ROOT/'tejun.html').read_text().count('href="ugokasu.html"'), 6)
         subprocess.run(['node', '--check'], input=FUNCTIONS + UI, text=True, check=True)
 
     def test_room_storage(self):
