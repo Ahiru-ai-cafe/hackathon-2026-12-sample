@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>もしもWebアプリが図書館だったら</title>
-<meta name="description" content="作家さんがエンジニア、司書さんがGitHub、棚がGitHub Pages、台帳がデータベース。Webアプリのしくみを図書館にたとえた図解です。三島AIハッカソンの補足資料。">
+<meta name="description" content="作家さんがエンジニア、司書さんがGitHub、本棚がGitHub Pages、台帳がデータベース。Webアプリのしくみを図書館にたとえた図解です。三島AIハッカソンの補足資料。">
 <meta property="og:title" content="もしもWebアプリが図書館だったら">
 <meta property="og:description" content="GitHub、GitHub Pages、データベースの関係を、図書館の絵で説明します。三島AIハッカソンの補足資料。">
 <meta property="og:type" content="article">
@@ -69,8 +69,8 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 
 <header class="band sun"><div class="in hero">
 <div><h1>もしもWebアプリが図書館だったら</h1>
-<p>作家さん（エンジニア）が本を書いて、司書さん（GitHub）に預けると、棚（GitHub Pages）に自動で並びます。三島AIハッカソンのみなさんは、この図書館の作家さんでした。</p></div>
-<div class="pic"><svg viewBox="0 0 400 474" role="img" aria-label="図書館の断面図。上の階に作家さん（エンジニア）、原稿を預かる司書さん（GitHub）と書庫（リポジトリ）、下の階に棚（GitHub Pages）と台帳（データベース）、外に来館者（読む人）がいる">
+<p>作家さん（エンジニア）が本を書いて、司書さん（GitHub）に預けると、本棚（GitHub Pages）に自動で並びます。三島AIハッカソンのみなさんは、この図書館の作家さんでした。</p></div>
+<div class="pic"><svg viewBox="0 0 400 474" role="img" aria-label="図書館の断面図。上の階に作家さん（エンジニア）、原稿を預かる司書さん（GitHub）と書庫（リポジトリ）、下の階に本棚（GitHub Pages）と台帳（データベース）、外に来館者（読む人）がいる">
 <path d="M0 366h400v96a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#e9b98a"/>
 <path d="M20 58h360v310H20z" fill="#fff"/><path d="M380 58v310h-10V58z" fill="#c9d3e8"/>
 <path d="M200 4L394 60H6z" fill="#c8321f"/><path d="M200 4L394 60h-60z" fill="#a02413"/>
@@ -95,22 +95,22 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <g id="nums"></g></svg></div>
 <div class="sw"><p class="hint">見たい項目をタップすると、図と説明が切り替わります。</p>
 <div class="tabs" role="group" aria-label="図で見る流れ">
-<button id="ba" data-s="a" aria-pressed="true">作品を公開する</button><button id="bb" data-s="b" aria-pressed="false">作品を使ってもらう（棚だけ）</button><button id="bc" data-s="c" aria-pressed="false">みんなの記録をためる（棚＋台帳）</button></div>
+<button id="ba" data-s="a" aria-pressed="true">作品を公開する</button><button id="bb" data-s="b" aria-pressed="false">作品を使ってもらう（本棚だけ）</button><button id="bc" data-s="c" aria-pressed="false">みんなの記録をためる（本棚＋台帳）</button></div>
 <div aria-live="polite">
-<ol data-s="a"><li>作家さんが原稿を書き、司書さん（GitHub）に預けます。これがプッシュ（push）です。司書さんは、いつ、どこを直したかも記録して、書庫にしまいます。</li><li>司書さんが、原稿を棚（GitHub Pages）に並べます。最初に一度だけ設定しておけば、次からは預けるだけで自動で並びます。</li><li>来館者がURLを開くと、棚の本（Webページ）が手元に届きます。</li></ol>
-<ol data-s="b"><li>来館者がURLを開き、棚の本を受け取ります。</li><li>本にはしかけ（JavaScript）があります。計算もゲームも、来館者の手元で動きます。</li><li>図書館の本は、ほかの人も読む本なので、直接は書き込めません。記録を残したいときは「自分だけのメモ」に書きます。メモがあるのは、いま使っているスマホやパソコンの中だけです。</li></ol>
+<ol data-s="a"><li>作家さんが原稿を書き、司書さん（GitHub）に預けます。これがプッシュ（push）です。司書さんは、いつ、どこを直したかも記録して、書庫にしまいます。</li><li>司書さんが、原稿を本棚（GitHub Pages）に並べます。最初に一度だけ設定しておけば、次からは預けるだけで自動で並びます。</li><li>来館者がURLを開くと、本棚の本（Webページ）が手元に届きます。</li></ol>
+<ol data-s="b"><li>来館者がURLを開き、本棚の本を受け取ります。</li><li>本にはしかけ（JavaScript）があります。計算もゲームも、来館者の手元で動きます。</li><li>図書館の本は、ほかの人も読む本なので、直接は書き込めません。記録を残したいときは「自分だけのメモ」に書きます。メモがあるのは、いま使っているスマホやパソコンの中だけです。</li></ol>
 <div class="lack" data-s="b" hidden><h3>台帳（データベース）がないと困ること</h3><dl>
 <dt>閉じると、記録が消えることがある</dt><dd>メモに書くしかけがない作品は、閉じただけで記録が消えます。メモに書いてあっても、ブラウザの履歴やデータを消すと、一緒になくなることがあります。</dd>
 <dt>ほかの人と共有できない</dt><dd>友だちが同じ作品を開いても、あなたの記録は出てきません。</dd>
 <dt>別のスマホで続きができない</dt><dd>機種を変えたり、パソコンで開いたりすると、最初からになります。</dd></dl>
 <p>困ったら台帳の出番です。次の「みんなの記録をためる」を押すと、台帳があるときの流れが見られます。</p></div>
-<ol data-s="c"><li>来館者がURLを開くと、棚（GitHub Pages）から「予約ページ」の本が届きます。棚の仕事はここまでです。</li><li>本に書き込む代わりに、台帳（データベース）に書きます。本の中の「予約する」ボタンを押すと、自動で1行書き足されます。Excelの表に、ひとりでに記録が増えていくイメージです。</li><li>「予約できました」という答えが、手元の本に表示されます。台帳は1つなので、みんなが同じ記録を見られます。</li></ol>
-<p class="tie" data-s="c" hidden><b>棚と台帳は、直接はつながっていません。</b>あいだをつなぐのは、来館者の手元に届いた本のボタンです。</p>
+<ol data-s="c"><li>来館者がURLを開くと、本棚（GitHub Pages）から「予約ページ」の本が届きます。本棚の仕事はここまでです。</li><li>本に書き込む代わりに、台帳（データベース）に書きます。本の中の「予約する」ボタンを押すと、自動で1行書き足されます。Excelの表に、ひとりでに記録が増えていくイメージです。</li><li>「予約できました」という答えが、手元の本に表示されます。台帳は1つなので、みんなが同じ記録を見られます。</li></ol>
+<p class="tie" data-s="c" hidden><b>本棚と台帳は、直接はつながっていません。</b>あいだをつなぐのは、来館者の手元に届いた本のボタンです。</p>
 <div class="sheet" data-s="c" hidden><p>台帳を開いたところ（見本）</p><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td>名前</td><td>日にち</td><td>時間</td></tr><tr><th>2</th><td>みかん</td><td>1月10日</td><td>11時</td></tr><tr><th>3</th><td>ふじ</td><td>1月10日</td><td>13時</td></tr><tr class="new"><th>4</th><td>あひる</td><td>1月10日</td><td>14時</td></tr></tbody></table><p>黄色が、いま書き足した行です。</p></div></div></div>
 </div></header>
 
 <section class="band"><div class="in"><h2>図書館の配役</h2>
-<p>来館者が来るたびに、作家さんが出ていく必要はありません。預けた本は、棚から自動で届きます。</p>
+<p>来館者が来るたびに、作家さんが出ていく必要はありません。預けた本は、本棚から自動で届きます。</p>
 <dl class="cast" id="cast"></dl></div></section>
 
 <section class="band blue"><div class="in"><h2>GitHubは、原稿を預かってくれる司書さん</h2>
@@ -128,9 +128,9 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <div><h3>URLで見せられる</h3><p>公開の書庫なら、ファイルを1人ずつ送らなくても、URLを1つ知らせるだけです。直して預ければ、みんなが同じ新しい版を見ます。</p></div>
 <div><h3>続きを頼める</h3><p>原稿も記録もそろっているので、仲間やAIに見せて「ここを直して」と相談できます。</p></div>
 </div>
-<h2 style="margin-top:44px">一度つなげば、棚に並べるのも自動</h2>
-<p>プッシュのたびに、自分で棚まで並べに行かなくてもかまいません。最初に一度だけ道を開通させておけば、あとは司書さんが引き受けてくれます。</p>
-<p>こうした自動化をCI/CD（シーアイ・シーディー）と呼びます。GitHubでは、GitHub Actionsという仕組みが動かしています。棚に並べる前に、壊れていないかを点検してもらうこともできます。</p>
+<h2 style="margin-top:44px">一度つなげば、本棚に並べるのも自動</h2>
+<p>プッシュのたびに、自分で本棚まで並べに行かなくてもかまいません。最初に一度だけ道を開通させておけば、あとは司書さんが引き受けてくれます。</p>
+<p>こうした自動化をCI/CD（シーアイ・シーディー）と呼びます。GitHubでは、GitHub Actionsという仕組みが動かしています。本棚に並べる前に、壊れていないかを点検してもらうこともできます。</p>
 <p>三島AIハッカソンの作品リンク集でも、作品が書庫に届くと、点検と写真撮影が自動で始まるようにしてあります。</p>
 </div></section>
 
@@ -138,24 +138,24 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <p>三島AIハッカソンの運営も、GitHubの書庫を使っています。目的は、資料をWebで共有して、参加者のみなさんが自分のスマホで見られるようにすることでした。</p>
 <ol><li>12月27日の夜中、2日目が始まる前に、スライドのPDF 2つを公開の書庫に加えました。</li><li>プッシュすると、書庫のURLからだれでも読めるようになりました。</li><li>あとから見返したい人も、来られなかった人も、同じURLで読めます。</li></ol>
 <p><a href="https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/tree/main/slides">書庫にあるスライドを見る</a></p>
-<p>スライドは、書庫の中でそのまま読んでもらっています。いっぽう、みなさんの作品を並べた<a href="https://ahiru-ai-cafe.github.io/hackathon-2026-12-mishima/">作品リンク集</a>は、押して動くページなので、次に出てくる棚に並べました。</p>
+<p>スライドは、書庫の中でそのまま読んでもらっています。いっぽう、みなさんの作品を並べた<a href="https://ahiru-ai-cafe.github.io/hackathon-2026-12-mishima/">作品リンク集</a>は、押して動くページなので、次に出てくる本棚に並べました。</p>
 </div></section>
 
-<section class="band blue"><div class="in"><h2>GitHubの書庫と、GitHub Pagesの棚</h2>
-<p>名前は似ていますが、役目が違います。書庫で見えるのは原稿、棚で開けるのは完成した本です。</p>
+<section class="band blue"><div class="in"><h2>GitHubの書庫と、GitHub Pagesの本棚</h2>
+<p>名前は似ていますが、役目が違います。書庫で見えるのは原稿、本棚で開けるのは完成した本です。</p>
 <div class="two">
 <article><svg viewBox="0 0 220 130" role="img" aria-label="直した跡と日付の札がついた原稿の束"><path d="M52 22h84v104H52z" fill="#c9d3e8"/><path d="M44 14h84v104H44z" fill="#fff" stroke="#1c2340" stroke-width="2"/><path d="M56 32h58M56 46h58M56 74h58M56 88h40" stroke="#8792ad" stroke-width="4"/><path d="M56 60h46" stroke="#c8321f" stroke-width="4"/><path d="M52 66l54-12" stroke="#c8321f" stroke-width="2.5"/><g font-size="13" fill="#1c2340"><path d="M128 24h76v24h-76zM128 54h76v24h-76zM128 84h76v24h-76z" fill="#ffcf3f"/><text x="138" y="41">3回目</text><text x="138" y="71">2回目</text><text x="138" y="101">1回目</text></g></svg>
 <h3>書庫：GitHubのリポジトリ</h3><p>URLを開くと、原稿（コード）と直した記録が見えます。PDFや文章は、ここでも読めます。</p><code>github.com/名前/作品名</code></article>
-<article><svg viewBox="0 0 190 130" role="img" aria-label="本が並んだ棚"><use href="#shelf" width="190" height="130"/></svg>
-<h3>棚：GitHub Pages</h3><p>URLを開くと、作品がWebページとして動きます。友だちに遊んでもらうときは、こちらのURLを送ります。</p><code>名前.github.io/作品名</code></article></div>
+<article><svg viewBox="0 0 190 130" role="img" aria-label="本が並んだ本棚"><use href="#shelf" width="190" height="130"/></svg>
+<h3>本棚：GitHub Pages</h3><p>URLを開くと、作品がWebページとして動きます。友だちに遊んでもらうときは、こちらのURLを送ります。</p><code>名前.github.io/作品名</code></article></div>
 <p><b>書庫の中も見えています。</b>無料プランでGitHub Pagesを使うには、書庫（リポジトリ）を公開にする必要があります。原稿も直した記録もだれでも読めるので、パスワードや連絡先は書かないでください。あとから消しても、記録のほうに残ります。</p>
 </div></section>
 
-<section class="band"><div class="in"><h2>棚だけでも、作品は動く</h2>
-<p>GitHub Pagesは棚だけの図書館です。自分の台帳は置けませんが、作れるものはたくさんあります。やりたいことが増えたら、棚はそのまま使い、外に必要なものを足してつなぎます。</p>
+<section class="band"><div class="in"><h2>本棚だけでも、作品は動く</h2>
+<p>GitHub Pagesは本棚だけの図書館です。自分の台帳は置けませんが、作れるものはたくさんあります。やりたいことが増えたら、本棚はそのまま使い、外に必要なものを足してつなぎます。</p>
 <div class="three">
-<div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="10" width="130" height="90"/></svg><h3>棚だけ（GitHub Pages）</h3><ul><li>作品や文章を見せる</li><li>ボタンで動かす、計算する、遊ぶ</li><li>自分のスマホの中だけに記録する</li></ul><p>みんなが読む本には書き込めないので、記録は自分だけのメモ頼みです。消えることがあり、ほかの人とは共有できません。</p></div>
-<div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="24" width="90" height="62"/><path d="M96 55H108" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#book" x="118" y="39" width="42" height="32"/><path d="M165 55H177" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#ledger" x="188" y="27" width="72" height="56"/></svg><h3>棚と台帳</h3><p>本のボタンから、外部のデータベースサービスに自動で記録します。</p><ul><li>閉じても、機種を変えても、記録が残る</li><li>みんなで同じ記録を見る</li><li>スマホとパソコンで続きを使う</li></ul><p>だれが読めて、だれが書けるかの決まりを、台帳側に必ず作ります。</p></div>
+<div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="10" width="130" height="90"/></svg><h3>本棚だけ（GitHub Pages）</h3><ul><li>作品や文章を見せる</li><li>ボタンで動かす、計算する、遊ぶ</li><li>自分のスマホの中だけに記録する</li></ul><p>みんなが読む本には書き込めないので、記録は自分だけのメモ頼みです。消えることがあり、ほかの人とは共有できません。</p></div>
+<div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="24" width="90" height="62"/><path d="M96 55H108" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#book" x="118" y="39" width="42" height="32"/><path d="M165 55H177" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#ledger" x="188" y="27" width="72" height="56"/></svg><h3>本棚と台帳</h3><p>本のボタンから、外部のデータベースサービスに自動で記録します。</p><ul><li>閉じても、機種を変えても、記録が残る</li><li>みんなで同じ記録を見る</li><li>スマホとパソコンで続きを使う</li></ul><p>だれが読めて、だれが書けるかの決まりを、台帳側に必ず作ります。</p></div>
 </div>
 <div class="note"><h3>秘密の鍵を使うときは、もう1つ要る</h3><p>本に書いたことは、来館者にも読めます。AIのAPIキーのような秘密の鍵は本に書かず、鍵を預かるコンピューター（サーバー）を別に用意します。</p></div></div></section>
 
@@ -164,8 +164,8 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <p>ハッカソンで使ったAIは、原稿を手伝ってくれる助手です。何を作るか、これで出してよいかを決めるのは、あなたです。</p>
 <div class="note" style="background:var(--bg)"><h3>たとえが合わないところ</h3>
 <p>司書さんにたとえたGitHubは、実際には人ではなく、自動で動くサービスです。本の中身が正しいかどうかまでは判断しません。</p>
-<p>本物の本は1人が借りると棚からなくなりますが、Webページは写しが届くので、何人でも同時に読めます。</p>
-<p>GitHub Pagesの裏側でも、GitHubのコンピューターがページを配っています。「棚だけ」とは、そこに自分の台帳は置けない、という意味です。</p>
+<p>本物の本は1人が借りると本棚からなくなりますが、Webページは写しが届くので、何人でも同時に読めます。</p>
+<p>GitHub Pagesの裏側でも、GitHubのコンピューターがページを配っています。「本棚だけ」とは、そこに自分の台帳は置けない、という意味です。</p>
 <p>台帳への記録は、実際にはインターネットの向こうのコンピューターが受け取って書き込んでいます。Excelと違って、大勢が同時に書き込んでも混ざらないように作られています。</p></div>
 <p class="src" style="margin-top:24px">GitHubの説明は、2026年12月に公式ドキュメントで確認しました：<a href="https://docs.github.com/en/get-started/start-your-journey/what-is-github">GitHubとは</a>、<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pagesとは</a>、<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">使える範囲</a></p>
 </div></section>
@@ -174,21 +174,21 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 const $$=q=>[...document.querySelectorAll(q)];
 document.getElementById('cast').innerHTML=[
 ['作家さん','エンジニア','本（作品）を書いて、直す人。みなさんのことです。'],
-['司書さん','GitHub','原稿を預かり、直した記録と一緒に書庫にしまい、棚に並べてくれます。'],
+['司書さん','GitHub','原稿を預かり、直した記録と一緒に書庫にしまい、本棚に並べてくれます。'],
 ['来館者','読む人（ユーザー）','ブラウザで図書館を訪ねる人。URLは本のある場所を表します。'],
-['本','Webページ','棚から手元に届くもの。文章はHTML、見た目はCSSで書きます。みんなが読む本なので、来館者は書き込めません。'],
+['本','Webページ','本棚から手元に届くもの。文章はHTML、見た目はCSSで書きます。みんなが読む本なので、来館者は書き込めません。'],
 ['本のしかけ','JavaScript','ボタンやゲームなど、本の中で動くところ。台帳への記録も、ここから送ります。'],
 ['書庫','リポジトリ','作品ごとに、原稿と直した記録をしまう場所。'],
 ['記録の札','コミット','「ボタンを大きくした」のように、どこを直したかを書いて原稿に付ける札。'],
 ['預ける','プッシュ（push）','札の付いた原稿を、手元の机から司書さんへ届けること。'],
-['司書さんへの頼みごと','CI/CD','「原稿が届いたら棚に並べて」のように、決まった作業を自動でしてもらう仕組み。'],
-['棚','GitHub Pages','原稿を、来館者が読めるように並べる場所。'],
+['司書さんへの頼みごと','CI/CD','「原稿が届いたら本棚に並べて」のように、決まった作業を自動でしてもらう仕組み。'],
+['本棚','GitHub Pages','原稿を、来館者が読めるように並べる場所。'],
 ['台帳','データベース','会員や予約などの記録を、Excelの表のように行と列で整理しておく場所。本のボタンを押すと、自動で書き足されます。'],
 ['自分だけのメモ','データベースを使わない記録','本に書き込めない代わりに、手元に残すメモ。使っているスマホやパソコンの中だけにあります。ほかの人には見えず、消えることもあります。']
 ].map(([a,b,c])=>`<div><dt>${a} ＝ <b>${b}</b></dt><dd>${c}</dd></div>`).join('');
 document.getElementById('tags').innerHTML=[
 ['lib',32,68,70,'作家さん','エンジニア'],
-['git',198,162,66,'司書さん','GitHub'],['git',274,68,90,'書庫','リポジトリ'],['shelf',32,212,98,'棚','GitHub Pages'],
+['git',198,162,66,'司書さん','GitHub'],['git',274,68,90,'書庫','リポジトリ'],['shelf',32,212,98,'本棚','GitHub Pages'],
 ['srv',198,212,90,'台帳','データベース'],['vis',6,424,70,'来館者','読む人'],['memo',273,424,125,'自分だけのメモ','閉じると消えるかも']
 ].map(([r,x,y,w,a,b])=>`<g class="room" data-r="${r}"><rect x="${x}" y="${y}" width="${w}" height="38" rx="6" fill="#1c2340"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle" font-size="14.5" fill="#ffcf3f">${a}</text><text x="${x+w/2}" y="${y+33}" text-anchor="middle" font-size="13" fill="#fff">${b}</text></g>`).join('');
 const S={a:{on:['lib','git','shelf','vis'],n:[[170,142],[195,232],[84,366]]},b:{on:['shelf','vis','memo'],n:[[84,366],[152,430],[200,458]]},c:{on:['shelf','srv','vis'],n:[[84,366],[204,400],[242,412]]}};
