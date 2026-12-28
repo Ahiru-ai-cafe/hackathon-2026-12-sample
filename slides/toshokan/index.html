@@ -22,6 +22,7 @@ h3{font-size:20px;line-height:1.4;margin:0 0 6px}
 p{margin:0 0 14px;max-width:38em}a{color:inherit}
 .sun{background:var(--sun)}.hero{display:grid;gap:8px 44px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;padding-top:clamp(24px,4vw,48px)}
 .pic{grid-column:2;grid-row:1/3}.pic svg{display:block;width:100%;max-width:520px;margin:auto}
+.hint{font-weight:700;word-break:auto-phrase;text-wrap:balance;margin:0 0 8px}
 .tabs{display:grid;gap:8px;margin-bottom:14px}
 button{font-size:17px;font-weight:700;text-align:left;min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:26px;background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
@@ -92,7 +93,8 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <g data-s="b" hidden><rect stroke="none" x="142" y="378" width="136" height="25" rx="12" fill="#c8321f"/><path stroke="none" d="M162 402h14l-10 10z" fill="#c8321f"/><text stroke="none" x="210" y="395" text-anchor="middle" font-size="13" fill="#fff">本には書き込めない</text><path d="M84 344V392" marker-end="url(#ar)"/><path d="M178 458H226" marker-end="url(#ar)"/></g>
 <g data-s="c" hidden><path d="M84 344V392" marker-end="url(#ar)"/><path d="M178 432Q208 412 214 372" marker-end="url(#ar)"/><path d="M252 364Q246 440 184 454" marker-end="url(#ar)"/></g></g>
 <g id="nums"></g></svg></div>
-<div class="sw"><div class="tabs" role="group" aria-label="図で見る流れ">
+<div class="sw"><p class="hint">見たい項目をタップすると、図と説明が切り替わります。</p>
+<div class="tabs" role="group" aria-label="図で見る流れ">
 <button id="ba" data-s="a" aria-pressed="true">作品を公開する</button><button id="bb" data-s="b" aria-pressed="false">作品を使ってもらう（棚だけ）</button><button id="bc" data-s="c" aria-pressed="false">みんなの記録をためる（棚＋台帳）</button></div>
 <div aria-live="polite">
 <ol data-s="a"><li>作家さんが原稿を書き、司書さん（GitHub）に預けます。これがプッシュ（push）です。司書さんは、いつ、どこを直したかも記録して、書庫にしまいます。</li><li>司書さんが、原稿を棚（GitHub Pages）に並べます。最初に一度だけ設定しておけば、次からは預けるだけで自動で並びます。</li><li>来館者がURLを開くと、棚の本（Webページ）が手元に届きます。</li></ol>
