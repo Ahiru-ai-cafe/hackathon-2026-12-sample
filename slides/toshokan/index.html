@@ -70,7 +70,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <header class="band sun"><div class="in hero">
 <div><h1>もしもWebアプリが図書館だったら</h1>
 <p>作家さん（エンジニア）が本を書いて、司書さん（GitHub）に預けると、棚（GitHub Pages）に自動で並びます。三島AIハッカソンのみなさんは、この図書館の作家さんでした。</p></div>
-<div class="pic"><svg viewBox="0 0 400 474" role="img" aria-label="図書館の断面図。上の階に作家さん（エンジニア）、原稿を預かる司書さん（GitHub）と書庫（リポジトリ）、下の階に棚（GitHub Pages）と台帳（データベース）、外に来館者（使う人）がいる">
+<div class="pic"><svg viewBox="0 0 400 474" role="img" aria-label="図書館の断面図。上の階に作家さん（エンジニア）、原稿を預かる司書さん（GitHub）と書庫（リポジトリ）、下の階に棚（GitHub Pages）と台帳（データベース）、外に来館者（読む人）がいる">
 <path d="M0 366h400v96a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#e9b98a"/>
 <path d="M20 58h360v310H20z" fill="#fff"/><path d="M380 58v310h-10V58z" fill="#c9d3e8"/>
 <path d="M200 4L394 60H6z" fill="#c8321f"/><path d="M200 4L394 60h-60z" fill="#a02413"/>
@@ -175,7 +175,7 @@ const $$=q=>[...document.querySelectorAll(q)];
 document.getElementById('cast').innerHTML=[
 ['作家さん','エンジニア','本（作品）を書いて、直す人。みなさんのことです。'],
 ['司書さん','GitHub','原稿を預かり、直した記録と一緒に書庫にしまい、棚に並べてくれます。'],
-['来館者','使う人（ユーザー）','ブラウザで図書館を訪ねる人。URLは本のある場所を表します。'],
+['来館者','読む人（ユーザー）','ブラウザで図書館を訪ねる人。URLは本のある場所を表します。'],
 ['本','Webページ','棚から手元に届くもの。文章はHTML、見た目はCSSで書きます。みんなが読む本なので、来館者は書き込めません。'],
 ['本のしかけ','JavaScript','ボタンやゲームなど、本の中で動くところ。台帳への記録も、ここから送ります。'],
 ['書庫','リポジトリ','作品ごとに、原稿と直した記録をしまう場所。'],
@@ -189,7 +189,7 @@ document.getElementById('cast').innerHTML=[
 document.getElementById('tags').innerHTML=[
 ['lib',32,68,70,'作家さん','エンジニア'],
 ['git',198,162,66,'司書さん','GitHub'],['git',274,68,90,'書庫','リポジトリ'],['shelf',32,212,98,'棚','GitHub Pages'],
-['srv',198,212,90,'台帳','データベース'],['vis',6,424,70,'来館者','使う人'],['memo',273,424,125,'自分だけのメモ','閉じると消えるかも']
+['srv',198,212,90,'台帳','データベース'],['vis',6,424,70,'来館者','読む人'],['memo',273,424,125,'自分だけのメモ','閉じると消えるかも']
 ].map(([r,x,y,w,a,b])=>`<g class="room" data-r="${r}"><rect x="${x}" y="${y}" width="${w}" height="38" rx="6" fill="#1c2340"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle" font-size="14.5" fill="#ffcf3f">${a}</text><text x="${x+w/2}" y="${y+33}" text-anchor="middle" font-size="13" fill="#fff">${b}</text></g>`).join('');
 const S={a:{on:['lib','git','shelf','vis'],n:[[170,142],[195,232],[84,366]]},b:{on:['shelf','vis','memo'],n:[[84,366],[152,430],[200,458]]},c:{on:['shelf','srv','vis'],n:[[84,366],[204,400],[242,412]]}};
 const show=s=>{
