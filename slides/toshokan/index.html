@@ -57,6 +57,16 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 .room{transition:opacity .25s}.off{opacity:.28}[hidden]{display:none!important}
 @media(max-width:760px){.hero{display:block}.pic{margin:18px 0 0}.cast,.two,.three,.good,.case ol{grid-template-columns:minmax(0,1fr)}.sw{margin-top:16px}.tabs{gap:6px}button{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.room{transition:none}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink);padding:6px max(5vw,8px)}
+.top div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.top a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--soft);text-decoration:none;white-space:nowrap;font:700 16px/1.2 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.top a[aria-current]{background:#c8321f;color:#fff}
+[data-p]{min-height:calc(100vh - 60px)}[data-p] h1:focus,[data-p] h2:focus{outline:none}
+.go{display:flex;gap:10px;justify-content:space-between;max-width:none;margin:36px 0 0}
+.go a{white-space:nowrap;display:grid;place-items:center;min-height:48px;padding:8px 18px;border:2px solid currentColor;border-radius:26px;text-decoration:none;font:700 16px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.go .nx{margin-left:auto;background:#c8321f;border-color:#c8321f;color:#fff}
+@media(max-width:760px){.top div{grid-template-columns:repeat(5,minmax(0,1fr))}.top{padding:6px 8px}.top a{font-size:clamp(12px,3.9vw,14px);min-height:42px}[data-p]{padding-top:28px}.hero{padding-top:0}}
+@media print{.top,.go{display:none}[data-p][hidden]{display:block!important}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -68,7 +78,9 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <symbol id="pc" viewBox="0 0 172 104"><path d="M70 80h32l5 14H65z" fill="#56617f"/><rect width="172" height="84" rx="7" fill="#1c2340"/><path d="M5 5h162v74H5z" fill="#fff"/><path d="M5 5h162v11H5z" fill="#1e7a46"/><path d="M5 16h162v11H5zM5 27h20v52H5z" fill="#dfe7e1"/><path d="M25 66h142v13H25z" fill="#ffcf3f"/><path d="M5 27h162M5 40h162M5 53h162M5 66h162M25 16v63M73 16v63M121 16v63" stroke="#9fb3a6" fill="none"/><path d="M32 33.500h28M80 33.500h26M128 33.500h26M32 46.500h22M80 46.500h30M128 46.500h18M32 59.500h30M80 59.500h24M128 59.500h26M32 72.500h26M80 72.500h28M128 72.500h22" stroke="#1c2340" stroke-width="3"/><path d="M0 94h172v10H0z" fill="#9a5a2c"/></symbol>
 </defs></svg>
 
-<header class="band sun"><div class="in hero">
+<nav class="top" aria-label="話の切り替え"><div><a href="#zentai">全体の図</a><a href="#haiyaku">配役</a><a href="#github">GitHub</a><a href="#push">プッシュ</a><a href="#day2">2日目</a><a href="#hondana">本棚</a><a href="#note">ノート</a><a href="#gas">GAS</a><a href="#matome">まとめ</a></div></nav>
+
+<header data-p="zentai" class="band sun"><div class="in hero">
 <div><h1>もしもWebアプリが図書館だったら</h1>
 <p>作家さん（エンジニア）が本を書いて、司書さん（GitHub）に預けると、本棚（GitHub Pages）に自動で並びます。三島AIハッカソンのみなさんは、この図書館の作家さんでした。</p></div>
 <div class="pic"><svg viewBox="0 0 400 474" role="img" aria-label="図書館の断面図。上の階に作家さん（エンジニア）、原稿を預かる司書さん（GitHub）と書庫（リポジトリ）、下の階に本棚（GitHub Pages）とみんなのノート（データベース）、外に来館者（読む人）がいる">
@@ -110,13 +122,13 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <p class="tie" data-s="c" hidden><b>本棚とノートは、直接はつながっていません。</b>あいだをつなぐのは、来館者の手元に届いた本のボタンです。</p>
 <div class="sheet" data-s="c" hidden><p>みんなのノートの中身（見本）</p><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><th>1</th><td>名前</td><td>日にち</td><td>感想</td></tr><tr><th>2</th><td>みかん</td><td>1月10日</td><td>絵がかわいい</td></tr><tr><th>3</th><td>ふじ</td><td>1月10日</td><td>また遊びたい</td></tr><tr class="new"><th>4</th><td>あひる</td><td>1月11日</td><td>おもしろかった！</td></tr></tbody></table><p>Excelの表のように並んでいます。黄色が、いま増えた行です。</p></div>
 <p class="tie more" data-s="c" hidden><b>たまるのは、感想だけではありません。</b>ゲームの点数ランキング、お店の予約、買い物の注文なども同じです。みんなの分を、あとで使えるように取っておきたいとき、このノートを使います。</p></div></div>
-</div></header>
+</div><div class="in"><p class="go"><a class="nx" href="#haiyaku">次へ：図書館の配役</a></p></div></header>
 
-<section class="band"><div class="in"><h2>図書館の配役</h2>
+<section data-p="haiyaku" class="band"><div class="in"><h2>図書館の配役</h2>
 <p>来館者が来るたびに、作家さんが出ていく必要はありません。預けた本は、本棚から自動で届きます。</p>
-<dl class="cast" id="cast"></dl></div></section>
+<dl class="cast" id="cast"></dl><p class="go"><a href="#zentai">前へ</a><a class="nx" href="#github">次へ：GitHubは司書さん</a></p></div></section>
 
-<section class="band blue"><div class="in"><h2>GitHubは、原稿を預かってくれる司書さん</h2>
+<section data-p="github" class="band blue"><div class="in"><h2>GitHubは、原稿を預かってくれる司書さん</h2>
 <p>世界中の作家さんが頼りにしている司書さんです。GitHubは、作ったもの（主にプログラム）をインターネット上に預けて、見せたり、一緒に直したりできるサービスです。直した記録を付けるGit（ギット）というしくみを土台にしていて、運営しているのはMicrosoftの傘下のGitHub社です。</p>
 <p>司書さんは、作品ごとに書庫を用意してくれます。これをリポジトリと呼びます。書庫は、だれでも見られる公開か、決めた人だけの非公開かを選べます。</p>
 <svg class="push" viewBox="0 0 380 150" role="img" aria-label="手元の机にある原稿を、プッシュで司書さんのGitHubへ預ける">
@@ -124,7 +136,9 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <path d="M146 84h76" stroke="#ffcf3f" stroke-width="7" stroke-linecap="round"/><path d="M218 68l22 16-22 16z" fill="#ffcf3f"/><text x="190" y="56" text-anchor="middle" font-size="17" fill="#fff">プッシュ</text><text x="190" y="118" text-anchor="middle" font-size="14" fill="#fff">司書さんに預ける</text>
 <rect x="248" y="6" width="130" height="138" rx="10" fill="#d5dfef"/><text x="313" y="32" text-anchor="middle" font-size="15" fill="#1c2340">GitHubの書庫</text><path d="M258 88h110v5H258zM258 134h110v5H258z" fill="#56617f"/><path d="M264 58h30v30h-30zM299 52h30v36h-30zM334 58h28v30h-28zM264 104h30v30h-30zM299 100h30v34h-30zM334 106h28v28h-28z" fill="#f0d9a8" stroke="#9a7a4a" stroke-width="1.500"/></svg>
 <p>GitHubの画面で「Commit changes」を押したときは、付箋を貼るのと預けるのが一度に終わります。押した人は、もうプッシュまで済ませています。</p>
-<h2 style="margin-top:44px">プッシュすると、いいことが4つある</h2>
+<p class="go"><a href="#haiyaku">前へ</a><a class="nx" href="#push">次へ：プッシュの話</a></p></div></section>
+
+<section data-p="push" class="band blue"><div class="in"><h2>プッシュすると、いいことが4つある</h2>
 <div class="good">
 <div><h3>なくならない</h3><p>スマホやパソコンが壊れても、預けた原稿は書庫に残ります。</p></div>
 <div><h3>前に戻せる</h3><p>直したら動かなくなった。そんなときも、付箋をたどって動いていた版を取り出せます。</p></div>
@@ -135,16 +149,16 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <p>プッシュのたびに、自分で本棚まで並べに行かなくてもかまいません。最初に一度だけ道を開通させておけば、あとは司書さんが引き受けてくれます。</p>
 <p>こうした自動化をCI/CD（シーアイ・シーディー）と呼びます。GitHubでは、GitHub Actionsという仕組みが動かしています。本棚に並べる前に、壊れていないかを点検してもらうこともできます。</p>
 <p>三島AIハッカソンの作品リンク集でも、作品が書庫に届くと、点検と写真撮影が自動で始まるようにしてあります。</p>
-</div></section>
+<p class="go"><a href="#github">前へ</a><a class="nx" href="#day2">次へ：2日目の資料</a></p></div></section>
 
-<section class="band sun case"><div class="in"><h2>2日目の資料も、プッシュして配りました</h2>
+<section data-p="day2" class="band sun case"><div class="in"><h2>2日目の資料も、プッシュして配りました</h2>
 <p>三島AIハッカソンの運営も、GitHubの書庫を使っています。目的は、資料をWebで共有して、参加者のみなさんが自分のスマホで見られるようにすることでした。</p>
 <ol><li>12月27日の夜中、2日目が始まる前に、スライドのPDF 2つを公開の書庫に加えました。</li><li>プッシュすると、書庫のURLからだれでも読めるようになりました。</li><li>あとから見返したい人も、来られなかった人も、同じURLで読めます。</li></ol>
 <p><a href="https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample/tree/main/slides">書庫にあるスライドを見る</a></p>
 <p>スライドは、書庫の中でそのまま読んでもらっています。いっぽう、みなさんの作品を並べた<a href="https://ahiru-ai-cafe.github.io/hackathon-2026-12-mishima/">作品リンク集</a>は、押して動くページなので、次に出てくる本棚に並べました。</p>
-</div></section>
+<p class="go"><a href="#push">前へ</a><a class="nx" href="#hondana">次へ：書庫と本棚</a></p></div></section>
 
-<section class="band blue"><div class="in"><h2>GitHubの書庫と、GitHub Pagesの本棚</h2>
+<section data-p="hondana" class="band blue"><div class="in"><h2>GitHubの書庫と、GitHub Pagesの本棚</h2>
 <p>名前は似ていますが、役目が違います。書庫で見えるのは原稿、本棚で開けるのは完成した本です。</p>
 <div class="two">
 <article><svg viewBox="0 0 220 130" role="img" aria-label="直した跡と付箋がついた原稿の束"><path d="M52 22h84v104H52z" fill="#c9d3e8"/><path d="M44 14h84v104H44z" fill="#fff" stroke="#1c2340" stroke-width="2"/><path d="M56 32h58M56 46h58M56 74h58M56 88h40" stroke="#8792ad" stroke-width="4"/><path d="M56 60h46" stroke="#c8321f" stroke-width="4"/><path d="M52 66l54-12" stroke="#c8321f" stroke-width="2.5"/><g font-size="13" fill="#1c2340"><path d="M128 24h76v24h-76zM128 54h76v24h-76zM128 84h76v24h-76z" fill="#ffcf3f"/><text x="138" y="41">3回目</text><text x="138" y="71">2回目</text><text x="138" y="101">1回目</text></g></svg>
@@ -152,32 +166,33 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;fo
 <article><svg viewBox="0 0 190 130" role="img" aria-label="本が並んだ本棚"><use href="#shelf" width="190" height="130"/></svg>
 <h3>本棚：GitHub Pages</h3><p>URLを開くと、作品がWebページとして動きます。友だちに遊んでもらうときは、こちらのURLを送ります。</p><code>名前.github.io/作品名</code></article></div>
 <p><b>書庫の中も見えています。</b>無料プランでGitHub Pagesを使うには、書庫（リポジトリ）を公開にする必要があります。原稿も直した記録もだれでも読めるので、パスワードや連絡先は書かないでください。あとから消しても、記録のほうに残ります。</p>
-</div></section>
+<p class="go"><a href="#day2">前へ</a><a class="nx" href="#note">次へ：みんなのノート</a></p></div></section>
 
-<section class="band"><div class="in"><h2>本棚だけでも、作品は動く</h2>
+<section data-p="note" class="band"><div class="in"><h2>本棚だけでも、作品は動く</h2>
 <p>GitHub Pagesは本棚だけの図書館です。データベース（みんなのノート）が付いていないので、みんなのデータは保存できません。それでも、作れるものはたくさんあります。やりたいことが増えたら、本棚はそのまま使い、外に必要なものを足してつなぎます。</p>
 <div class="three">
 <div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="10" width="130" height="90"/></svg><h3>本棚だけ（GitHub Pages）</h3><ul><li>作品や文章を見せる</li><li>ボタンで動かす、計算する、遊ぶ</li><li>自分のスマホの中だけに記録する</li></ul><p>みんなが読む本には書き込めないので、記録は自分だけのメモ頼みです。消えることがあり、ほかの人とは共有できません。</p></div>
 <div><svg viewBox="0 0 260 110" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#shelf" y="24" width="90" height="62"/><path d="M96 55H108" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#book" x="118" y="39" width="42" height="32"/><path d="M165 55H177" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><use href="#ledger" x="188" y="27" width="72" height="56"/></svg><h3>本棚とみんなのノート</h3><p>本のボタンから、外部のデータベースサービスに自動で記録します。</p><ul><li>閉じても、機種を変えても、記録が残る</li><li>みんなで同じ記録を見る</li><li>スマホとパソコンで続きを使う</li></ul><p>だれが読めて、だれが書けるかの決まりを、ノート側に必ず作ります。</p></div>
 </div>
-<div class="note"><h3>秘密の鍵を使うときは、もう1つ要る</h3><p>本に書いたことは、来館者にも読めます。AIのAPIキーのような秘密の鍵は本に書かず、鍵を預かるコンピューター（サーバー）を別に用意します。</p></div></div></section>
+<div class="note"><h3>秘密の鍵を使うときは、もう1つ要る</h3><p>本に書いたことは、来館者にも読めます。AIのAPIキーのような秘密の鍵は本に書かず、鍵を預かるコンピューター（サーバー）を別に用意します。</p></div><p class="go"><a href="#hondana">前へ</a><a class="nx" href="#gas">次へ：GASって何？</a></p></div></section>
 
-<section class="band sun"><div class="in"><h2>エンジニアは、書いて、預けて、また直す</h2>
-<p>どんな本があるとうれしいかを考え、原稿を書いて、司書さんに預けます。並べる作業は自動にまかせられるので、読んだ人の声を聞いて、また直すことに時間を使えます。</p>
-<p>ハッカソンで使ったAIは、原稿を手伝ってくれる助手です。何を作るか、これで出してよいかを決めるのは、あなたです。</p>
-<div class="note gas" style="background:var(--bg)"><h3>GASって何だったの？</h3>
+<section data-p="gas" class="band sun gas"><div class="in"><h2>GASって何だったの？</h2>
 <svg viewBox="0 0 330 118" role="img" aria-label="本のボタンから、ノート係さん（GAS）が感想を受け取り、みんなのノート（スプレッドシート）に書く"><use href="#book" x="22" y="22" width="60" height="45"/><path d="M92 46H112" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><path d="M206 46H226" stroke="#c8321f" stroke-width="4" stroke-linecap="round" marker-end="url(#ar)"/><path d="M137 72V62q0-16 23-16t23 16v10z" fill="#2f8f83"/><circle cx="160" cy="30" r="15" fill="#f4c7a0"/><path d="M144 31q-1-19 16-19t16 19q-6-9-16-9t-16 9z" fill="#3b2418"/><g fill="#1c2340"><circle cx="154" cy="32" r="1.800"/><circle cx="166" cy="32" r="1.800"/></g><path d="M156 38q4 3 8 0" fill="none" stroke="#1c2340" stroke-width="1.800"/><use href="#ledger" x="242" y="14" width="74" height="57"/><g text-anchor="middle" fill="currentColor" font-size="14"><text x="52" y="92">本</text><text x="160" y="92">ノート係さん</text><text x="278" y="92">みんなのノート</text></g><g text-anchor="middle" fill="currentColor" font-size="13"><text x="52" y="111">GitHub Pages</text><text x="160" y="111">GAS</text><text x="278" y="111">スプレッドシート</text></g></svg>
 <p>GAS（Google Apps Script）は、Googleの中で働く「ノート係さん」です。本のボタンが押されると、感想を受け取って、みんなのノート（スプレッドシート）に書き込みます。</p>
 <p>組み合わせて使うときは、GitHub Pagesが見せる係、GASが受け取って書く係です。本は読むだけのものなので、書く係が別に要ります。</p>
 <p>実は、GitHub Pagesがなくても、GASだけでWebページを表示できます。そのときは、ノート係さんが本を見せる係も引き受けます。</p>
-<p>スプレッドシートやGmailなど、Googleの道具とつなぐのが得意です。「感想が届いたらメールで知らせて」と頼んでおくこともできます。</p></div>
+<p>スプレッドシートやGmailなど、Googleの道具とつなぐのが得意です。「感想が届いたらメールで知らせて」と頼んでおくこともできます。</p><p class="go"><a href="#note">前へ</a><a class="nx" href="#matome">次へ：まとめ</a></p></div></section>
+
+<section data-p="matome" class="band sun"><div class="in"><h2>エンジニアは、書いて、預けて、また直す</h2>
+<p>どんな本があるとうれしいかを考え、原稿を書いて、司書さんに預けます。並べる作業は自動にまかせられるので、読んだ人の声を聞いて、また直すことに時間を使えます。</p>
+<p>ハッカソンで使ったAIは、原稿を手伝ってくれる助手です。何を作るか、これで出してよいかを決めるのは、あなたです。</p>
 <div class="note" style="background:var(--bg)"><h3>たとえが合わないところ</h3>
 <p>司書さんにたとえたGitHubは、実際には人ではなく、自動で動くサービスです。</p>
 <p>本物の本は1人が借りると本棚からなくなりますが、Webページは写しが届くので、何人でも同時に読めます。</p>
 <p>GitHub Pagesの裏側でも、GitHubのコンピューターが動いています。だれかがURLを開くと、ページのファイルを送ります。それを受け取ったスマホやパソコンのブラウザが、画面に表示します。「本棚だけ」とは、そこにみんなのノートは置けない、という意味です。</p>
 <p>ノートへの書き込みは、実際にはインターネットの向こうのコンピューターが受け取って書き込んでいます。本格的なデータベースは、大勢が同時に書き込んでも混ざらないように作られています。小さな作品なら、スプレッドシートでも代わりになります。</p></div>
 <p class="src" style="margin-top:24px">GitHubの説明は、2026年12月に公式ドキュメントで確認しました：<a href="https://docs.github.com/en/get-started/start-your-journey/what-is-github">GitHubとは</a>、<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pagesとは</a>、<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">使える範囲</a></p>
-</div></section>
+<p class="go"><a href="#gas">前へ</a><a class="nx" href="#zentai">最初の図に戻る</a></p></div></section>
 
 <script>{
 const $$=q=>[...document.querySelectorAll(q)];
@@ -208,4 +223,11 @@ $$('.room').forEach(r=>r.classList.toggle('off',!S[s].on.includes(r.dataset.r)))
 document.getElementById('nums').innerHTML=S[s].n.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="12" fill="#c8321f" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" fill="#fff">${i+1}</text>`).join('')};
 $$('button[data-s]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
 show('a');
+const P=$$('[data-p]');
+const page=move=>{const h=location.hash.slice(1),d=P.some(e=>e.dataset.p===h)?h:'zentai';
+P.forEach(e=>e.hidden=e.dataset.p!==d);
+$$('.top a').forEach(a=>a.hash==='#'+d?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+scrollTo(0,0);
+if(move){const t=P.find(e=>!e.hidden).querySelector('h1,h2');t.tabIndex=-1;t.focus({preventScroll:true})}};
+addEventListener('hashchange',()=>page(true));page(false);
 }</script></body></html>
